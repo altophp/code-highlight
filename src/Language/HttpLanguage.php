@@ -102,21 +102,24 @@ final class HttpLanguage implements LanguageInterface
     private function parseStartLine(string $line, array &$tokens): void
     {
         // Check for HTTP response: HTTP/1.1 200 OK
-        if (preg_match('/^(HTTP\/[\d.]+)\s+(\d{3})(?:\s+(.*))?$/', $line, $matches)) {
+        if (preg_match('/^(HTTP\/[\d.]+)(\s+)(\d{3})(?:(\s+)(.*))?$/', $line, $matches)) {
             $tokens[] = new ParsedToken($matches[1], Scope::Keyword);
-            $tokens[] = new ParsedToken(' ', Scope::Whitespace);
-            $this->parseStatusCode($matches[2], $tokens);
+            $tokens[] = new ParsedToken($matches[2], Scope::Whitespace);
+            $this->parseStatusCode($matches[3], $tokens);
 
-            if (isset($matches[3]) && '' !== $matches[3]) {
-                $tokens[] = new ParsedToken(' ', Scope::Whitespace);
-                $tokens[] = new ParsedToken($matches[3], Scope::String);
+            if (isset($matches[5])) {
+                $tokens[] = new ParsedToken($matches[4], Scope::Whitespace);
+
+                if ('' !== $matches[5]) {
+                    $tokens[] = new ParsedToken($matches[5], Scope::String);
+                }
             }
 
             return;
         }
 
         // Check for HTTP request: GET /path HTTP/1.1
-        if (preg_match('/^([A-Z]+)\s+(\S+)(?:\s+(HTTP\/[\d.]+))?$/', $line, $matches)) {
+        if (preg_match('/^([A-Z]+)(\s+)(\S+)(?:(\s+)(HTTP\/[\d.]+))?$/', $line, $matches)) {
             $method = $matches[1];
 
             if (in_array($method, self::HTTP_METHODS, true)) {
@@ -125,12 +128,12 @@ final class HttpLanguage implements LanguageInterface
                 $tokens[] = new ParsedToken($method, Scope::String);
             }
 
-            $tokens[] = new ParsedToken(' ', Scope::Whitespace);
-            $this->parseUrl($matches[2], $tokens);
+            $tokens[] = new ParsedToken($matches[2], Scope::Whitespace);
+            $this->parseUrl($matches[3], $tokens);
 
-            if (isset($matches[3])) {
-                $tokens[] = new ParsedToken(' ', Scope::Whitespace);
-                $tokens[] = new ParsedToken($matches[3], Scope::Constant);
+            if (isset($matches[5])) {
+                $tokens[] = new ParsedToken($matches[4], Scope::Whitespace);
+                $tokens[] = new ParsedToken($matches[5], Scope::Constant);
             }
 
             return;
@@ -317,29 +320,38 @@ final class HttpLanguage implements LanguageInterface
     private function parseContentType(string $value, array &$tokens): void
     {
         // Example: application/json; charset=utf-8
-        $parts = explode(';', $value);
-
-        foreach ($parts as $index => $part) {
+        foreach (explode(';', $value) as $index => $part) {
             if ($index > 0) {
                 $tokens[] = new ParsedToken(';', Scope::Punctuation);
             }
 
-            $part = ltrim($part);
+            // Split the whitespace around the part from its content
+            preg_match('/^(\s*)(.*?)(\s*)$/s', $part, $matches);
+            [, $leading, $content, $trailing] = $matches + ['', '', '', ''];
+
+            if ('' !== $leading) {
+                $tokens[] = new ParsedToken($leading, Scope::Whitespace);
+            }
+
             if (0 === $index) {
                 // MIME type
-                $tokens[] = new ParsedToken($part, Scope::TypeReference);
-            } else {
-                // Parameters like charset=utf-8
-                if (preg_match('/^(\s*)([^=]+)(=)(.+)$/', $part, $matches)) {
-                    if ('' !== $matches[1]) {
-                        $tokens[] = new ParsedToken($matches[1], Scope::Whitespace);
-                    }
-                    $tokens[] = new ParsedToken($matches[2], Scope::Constant);
-                    $tokens[] = new ParsedToken($matches[3], Scope::Operator);
-                    $tokens[] = new ParsedToken($matches[4], Scope::String);
-                } else {
-                    $tokens[] = new ParsedToken(' ' . $part, Scope::String);
+                if ('' !== $content) {
+                    $tokens[] = new ParsedToken($content, Scope::TypeReference);
                 }
+            } elseif (preg_match('/^([^=]+)(=)(.*)$/s', $content, $parameter)) {
+                // Parameters like charset=utf-8
+                $tokens[] = new ParsedToken($parameter[1], Scope::Constant);
+                $tokens[] = new ParsedToken($parameter[2], Scope::Operator);
+
+                if ('' !== $parameter[3]) {
+                    $tokens[] = new ParsedToken($parameter[3], Scope::String);
+                }
+            } elseif ('' !== $content) {
+                $tokens[] = new ParsedToken($content, Scope::String);
+            }
+
+            if ('' !== $trailing) {
+                $tokens[] = new ParsedToken($trailing, Scope::Whitespace);
             }
         }
     }
@@ -352,10 +364,10 @@ final class HttpLanguage implements LanguageInterface
     private function parseAuthorization(string $value, array &$tokens): void
     {
         // Example: Bearer token123 or Basic dXNlcjpwYXNz
-        if (preg_match('/^(\w+)\s+(.+)$/', $value, $matches)) {
+        if (preg_match('/^(\w+)(\s+)(.+)$/', $value, $matches)) {
             $tokens[] = new ParsedToken($matches[1], Scope::Keyword);
-            $tokens[] = new ParsedToken(' ', Scope::Whitespace);
-            $tokens[] = new ParsedToken($matches[2], Scope::String);
+            $tokens[] = new ParsedToken($matches[2], Scope::Whitespace);
+            $tokens[] = new ParsedToken($matches[3], Scope::String);
 
             return;
         }
