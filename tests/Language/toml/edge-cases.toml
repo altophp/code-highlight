@@ -1,0 +1,13 @@
+# Invalid input stays visible and never breaks the following lines
+bare = value
+almost = truest
+broken = "unterminated
+next = 1
+date = 1979-05-27x
+stray ] = 1
+key $ = 2
+= "no key"
+[unclosed
+after = 'unterminated literal
+trailing = 1  # comment after a value
+multi = """never closed

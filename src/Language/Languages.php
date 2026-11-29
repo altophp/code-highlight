@@ -54,6 +54,7 @@ final class Languages
             new DotEnvLanguage(),
             new CLanguage(),
             new CppLanguage(),
+            new TomlLanguage(),
         ];
     }
 

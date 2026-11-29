@@ -1,0 +1,47 @@
+<pre class="alto-highlight language-toml"><code class="language-toml"><span class="alto-comment"># Basic strings</span>
+<span class="alto-variable">str</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;I&#039;m a string. \&quot;You can quote me\&quot;. Name\tJos\u00E9\nLocation\tSF.&quot;</span>
+<span class="alto-variable">unicode</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;\U0001F600 and \\ backslash&quot;</span>
+<span class="alto-variable">empty</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;&quot;</span>
+
+<span class="alto-comment"># Multi-line basic strings</span>
+<span class="alto-variable">str1</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;&quot;&quot;</span>
+<span class="alto-string">Roses are red</span>
+<span class="alto-string">Violets are blue&quot;&quot;&quot;</span>
+
+<span class="alto-comment"># The following strings are byte-for-byte equivalent:</span>
+<span class="alto-variable">str2</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;&quot;&quot;</span>
+<span class="alto-string">The quick brown \</span>
+
+
+<span class="alto-string">  fox jumps over \</span>
+<span class="alto-string">    the lazy dog.&quot;&quot;&quot;</span>
+
+<span class="alto-variable">str3</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;&quot;&quot;\</span>
+<span class="alto-string">       The quick brown \</span>
+<span class="alto-string">       fox jumps over \</span>
+<span class="alto-string">       the lazy dog.\</span>
+<span class="alto-string">       &quot;&quot;&quot;</span>
+
+<span class="alto-variable">str4</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;&quot;&quot;Here are two quotation marks: &quot;&quot;. Simple enough.&quot;&quot;&quot;</span>
+<span class="alto-variable">str5</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;&quot;&quot;Here are three quotation marks: &quot;&quot;\&quot;.&quot;&quot;&quot;</span>
+<span class="alto-variable">str6</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;&quot;&quot;Here are fifteen quotation marks: &quot;&quot;\&quot;&quot;&quot;\&quot;&quot;&quot;\&quot;&quot;&quot;\&quot;&quot;&quot;\&quot;.&quot;&quot;&quot;</span>
+<span class="alto-variable">str7</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;&quot;&quot;&quot;This,&quot; she said, &quot;is just a pointless statement.&quot;&quot;&quot;&quot;</span>
+
+<span class="alto-comment"># Literal strings</span>
+<span class="alto-variable">winpath</span>  <span class="alto-operator">=</span> <span class="alto-string">&#039;C:\Users\nodejs\templates&#039;</span>
+<span class="alto-variable">winpath2</span> <span class="alto-operator">=</span> <span class="alto-string">&#039;\\ServerX\admin$\system32\&#039;</span>
+<span class="alto-variable">quoted</span>   <span class="alto-operator">=</span> <span class="alto-string">&#039;Tom &quot;Dubs&quot; Preston-Werner&#039;</span>
+<span class="alto-variable">regex</span>    <span class="alto-operator">=</span> <span class="alto-string">&#039;&lt;\i\c*\s*&gt;&#039;</span>
+
+<span class="alto-comment"># Multi-line literal strings</span>
+<span class="alto-variable">regex2</span> <span class="alto-operator">=</span> <span class="alto-string">&#039;&#039;&#039;I [dw]on&#039;t need \d{2} apples&#039;&#039;&#039;</span>
+<span class="alto-variable">lines</span>  <span class="alto-operator">=</span> <span class="alto-string">&#039;&#039;&#039;</span>
+<span class="alto-string">The first newline is</span>
+<span class="alto-string">trimmed in raw strings.</span>
+<span class="alto-string">   All other whitespace</span>
+<span class="alto-string">   is preserved.</span>
+<span class="alto-string">&#039;&#039;&#039;</span>
+<span class="alto-variable">quot15</span> <span class="alto-operator">=</span> <span class="alto-string">&#039;&#039;&#039;Here are fifteen quotation marks: &quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;&#039;&#039;&#039;</span>
+<span class="alto-variable">apos15</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;Here are fifteen apostrophes: &#039;&#039;&#039;&#039;&#039;&#039;&#039;&#039;&#039;&#039;&#039;&#039;&#039;&#039;&#039;&quot;</span>
+<span class="alto-variable">str8</span> <span class="alto-operator">=</span> <span class="alto-string">&#039;&#039;&#039;&#039;That,&#039; she said, &#039;is still pointless.&#039;&#039;&#039;&#039;</span>
+</code></pre>

@@ -1,0 +1,35 @@
+<pre class="alto-highlight language-toml"><code class="language-toml"><span class="alto-punctuation">[</span><span class="alto-type">table</span><span class="alto-punctuation">]</span>
+
+<span class="alto-punctuation">[</span><span class="alto-type">table-1</span><span class="alto-punctuation">]</span>
+<span class="alto-variable">key1</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;some string&quot;</span>
+<span class="alto-variable">key2</span> <span class="alto-operator">=</span> <span class="alto-number">123</span>
+
+<span class="alto-punctuation">[</span><span class="alto-type">dog</span><span class="alto-punctuation">.</span><span class="alto-type">&quot;tater.man&quot;</span><span class="alto-punctuation">]</span>
+<span class="alto-variable">type</span><span class="alto-punctuation">.</span><span class="alto-variable">name</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;pug&quot;</span>
+
+<span class="alto-punctuation">[</span><span class="alto-type">a</span><span class="alto-punctuation">.</span><span class="alto-type">b</span><span class="alto-punctuation">.</span><span class="alto-type">c</span><span class="alto-punctuation">]</span>            <span class="alto-comment"># this is best practice</span>
+<span class="alto-punctuation">[</span> <span class="alto-type">d</span><span class="alto-punctuation">.</span><span class="alto-type">e</span><span class="alto-punctuation">.</span><span class="alto-type">f</span> <span class="alto-punctuation">]</span>          <span class="alto-comment"># same as [d.e.f]</span>
+<span class="alto-punctuation">[</span> <span class="alto-type">g</span> <span class="alto-punctuation">.</span>  <span class="alto-type">h</span>  <span class="alto-punctuation">.</span> <span class="alto-type">i</span> <span class="alto-punctuation">]</span>    <span class="alto-comment"># same as [g.h.i]</span>
+<span class="alto-punctuation">[</span> <span class="alto-type">j</span> <span class="alto-punctuation">.</span> <span class="alto-type">&quot;ʞ&quot;</span> <span class="alto-punctuation">.</span> <span class="alto-type">&#039;l&#039;</span> <span class="alto-punctuation">]</span>  <span class="alto-comment"># same as [j.&quot;ʞ&quot;.&#039;l&#039;]</span>
+
+<span class="alto-punctuation">[[</span><span class="alto-type">products</span><span class="alto-punctuation">]]</span>
+<span class="alto-variable">name</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;Hammer&quot;</span>
+<span class="alto-variable">sku</span> <span class="alto-operator">=</span> <span class="alto-number">738594937</span>
+
+<span class="alto-punctuation">[[</span><span class="alto-type">products</span><span class="alto-punctuation">]]</span>  <span class="alto-comment"># empty table within the array</span>
+
+<span class="alto-punctuation">[[</span><span class="alto-type">products</span><span class="alto-punctuation">]]</span>
+<span class="alto-variable">name</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;Nail&quot;</span>
+<span class="alto-variable">sku</span> <span class="alto-operator">=</span> <span class="alto-number">284758393</span>
+
+<span class="alto-variable">color</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;gray&quot;</span>
+
+<span class="alto-punctuation">[[</span><span class="alto-type">fruits</span><span class="alto-punctuation">]]</span>
+<span class="alto-variable">name</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;apple&quot;</span>
+
+<span class="alto-punctuation">[</span><span class="alto-type">fruits</span><span class="alto-punctuation">.</span><span class="alto-type">physical</span><span class="alto-punctuation">]</span>
+<span class="alto-variable">color</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;red&quot;</span>
+
+<span class="alto-punctuation">[[</span><span class="alto-type">fruits</span><span class="alto-punctuation">.</span><span class="alto-type">varieties</span><span class="alto-punctuation">]]</span>
+<span class="alto-variable">name</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;red delicious&quot;</span>
+</code></pre>
