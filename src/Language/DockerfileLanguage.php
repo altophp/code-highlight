@@ -43,18 +43,13 @@ final class DockerfileLanguage implements LanguageInterface
         $lines = explode("\n", $code);
 
         foreach ($lines as $index => $line) {
-            // Add the line content
             $this->parseLine($line, $tokens);
 
-            // Add newline except after last line if code doesn't end with newline
+            // explode() returns one line more than there are newlines: each line but the last was
+            // followed by one. A trailing newline leaves an empty last line, so it is emitted here.
             if ($index < count($lines) - 1) {
                 $tokens[] = new ParsedToken("\n", Scope::Whitespace);
             }
-        }
-
-        // Add final newline if code ends with one
-        if (str_ends_with($code, "\n")) {
-            $tokens[] = new ParsedToken("\n", Scope::Whitespace);
         }
 
         return new ParsedStream(array_values($tokens));
@@ -171,31 +166,14 @@ final class DockerfileLanguage implements LanguageInterface
                 continue;
             }
 
-            // Variable: $VAR or ${VAR}
+            // Variable: $VAR, $1, $$ or ${VAR}, ${VAR:-default}
             if ('$' === $char) {
-                if ($position + 1 < $length && '{' === $line[$position + 1]) {
-                    // ${VAR}
-                    $varEnd = strpos($line, '}', $position + 2);
-                    if (false !== $varEnd) {
-                        $var = substr($line, $position, $varEnd - $position + 1);
-                        $tokens[] = new ParsedToken($var, Scope::Variable);
-                        $position += strlen($var);
+                $variable = $this->matchVariable($line, $position);
+                if (null !== $variable) {
+                    $tokens[] = new ParsedToken($variable, Scope::Variable);
+                    $position += strlen($variable);
 
-                        continue;
-                    }
-                } else {
-                    // $VAR - extract alphanumeric and underscore
-                    $var = '$';
-                    ++$position;
-                    while ($position < $length && preg_match('/[a-zA-Z0-9_]/', $line[$position])) {
-                        $var .= $line[$position];
-                        ++$position;
-                    }
-                    if (strlen($var) > 1) {
-                        $tokens[] = new ParsedToken($var, Scope::Variable);
-
-                        continue;
-                    }
+                    continue;
                 }
             }
 
@@ -254,19 +232,59 @@ final class DockerfileLanguage implements LanguageInterface
                 continue;
             }
 
-            // Everything else (arguments, paths, package names)
-            $word = '';
-            while ($position < $length && !preg_match('/\s/', $line[$position])
-                && '"' !== $line[$position] && "'" !== $line[$position]
-                && '$' !== $line[$position]) {
-                $word .= $line[$position];
-                ++$position;
+            // Everything else (arguments, paths, package names). The word always takes the
+            // current byte, so a "$" that starts no variable is kept and the loop always advances.
+            $end = $position + $this->wordUnitLength($line, $position);
+            while ($end < $length && !preg_match('/\s/', $line[$end])
+                && '"' !== $line[$end] && "'" !== $line[$end]
+                && '$' !== $line[$end]) {
+                $end += $this->wordUnitLength($line, $end);
             }
 
-            if ('' !== $word) {
-                $tokens[] = new ParsedToken($word, Scope::MarkupText);
+            $tokens[] = new ParsedToken(substr($line, $position, $end - $position), Scope::MarkupText);
+            $position = $end;
+        }
+    }
+
+    /**
+     * Return the variable reference that starts at $position, or null when the "$" starts none.
+     *
+     * A braced reference runs to its matching "}", so a nested default such as ${A:-${B}} stays
+     * one token. An unclosed brace is not a reference.
+     */
+    private function matchVariable(string $line, int $position): ?string
+    {
+        if (preg_match('/\G\$(?:[A-Za-z0-9_]+|\$)/', $line, $matches, 0, $position)) {
+            return $matches[0];
+        }
+
+        if ('{' !== ($line[$position + 1] ?? '')) {
+            return null;
+        }
+
+        $depth = 0;
+        $length = strlen($line);
+        for ($i = $position + 1; $i < $length; ++$i) {
+            if ('{' === $line[$i]) {
+                ++$depth;
+            } elseif ('}' === $line[$i] && 0 === --$depth) {
+                return substr($line, $position, $i - $position + 1);
             }
         }
+
+        return null;
+    }
+
+    /**
+     * Byte length of the next unit of a word: an escape such as \$ counts as one unit.
+     */
+    private function wordUnitLength(string $line, int $position): int
+    {
+        if ('\\' === $line[$position] && isset($line[$position + 1]) && !ctype_space($line[$position + 1])) {
+            return 2;
+        }
+
+        return 1;
     }
 
     private function parseQuotedString(string $line, int $position, string $quote): string
