@@ -30,11 +30,16 @@ use PHPUnit\Framework\TestCase;
  *   - Python 3 with Pygments installed (pip install pygments)
  *   - The bin/pygments-tokenize script
  *
+ * Without Pygments the comparison is skipped, unless the ALTO_REQUIRE_PYGMENTS environment
+ * variable is set to a value other than "" or "0": the comparison then fails instead. CI sets it.
+ *
  * @see bin/pygments-tokenize
  */
 #[CoversNothing]
 final class PygmentsComparisonTest extends TestCase
 {
+    public const string REQUIRE_PYGMENTS_ENV = 'ALTO_REQUIRE_PYGMENTS';
+
     private static string $pygmentsScript;
 
     private static ?string $pythonCommand = null;
@@ -326,6 +331,30 @@ weight = 1.5e2',
         self::$pygmentsScript = dirname(__DIR__, 2) . '/bin/pygments-tokenize';
     }
 
+    /**
+     * Whether a missing Pygments must fail the comparison instead of skipping it.
+     */
+    public static function isPygmentsRequired(): bool
+    {
+        $value = getenv(self::REQUIRE_PYGMENTS_ENV);
+
+        return false !== $value && '' !== $value && '0' !== $value;
+    }
+
+    /**
+     * Skips the current test, or fails it when ALTO_REQUIRE_PYGMENTS is set.
+     */
+    public static function handleMissingPygments(): never
+    {
+        $message = 'Pygments is not installed (pip install pygments)';
+
+        if (self::isPygmentsRequired()) {
+            self::fail(sprintf('%s and %s is set, so the comparison cannot be skipped.', $message, self::REQUIRE_PYGMENTS_ENV));
+        }
+
+        self::markTestSkipped($message);
+    }
+
     private static function isPygmentsAvailable(): bool
     {
         if (null !== self::$pythonCommand) {
@@ -473,7 +502,7 @@ weight = 1.5e2',
     public function testKeyTokensMatchPygments(string $language): void
     {
         if (!self::isPygmentsAvailable()) {
-            self::markTestSkipped('Pygments is not installed (pip install pygments)');
+            self::handleMissingPygments();
         }
 
         $samples = self::getLanguageSamples();
