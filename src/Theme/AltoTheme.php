@@ -136,7 +136,7 @@ final class AltoTheme implements ThemeInterface
             // Dark Mode (White-ish on Black)
             $bg = '#0a0a0a'; // Very dark gray/black
             $fg = '#f5f5f5'; // White-ish
-            $comment = '#6b7280'; // Muted Gray
+            $comment = '#737b8a'; // Muted Gray, 4.6:1 on the background
             $keyword = '#c084fc'; // Purple (Hue 270)
             $function = '#60a5fa'; // Blue (Hue 250)
             $type = '#818cf8'; // Indigo (Hue 230) - 3rd Blue
@@ -150,11 +150,11 @@ final class AltoTheme implements ThemeInterface
             // Light Mode (Black-ish on White)
             $bg = '#ffffff'; // White
             $fg = '#1a1a1a'; // Black-ish
-            $comment = '#9ca3af'; // Light Gray
+            $comment = '#6c7586'; // Gray, 4.6:1 on the background
             $keyword = '#9333ea'; // Purple
             $function = '#2563eb'; // Blue
             $type = '#4f46e5'; // Indigo
-            $variable = '#0891b2'; // Cyan
+            $variable = '#077f9c'; // Cyan, 4.6:1 on the background
             $string = '#dc2626'; // Coral
             $number = '#4b5563'; // Dark Gray
             $constant = '#4b5563'; // Dark Gray

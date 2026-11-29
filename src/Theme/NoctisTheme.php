@@ -148,7 +148,7 @@ final class NoctisTheme implements ThemeInterface
 .noctis-dark-keyword-declaration,
 .noctis-dark-keyword-control {
     color: #c586c0;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .noctis-dark-keyword-operator {
@@ -181,12 +181,12 @@ final class NoctisTheme implements ThemeInterface
 
 .noctis-dark-variable-this {
     color: #569cd6;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .noctis-dark-function-definition {
     color: #dcdcaa;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .noctis-dark-function-call {
@@ -195,7 +195,7 @@ final class NoctisTheme implements ThemeInterface
 
 .noctis-dark-class-definition {
     color: #4ec9b0;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .noctis-dark-class-name {
@@ -246,7 +246,7 @@ CSS;
 
 .noctis-light-comment,
 .noctis-light-comment-doc {
-    color: #5c7e3e;
+    color: #5a7b3c;
     font-style: italic;
 }
 
@@ -258,7 +258,7 @@ CSS;
 .noctis-light-keyword-declaration,
 .noctis-light-keyword-control {
     color: #a354a3;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .noctis-light-keyword-operator {
@@ -275,7 +275,7 @@ CSS;
 }
 
 .noctis-light-number {
-    color: #5c945c;
+    color: #4d7c4d;
 }
 
 .noctis-light-boolean,
@@ -286,17 +286,17 @@ CSS;
 .noctis-light-variable,
 .noctis-light-variable-parameter,
 .noctis-light-variable-property {
-    color: #007fd4;
+    color: #0074c2;
 }
 
 .noctis-light-variable-this {
     color: #3865c4;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .noctis-light-function-definition {
     color: #836a00;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .noctis-light-function-call {
@@ -304,20 +304,20 @@ CSS;
 }
 
 .noctis-light-class-definition {
-    color: #008b5c;
-    font-weight: bold;
+    color: #008155;
+    font-weight: 500;
 }
 
 .noctis-light-class-name {
-    color: #008b5c;
+    color: #008155;
 }
 
 .noctis-light-enum-case {
-    color: #007fd4;
+    color: #0074c2;
 }
 
 .noctis-light-constant {
-    color: #007fd4;
+    color: #0074c2;
 }
 
 .noctis-light-constant-magic {
@@ -325,7 +325,7 @@ CSS;
 }
 
 .noctis-light-constant-class {
-    color: #007fd4;
+    color: #0074c2;
 }
 
 .noctis-light-attribute {
@@ -333,11 +333,11 @@ CSS;
 }
 
 .noctis-light-typehint {
-    color: #008b5c;
+    color: #008155;
 }
 
 .noctis-light-type {
-    color: #008b5c;
+    color: #008155;
 }
 CSS;
     }

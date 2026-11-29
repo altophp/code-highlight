@@ -56,7 +56,7 @@ final class AnsiThemeTest extends TestCase
 
         $comment = $theme->getStyle(Scope::Comment);
         self::assertNotNull($comment);
-        self::assertSame('#6b7280', $comment->color);
+        self::assertSame('#737b8a', $comment->color);
         self::assertTrue($comment->italic);
         // font-weight: 100 is thin, not bold.
         self::assertFalse($comment->bold);

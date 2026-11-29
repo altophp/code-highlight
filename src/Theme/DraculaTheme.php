@@ -127,7 +127,7 @@ final class DraculaTheme implements ThemeInterface
 
 .dracula-comment,
 .dracula-comment-doc {
-    color: #6272a4;
+    color: #8692b9;
     font-style: italic;
 }
 
@@ -139,7 +139,7 @@ final class DraculaTheme implements ThemeInterface
 .dracula-keyword-declaration,
 .dracula-keyword-control {
     color: #ff79c6;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .dracula-keyword-operator {
@@ -173,12 +173,12 @@ final class DraculaTheme implements ThemeInterface
 
 .dracula-variable-this {
     color: #50fa7b;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .dracula-function-definition {
     color: #50fa7b;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .dracula-function-call {
@@ -190,7 +190,7 @@ final class DraculaTheme implements ThemeInterface
 .dracula-trait-definition,
 .dracula-enum-definition {
     color: #ffb86c;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .dracula-class-name {

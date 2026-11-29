@@ -127,7 +127,7 @@ final class PolarTheme implements ThemeInterface
 
 .polar-comment,
 .polar-comment-doc {
-    color: #4c566a;
+    color: #959fb3;
     font-style: italic;
 }
 
@@ -139,7 +139,7 @@ final class PolarTheme implements ThemeInterface
 .polar-keyword-declaration,
 .polar-keyword-control {
     color: #81a1c1;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .polar-keyword-operator {
@@ -157,12 +157,12 @@ final class PolarTheme implements ThemeInterface
 }
 
 .polar-number {
-    color: #b48ead;
+    color: #b793b0;
 }
 
 .polar-boolean,
 .polar-null {
-    color: #d08770;
+    color: #d28c76;
 }
 
 .polar-variable,
@@ -173,12 +173,12 @@ final class PolarTheme implements ThemeInterface
 
 .polar-variable-this {
     color: #ebcb8b;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .polar-function-definition {
     color: #88c0d0;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .polar-function-call {
@@ -189,16 +189,16 @@ final class PolarTheme implements ThemeInterface
 .polar-interface-definition,
 .polar-trait-definition,
 .polar-enum-definition {
-    color: #5e81ac;
-    font-weight: bold;
+    color: #86a1c1;
+    font-weight: 500;
 }
 
 .polar-class-name {
-    color: #5e81ac;
+    color: #86a1c1;
 }
 
 .polar-enum-case {
-    color: #b48ead;
+    color: #b793b0;
 }
 
 .polar-constant {
@@ -206,7 +206,7 @@ final class PolarTheme implements ThemeInterface
 }
 
 .polar-constant-magic {
-    color: #d08770;
+    color: #d28c76;
 }
 
 .polar-constant-class {
@@ -214,7 +214,7 @@ final class PolarTheme implements ThemeInterface
 }
 
 .polar-attribute {
-    color: #b48ead;
+    color: #b793b0;
 }
 
 .polar-typehint,

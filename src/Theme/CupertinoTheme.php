@@ -176,12 +176,12 @@ final class CupertinoTheme implements ThemeInterface
 
 .cupertino-dark-variable-this {
     color: #4ab8d8;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .cupertino-dark-function-definition {
     color: #52b8cf;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .cupertino-dark-function-call {
@@ -190,7 +190,7 @@ final class CupertinoTheme implements ThemeInterface
 
 .cupertino-dark-class-definition {
     color: #e8cf68;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .cupertino-dark-class-name {
@@ -268,7 +268,7 @@ CSS;
 
 .cupertino-light-string,
 .cupertino-light-string-interpolated {
-    color: #b8860b;
+    color: #966d09;
 }
 
 .cupertino-light-number {
@@ -288,12 +288,12 @@ CSS;
 
 .cupertino-light-variable-this {
     color: #0550ae;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .cupertino-light-function-definition {
     color: #0969da;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .cupertino-light-function-call {
@@ -302,7 +302,7 @@ CSS;
 
 .cupertino-light-class-definition {
     color: #953800;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .cupertino-light-class-name {
