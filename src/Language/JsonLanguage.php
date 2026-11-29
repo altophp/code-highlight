@@ -103,15 +103,40 @@ final class JsonLanguage implements LanguageInterface
                 continue;
             }
 
-            // Unknown character (invalid JSON, but don't crash)
+            // Invalid JSON: keep the bytes as plain text up to the next token start
+            $text = $char;
             ++$position;
+            while ($position < $length && !$this->isTokenStart($code, $position)) {
+                $text .= $code[$position];
+                ++$position;
+            }
+            $tokens[] = new ParsedToken($text, Scope::MarkupText);
         }
 
         return new ParsedStream($tokens);
     }
 
     /**
+     * Whether whitespace or a JSON token starts at the given position.
+     */
+    private function isTokenStart(string $code, int $position): bool
+    {
+        $char = $code[$position];
+
+        if (1 === preg_match('/\s/', $char) || str_contains('"-{}[]:,', $char) || ctype_digit($char)) {
+            return true;
+        }
+
+        $word = substr($code, $position, 5);
+
+        return str_starts_with($word, 'true') || 'false' === $word || str_starts_with($word, 'null');
+    }
+
+    /**
      * Parse a JSON string starting at the given position.
+     *
+     * A JSON string cannot hold a raw line break, so an unterminated string
+     * ends before the next one and the following line is parsed afresh.
      */
     private function parseString(string $code, int $position): string
     {
@@ -122,6 +147,11 @@ final class JsonLanguage implements LanguageInterface
 
         while ($position < $length) {
             $char = $code[$position];
+
+            if ("\n" === $char || "\r" === $char) {
+                break;
+            }
+
             $string .= $char;
 
             if ($escaped) {
