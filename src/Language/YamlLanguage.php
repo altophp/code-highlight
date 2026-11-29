@@ -26,6 +26,16 @@ use Alto\Code\Highlight\Scope;
  */
 final class YamlLanguage implements LanguageInterface
 {
+    /**
+     * Number of open flow collections (`{` mappings and `[` sequences).
+     */
+    private int $flowDepth = 0;
+
+    /**
+     * Whether the next flow token starts an entry (after `{`, `[`, `,` or `?`).
+     */
+    private bool $flowEntryStart = false;
+
     public function getIdentifier(): string
     {
         return 'yaml';
@@ -35,6 +45,8 @@ final class YamlLanguage implements LanguageInterface
     {
         $tokens = [];
         $lines = explode("\n", $code);
+        $this->flowDepth = 0;
+        $this->flowEntryStart = false;
 
         foreach ($lines as $lineIndex => $line) {
             if ($lineIndex > 0) {
@@ -71,6 +83,13 @@ final class YamlLanguage implements LanguageInterface
                     ++$position;
                 }
                 $tokens[] = new ParsedToken($ws, Scope::Whitespace);
+            }
+
+            // Continuation line of a multi-line flow collection: no block structure inside
+            if (0 < $this->flowDepth) {
+                $this->parseValue(substr($line, $position), $tokens);
+
+                continue;
             }
 
             // Check for list item
@@ -127,7 +146,7 @@ final class YamlLanguage implements LanguageInterface
                 $value = $matches[6];
                 $scope = $this->determineValueScope($value);
                 $tokens[] = new ParsedToken($value, $scope);
-            } elseif (preg_match('/^([^:#\'"&*\s]+?)(\s*)(:)(\s*)(.*)$/', $remainingLine, $matches)) {
+            } elseif (preg_match('/^([^:#\'"&*\s{\[][^:#\'"&*\s]*?)(\s*)(:)(\s*)(.*)$/', $remainingLine, $matches)) {
                 // General key: value
                 // Key
                 $tokens[] = new ParsedToken($matches[1], Scope::Constant);
@@ -163,12 +182,17 @@ final class YamlLanguage implements LanguageInterface
     /**
      * Parse a YAML value with support for Symfony-specific syntax.
      *
+     * A `{` or `[` at the start of the value, or inside an open flow
+     * collection, opens a flow collection. Inside it, an entry that ends
+     * with a `:` indicator is a key.
+     *
      * @param list<ParsedToken> $tokens
      */
     private function parseValue(string $value, array &$tokens): void
     {
         $position = 0;
         $length = strlen($value);
+        $atValueStart = true;
 
         while ($position < $length) {
             $char = $value[$position];
@@ -184,6 +208,58 @@ final class YamlLanguage implements LanguageInterface
 
                 continue;
             }
+
+            if (0 < $this->flowDepth && $this->flowEntryStart) {
+                $consumed = $this->parseFlowEntryStart($value, $position, $tokens);
+                if ($consumed > 0) {
+                    $position += $consumed;
+                    $atValueStart = false;
+
+                    continue;
+                }
+            }
+
+            $isTagOrAnchor = '!' === $char || '&' === $char;
+            if (!$isTagOrAnchor) {
+                $this->flowEntryStart = false;
+            }
+
+            // Flow collection indicators
+            if ('{' === $char || '[' === $char) {
+                if ($atValueStart || 0 < $this->flowDepth) {
+                    ++$this->flowDepth;
+                    $this->flowEntryStart = true;
+                }
+                $tokens[] = new ParsedToken($char, Scope::Punctuation);
+                ++$position;
+                $atValueStart = false;
+
+                continue;
+            }
+
+            if ('}' === $char || ']' === $char || ',' === $char) {
+                if (',' === $char) {
+                    $this->flowEntryStart = 0 < $this->flowDepth;
+                } else {
+                    $this->flowDepth = max(0, $this->flowDepth - 1);
+                }
+                $tokens[] = new ParsedToken($char, Scope::Punctuation);
+                ++$position;
+                $atValueStart = false;
+
+                continue;
+            }
+
+            // Value indicator inside a flow collection
+            if (':' === $char && $this->isFlowIndicatorColon($value, $position)) {
+                $tokens[] = new ParsedToken(':', Scope::Punctuation);
+                ++$position;
+                $atValueStart = false;
+
+                continue;
+            }
+
+            $atValueStart = $atValueStart && $isTagOrAnchor;
 
             // Symfony parameter reference: %parameter%
             if ('%' === $char) {
@@ -223,14 +299,6 @@ final class YamlLanguage implements LanguageInterface
                 continue;
             }
 
-            // Array/object punctuation
-            if ('[' === $char || ']' === $char || '{' === $char || '}' === $char || ',' === $char) {
-                $tokens[] = new ParsedToken($char, Scope::Punctuation);
-                ++$position;
-
-                continue;
-            }
-
             // Word token (boolean, null, number, or plain value)
             $word = '';
             while ($position < $length
@@ -245,7 +313,8 @@ final class YamlLanguage implements LanguageInterface
                    && ']' !== $value[$position]
                    && '{' !== $value[$position]
                    && '}' !== $value[$position]
-                   && ',' !== $value[$position]) {
+                   && ',' !== $value[$position]
+                   && !(':' === $value[$position] && '' !== $word && $this->isFlowIndicatorColon($value, $position))) {
                 $word .= $value[$position];
                 ++$position;
             }
@@ -255,6 +324,80 @@ final class YamlLanguage implements LanguageInterface
                 $tokens[] = new ParsedToken($word, $scope);
             }
         }
+    }
+
+    /**
+     * Parse the start of a flow collection entry: an explicit key indicator
+     * (`?`), a quoted key or a plain key followed by a `:` indicator.
+     *
+     * Returns the number of bytes consumed, 0 when the entry is not a key.
+     *
+     * @param list<ParsedToken> $tokens
+     */
+    private function parseFlowEntryStart(string $value, int $position, array &$tokens): int
+    {
+        $length = strlen($value);
+        $char = $value[$position];
+
+        // Explicit key indicator: `? key : value`
+        if ('?' === $char && ($position + 1 >= $length || ' ' === $value[$position + 1] || "\t" === $value[$position + 1])) {
+            $tokens[] = new ParsedToken('?', Scope::Punctuation);
+
+            return 1;
+        }
+
+        if ('"' === $char || "'" === $char) {
+            $key = $this->parseQuotedString($value, $position);
+            $end = $position + strlen($key);
+        } elseif (1 === preg_match('/\G[^\s,\[\]{}#&*!|>\'"%@`?:-]/', $value, $m, 0, $position)
+            || 1 === preg_match('/\G[?:-][^\s,\[\]{}]/', $value, $m, 0, $position)
+        ) {
+            $end = $position + 1;
+            while ($end < $length
+                   && !in_array($value[$end], [',', '[', ']', '{', '}'], true)
+                   && !(':' === $value[$end] && $this->isFlowIndicatorColon($value, $end))
+                   && !('#' === $value[$end] && (' ' === $value[$end - 1] || "\t" === $value[$end - 1]))) {
+                ++$end;
+            }
+            $key = rtrim(substr($value, $position, $end - $position), " \t");
+            $end = $position + strlen($key);
+        } else {
+            return 0;
+        }
+
+        $colon = $end;
+        while ($colon < $length && (' ' === $value[$colon] || "\t" === $value[$colon])) {
+            ++$colon;
+        }
+
+        // A plain key always stops at a `:` indicator; a quoted key also accepts an adjacent `:`
+        if ($colon >= $length || ':' !== $value[$colon]) {
+            return 0;
+        }
+
+        $tokens[] = new ParsedToken($key, Scope::Constant);
+        if ($colon > $end) {
+            $tokens[] = new ParsedToken(substr($value, $end, $colon - $end), Scope::Whitespace);
+        }
+        $tokens[] = new ParsedToken(':', Scope::Punctuation);
+        $this->flowEntryStart = false;
+
+        return $colon + 1 - $position;
+    }
+
+    /**
+     * Whether the `:` at $position is a mapping value indicator inside a flow
+     * collection: followed by whitespace, a flow indicator or the end of line.
+     */
+    private function isFlowIndicatorColon(string $value, int $position): bool
+    {
+        if (0 === $this->flowDepth) {
+            return false;
+        }
+
+        $next = $value[$position + 1] ?? '';
+
+        return '' === $next || ' ' === $next || "\t" === $next || in_array($next, [',', '[', ']', '{', '}'], true);
     }
 
     /**
