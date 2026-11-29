@@ -1,0 +1,26 @@
+<pre class="alto-highlight language-c"><code class="language-c"><span class="alto-keyword">#pragma</span> <span class="alto-keyword">once</span>
+
+<span class="alto-keyword">#include</span> <span class="alto-string">&lt;stddef.h&gt;</span>
+
+<span class="alto-keyword">#ifdef</span> <span class="alto-constant">__cplusplus</span>
+<span class="alto-keyword">extern</span> <span class="alto-string">&quot;C&quot;</span> <span class="alto-punctuation">{</span>
+<span class="alto-keyword">#endif</span>
+
+<span class="alto-comment">/// Opaque handle to a parser instance.</span>
+<span class="alto-keyword">typedef</span> <span class="alto-keyword">struct</span> <span class="alto-type">parser</span> <span class="alto-type">parser_t</span><span class="alto-punctuation">;</span>
+
+<span class="alto-keyword">typedef</span> <span class="alto-type">void</span> <span class="alto-punctuation">(</span><span class="alto-operator">*</span><span class="alto-type">parser_callback</span><span class="alto-punctuation">)</span><span class="alto-punctuation">(</span><span class="alto-type">parser_t</span> <span class="alto-operator">*</span><span class="alto-variable">parser</span><span class="alto-punctuation">,</span> <span class="alto-keyword">const</span> <span class="alto-type">char</span> <span class="alto-operator">*</span><span class="alto-variable">token</span><span class="alto-punctuation">,</span> <span class="alto-type">size_t</span> <span class="alto-variable">length</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+
+<span class="alto-type">parser_t</span> <span class="alto-operator">*</span><span class="alto-function">parser_create</span><span class="alto-punctuation">(</span><span class="alto-type">size_t</span> <span class="alto-variable">capacity</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-type">void</span> <span class="alto-function">parser_destroy</span><span class="alto-punctuation">(</span><span class="alto-type">parser_t</span> <span class="alto-operator">*</span><span class="alto-variable">parser</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-type">int</span> <span class="alto-function">parser_feed</span><span class="alto-punctuation">(</span><span class="alto-type">parser_t</span> <span class="alto-operator">*</span><span class="alto-variable">parser</span><span class="alto-punctuation">,</span> <span class="alto-keyword">const</span> <span class="alto-type">char</span> <span class="alto-operator">*</span><span class="alto-variable">input</span><span class="alto-punctuation">,</span> <span class="alto-type">size_t</span> <span class="alto-variable">length</span><span class="alto-punctuation">,</span> <span class="alto-type">parser_callback</span> <span class="alto-variable">callback</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+
+<span class="alto-comment">/* Inline helpers stay valid C and C++. */</span>
+<span class="alto-keyword">static</span> <span class="alto-keyword">inline</span> <span class="alto-type">int</span> <span class="alto-function">parser_is_empty</span><span class="alto-punctuation">(</span><span class="alto-keyword">const</span> <span class="alto-type">parser_t</span> <span class="alto-operator">*</span><span class="alto-variable">parser</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+    <span class="alto-keyword">return</span> <span class="alto-variable">parser</span> <span class="alto-operator">==</span> <span class="alto-number">NULL</span><span class="alto-punctuation">;</span>
+<span class="alto-punctuation">}</span>
+
+<span class="alto-keyword">#ifdef</span> <span class="alto-constant">__cplusplus</span>
+<span class="alto-punctuation">}</span>
+<span class="alto-keyword">#endif</span>
+</code></pre>

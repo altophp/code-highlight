@@ -55,6 +55,8 @@ LANGUAGE_MAP = {
     "dockerfile": ("docker", {}),
     "diff": ("diff", {}),
     "dotenv": ("bash", {}),
+    "c": ("c", {}),
+    "cpp": ("cpp", {}),
 }
 
 # Map Pygments token types to alto scope categories
@@ -62,8 +64,9 @@ SCOPE_CATEGORY_MAP = {
     Token.Comment: "comment",
     Token.Comment.Single: "comment",
     Token.Comment.Multiline: "comment",
-    Token.Comment.Preproc: "comment",
-    Token.Comment.PreprocFile: "comment",
+    # Preprocessor directives are not comments: Pygments files them under Comment.
+    Token.Comment.Preproc: "other",
+    Token.Comment.PreprocFile: "string",
     Token.Comment.Special: "comment",
     Token.Comment.Hashbang: "comment",
     Token.Keyword: "keyword",

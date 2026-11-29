@@ -14,6 +14,8 @@ declare(strict_types=1);
 namespace Alto\Code\Highlight\Tests\Unit\Language;
 
 use Alto\Code\Highlight\Language\BashLanguage;
+use Alto\Code\Highlight\Language\CLanguage;
+use Alto\Code\Highlight\Language\CppLanguage;
 use Alto\Code\Highlight\Language\CSharpLanguage;
 use Alto\Code\Highlight\Language\CssLanguage;
 use Alto\Code\Highlight\Language\DiffLanguage;
@@ -182,6 +184,26 @@ final class CrossLanguageSemanticTest extends TestCase
                 "fun f(): Int {\n    return 1\n}",
                 [['text' => 'return', 'scope_group' => 'keyword']],
             ],
+            'c: struct keyword' => [
+                new CLanguage(),
+                'struct point { int x; };',
+                [['text' => 'struct', 'scope_group' => 'keyword']],
+            ],
+            'c: return keyword' => [
+                new CLanguage(),
+                'int f(void) { return 1; }',
+                [['text' => 'return', 'scope_group' => 'keyword']],
+            ],
+            'cpp: class keyword' => [
+                new CppLanguage(),
+                'class Foo {};',
+                [['text' => 'class', 'scope_group' => 'keyword']],
+            ],
+            'cpp: template keyword' => [
+                new CppLanguage(),
+                'template <typename T> T id(T v) { return v; }',
+                [['text' => 'template', 'scope_group' => 'keyword'], ['text' => 'typename', 'scope_group' => 'keyword']],
+            ],
             'csharp: class keyword' => [
                 new CSharpLanguage(),
                 'class Foo {}',
@@ -242,6 +264,8 @@ final class CrossLanguageSemanticTest extends TestCase
             'ruby: double-quoted string' => [new RubyLanguage(), 'x = "hello"', 'hello'],
             'ruby: single-quoted string' => [new RubyLanguage(), "x = 'hello'", 'hello'],
             'java: string literal' => [new JavaLanguage(), 'String x = "hello";', 'hello'],
+            'c: string literal' => [new CLanguage(), 'const char *x = "hello";', 'hello'],
+            'cpp: raw string literal' => [new CppLanguage(), 'auto x = R"(hello)";', 'hello'],
             'csharp: string literal' => [new CSharpLanguage(), 'string x = "hello";', 'hello'],
             'swift: string literal' => [new SwiftLanguage(), 'let x = "hello"', 'hello'],
             'kotlin: string literal' => [new KotlinLanguage(), 'val x = "hello"', 'hello'],
@@ -272,6 +296,8 @@ final class CrossLanguageSemanticTest extends TestCase
             'ruby: comment' => [new RubyLanguage(), "# comment\nx = 1"],
             'java: single-line comment' => [new JavaLanguage(), "// comment\nint x = 1;"],
             'java: block comment' => [new JavaLanguage(), '/* comment */ int x = 1;'],
+            'c: block comment' => [new CLanguage(), "/* comment */\nint x = 1;"],
+            'cpp: single-line comment' => [new CppLanguage(), "// comment\nint x = 1;"],
             'csharp: single-line comment' => [new CSharpLanguage(), "// comment\nint x = 1;"],
             'swift: single-line comment' => [new SwiftLanguage(), "// comment\nvar x = 1"],
             'kotlin: single-line comment' => [new KotlinLanguage(), "// comment\nval x = 1"],
@@ -298,6 +324,8 @@ final class CrossLanguageSemanticTest extends TestCase
             'rust: integer' => [new RustLanguage(), 'let x = 42;', '42'],
             'ruby: integer' => [new RubyLanguage(), 'x = 42', '42'],
             'java: integer' => [new JavaLanguage(), 'int x = 42;', '42'],
+            'c: integer' => [new CLanguage(), 'int x = 42;', '42'],
+            'cpp: integer with separators' => [new CppLanguage(), "int x = 4'200;", "4'200"],
             'csharp: integer' => [new CSharpLanguage(), 'int x = 42;', '42'],
             'swift: integer' => [new SwiftLanguage(), 'var x = 42', '42'],
             'kotlin: integer' => [new KotlinLanguage(), 'val x = 42', '42'],
@@ -321,6 +349,8 @@ final class CrossLanguageSemanticTest extends TestCase
             'rust: function' => [new RustLanguage(), 'fn greet() {}'],
             'ruby: function' => [new RubyLanguage(), "def greet\nend"],
             'java: method' => [new JavaLanguage(), 'class X { void greet() {} }'],
+            'c: function' => [new CLanguage(), 'void greet(void) {}'],
+            'cpp: method' => [new CppLanguage(), 'class X { void greet() {} };'],
             'csharp: method' => [new CSharpLanguage(), 'class X { void Greet() {} }'],
             'swift: function' => [new SwiftLanguage(), 'func greet() {}'],
             'kotlin: function' => [new KotlinLanguage(), 'fun greet() {}'],
@@ -560,6 +590,8 @@ final class CrossLanguageSemanticTest extends TestCase
             'rust' => [new RustLanguage(), "fn greet(name: &str) -> String {\n    String::from(\"Hello\")\n}\n// comment\nlet x = 42;"],
             'ruby' => [new RubyLanguage(), "def greet(name)\n    'Hello'\nend\n# comment\nx = 42"],
             'java' => [new JavaLanguage(), "class Main {\n    String greet(String name) {\n        return \"Hello\";\n    }\n    // comment\n    int x = 42;\n}"],
+            'c' => [new CLanguage(), "#include <stdio.h>\nint greet(const char *name) {\n    return printf(\"Hello %s\", name);\n}\n// comment\nint x = 42;"],
+            'cpp' => [new CppLanguage(), "namespace app {\nstd::string greet(std::string name) {\n    return R\"(Hello)\" + name;\n}\n}\n// comment\nauto x = 42;"],
             'csharp' => [new CSharpLanguage(), "class Main {\n    string Greet(string name) {\n        return \"Hello\";\n    }\n    // comment\n    int x = 42;\n}"],
             'swift' => [new SwiftLanguage(), "func greet(name: String) -> String {\n    return \"Hello\"\n}\n// comment\nvar x = 42"],
             'typescript' => [new TypeScriptLanguage(), "function greet(name: string): string {\n    return \"Hello\";\n}\n// comment\nconst x: number = 42;"],

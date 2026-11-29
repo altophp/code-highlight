@@ -62,6 +62,12 @@ final class CodeParserTest extends TestCase
         yield 'zsh' => [' ZSH ', 'bash'];
         yield 'kt' => ['kt', 'kotlin'];
         yield 'kts' => [' KTS ', 'kotlin'];
+        yield 'h' => ['h', 'c'];
+        yield 'c++' => ['C++', 'cpp'];
+        yield 'cc' => ['cc', 'cpp'];
+        yield 'cxx' => ['cxx', 'cpp'];
+        yield 'hpp' => [' hpp ', 'cpp'];
+        yield 'hxx' => ['hxx', 'cpp'];
         yield 'php-snippet' => ['php-snippet', 'php'];
     }
 
@@ -86,6 +92,11 @@ final class CodeParserTest extends TestCase
 
         self::assertSame('kt', $parser->resolveLanguage('kt'));
         self::assertSame('kotlin', $parser->resolveLanguage('kotlin'));
+
+        $parser->registerLanguage(self::customLanguage('h'));
+
+        self::assertSame('h', $parser->resolveLanguage('h'));
+        self::assertSame('c', $parser->resolveLanguage('c'));
     }
 
     public function testAliasToAnUnregisteredLanguageIsNotResolved(): void
@@ -94,6 +105,7 @@ final class CodeParserTest extends TestCase
 
         self::assertSame('zsh', $parser->resolveLanguage('zsh'));
         self::assertSame('kt', $parser->resolveLanguage('kt'));
+        self::assertSame('c++', $parser->resolveLanguage('c++'));
 
         $this->expectException(LanguageNotFoundException::class);
         $this->expectExceptionMessage('zsh');

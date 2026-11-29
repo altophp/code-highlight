@@ -264,4 +264,22 @@ return [
         'featured' => false,
         'notes' => 'Assignments, booleans, quoted values, URLs, and interpolation.',
     ],
+    [
+        'id' => 'c',
+        'name' => 'C',
+        'category' => 'Programming',
+        'extension' => 'c',
+        'source' => 'languages/c.c',
+        'featured' => false,
+        'notes' => 'Includes, macros, typedefs, pointers, compound literals, and calls.',
+    ],
+    [
+        'id' => 'cpp',
+        'name' => 'C++',
+        'category' => 'Programming',
+        'extension' => 'cpp',
+        'source' => 'languages/cpp.cpp',
+        'featured' => false,
+        'notes' => 'Namespaces, templates, concepts, trailing return types, and calls.',
+    ],
 ];

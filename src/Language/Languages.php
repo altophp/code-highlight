@@ -52,6 +52,8 @@ final class Languages
             new DockerfileLanguage(),
             new DiffLanguage(),
             new DotEnvLanguage(),
+            new CLanguage(),
+            new CppLanguage(),
         ];
     }
 
@@ -71,6 +73,12 @@ final class Languages
             'zsh' => 'bash',
             'kt' => 'kotlin',
             'kts' => 'kotlin',
+            'h' => 'c',
+            'c++' => 'cpp',
+            'cc' => 'cpp',
+            'cxx' => 'cpp',
+            'hpp' => 'cpp',
+            'hxx' => 'cpp',
         ];
     }
 }
