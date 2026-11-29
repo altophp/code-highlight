@@ -49,8 +49,12 @@ class JavaScriptLexer
     public function tokenize(string $code): array
     {
         $tokens = [];
-        $position = 0;
+        $position = JavaScriptScanner::hashbangLength($code);
         $length = strlen($code);
+
+        if ($position > 0) {
+            $tokens[] = new JavaScriptToken(substr($code, 0, $position), JavaScriptTokenType::Comment);
+        }
 
         while ($position < $length) {
             $char = $code[$position];
@@ -170,18 +174,30 @@ class JavaScriptLexer
                 continue;
             }
 
-            // Identifiers and keywords
-            if (preg_match('/[a-zA-Z_$]/', $char)) {
-                $identifier = $this->parseIdentifier($code, $position);
-                $type = $this->classifyIdentifier($identifier);
-                $tokens[] = new JavaScriptToken($identifier, $type);
-                $position += strlen($identifier);
+            // Private class member: #name
+            if ('#' === $char && ($nameLength = JavaScriptScanner::identifierLength($code, $position + 1)) > 0) {
+                $tokens[] = new JavaScriptToken(substr($code, $position, $nameLength + 1), JavaScriptTokenType::Identifier);
+                $position += $nameLength + 1;
 
                 continue;
             }
 
-            // Unknown character - skip
-            ++$position;
+            // Identifiers and keywords, including non-ASCII letters and \u escapes
+            $identifierLength = JavaScriptScanner::identifierLength($code, $position);
+            if ($identifierLength > 0) {
+                $identifier = substr($code, $position, $identifierLength);
+                $type = $this->classifyIdentifier($identifier);
+                $tokens[] = new JavaScriptToken($identifier, $type);
+                $position += $identifierLength;
+
+                continue;
+            }
+
+            // Any other character is kept whole, so the token texts still rebuild the source
+            $character = substr($code, $position, JavaScriptScanner::characterLength($code, $position));
+            $type = JavaScriptScanner::isUnicodeWhitespace($character) ? JavaScriptTokenType::Whitespace : JavaScriptTokenType::Text;
+            $tokens[] = new JavaScriptToken($character, $type);
+            $position += strlen($character);
         }
 
         return $tokens;
@@ -406,7 +422,7 @@ class JavaScriptLexer
                 ++$position;
             }
 
-            return $number;
+            return $number . $this->bigIntSuffix($code, $position);
         }
 
         // Binary: 0b...
@@ -418,7 +434,7 @@ class JavaScriptLexer
                 ++$position;
             }
 
-            return $number;
+            return $number . $this->bigIntSuffix($code, $position);
         }
 
         // Octal: 0o...
@@ -430,13 +446,18 @@ class JavaScriptLexer
                 ++$position;
             }
 
-            return $number;
+            return $number . $this->bigIntSuffix($code, $position);
         }
 
         // Integer and decimal
         while ($position < $length && ctype_digit($code[$position])) {
             $number .= $code[$position];
             ++$position;
+        }
+
+        // BigInt: 123n
+        if ('n' === ($code[$position] ?? '')) {
+            return $number . 'n';
         }
 
         // Decimal part
@@ -466,6 +487,14 @@ class JavaScriptLexer
         return $number;
     }
 
+    /**
+     * The "n" suffix of a BigInt literal at $position, or an empty string.
+     */
+    private function bigIntSuffix(string $code, int $position): string
+    {
+        return 'n' === ($code[$position] ?? '') ? 'n' : '';
+    }
+
     private function parseOperator(string $code, int $position): string
     {
         $length = strlen($code);
@@ -489,19 +518,6 @@ class JavaScriptLexer
 
         // Single-character operator
         return $char;
-    }
-
-    private function parseIdentifier(string $code, int $position): string
-    {
-        $identifier = '';
-        $length = strlen($code);
-
-        while ($position < $length && preg_match('/[a-zA-Z0-9_$]/', $code[$position])) {
-            $identifier .= $code[$position];
-            ++$position;
-        }
-
-        return $identifier;
     }
 
     private function classifyIdentifier(string $identifier): JavaScriptTokenType

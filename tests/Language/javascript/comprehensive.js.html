@@ -41,7 +41,7 @@
 <span class="alto-keyword">const</span> <span class="alto-variable">hexNumber</span> <span class="alto-operator">=</span> <span class="alto-number">0xFF</span><span class="alto-punctuation">;</span>
 <span class="alto-keyword">const</span> <span class="alto-variable">binaryNumber</span> <span class="alto-operator">=</span> <span class="alto-number">0b1010</span><span class="alto-punctuation">;</span>
 <span class="alto-keyword">const</span> <span class="alto-variable">octalNumber</span> <span class="alto-operator">=</span> <span class="alto-number">0o755</span><span class="alto-punctuation">;</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">bigInt</span> <span class="alto-operator">=</span> <span class="alto-number">123456789012345678901234567890</span><span class="alto-variable">n</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">bigInt</span> <span class="alto-operator">=</span> <span class="alto-number">123456789012345678901234567890n</span><span class="alto-punctuation">;</span>
 
 <span class="alto-keyword">const</span> <span class="alto-variable">boolTrue</span> <span class="alto-operator">=</span> <span class="alto-number">true</span><span class="alto-punctuation">;</span>
 <span class="alto-keyword">const</span> <span class="alto-variable">boolFalse</span> <span class="alto-operator">=</span> <span class="alto-number">false</span><span class="alto-punctuation">;</span>
@@ -180,15 +180,15 @@
 <span class="alto-punctuation">}</span>
 
 <span class="alto-comment">// Function expression</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">functionExpression</span> <span class="alto-operator">=</span> <span class="alto-keyword">function</span><span class="alto-punctuation">(</span><span class="alto-variable">x</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+<span class="alto-keyword">const</span> <span class="alto-function">functionExpression</span> <span class="alto-operator">=</span> <span class="alto-keyword">function</span><span class="alto-punctuation">(</span><span class="alto-variable">x</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
   <span class="alto-keyword">return</span> <span class="alto-variable">x</span> <span class="alto-operator">*</span> <span class="alto-number">2</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Arrow functions</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">arrowFunction</span> <span class="alto-operator">=</span> <span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-string">&#039;simple&#039;</span><span class="alto-punctuation">;</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">arrowWithParam</span> <span class="alto-operator">=</span> <span class="alto-punctuation">(</span><span class="alto-variable">x</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">x</span> <span class="alto-operator">*</span> <span class="alto-number">2</span><span class="alto-punctuation">;</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">arrowMultiParam</span> <span class="alto-operator">=</span> <span class="alto-punctuation">(</span><span class="alto-variable">x</span><span class="alto-punctuation">,</span> <span class="alto-variable">y</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">x</span> <span class="alto-operator">+</span> <span class="alto-variable">y</span><span class="alto-punctuation">;</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">arrowWithBlock</span> <span class="alto-operator">=</span> <span class="alto-punctuation">(</span><span class="alto-variable">x</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-punctuation">{</span>
+<span class="alto-keyword">const</span> <span class="alto-function">arrowFunction</span> <span class="alto-operator">=</span> <span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-string">&#039;simple&#039;</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-function">arrowWithParam</span> <span class="alto-operator">=</span> <span class="alto-punctuation">(</span><span class="alto-variable">x</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">x</span> <span class="alto-operator">*</span> <span class="alto-number">2</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-function">arrowMultiParam</span> <span class="alto-operator">=</span> <span class="alto-punctuation">(</span><span class="alto-variable">x</span><span class="alto-punctuation">,</span> <span class="alto-variable">y</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">x</span> <span class="alto-operator">+</span> <span class="alto-variable">y</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-function">arrowWithBlock</span> <span class="alto-operator">=</span> <span class="alto-punctuation">(</span><span class="alto-variable">x</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-punctuation">{</span>
   <span class="alto-keyword">const</span> <span class="alto-variable">result</span> <span class="alto-operator">=</span> <span class="alto-variable">x</span> <span class="alto-operator">*</span> <span class="alto-number">2</span><span class="alto-punctuation">;</span>
   <span class="alto-keyword">return</span> <span class="alto-variable">result</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span><span class="alto-punctuation">;</span>
@@ -215,7 +215,7 @@
 <span class="alto-punctuation">}</span>
 
 <span class="alto-comment">// Async arrow function</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">asyncArrow</span> <span class="alto-operator">=</span> <span class="alto-keyword">async</span> <span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-punctuation">{</span>
+<span class="alto-keyword">const</span> <span class="alto-function">asyncArrow</span> <span class="alto-operator">=</span> <span class="alto-keyword">async</span> <span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-punctuation">{</span>
   <span class="alto-keyword">const</span> <span class="alto-variable">data</span> <span class="alto-operator">=</span> <span class="alto-keyword">await</span> <span class="alto-function">fetch</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;/api/data&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
   <span class="alto-keyword">return</span> <span class="alto-variable">data</span><span class="alto-punctuation">.</span><span class="alto-function">json</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span><span class="alto-punctuation">;</span>
@@ -253,7 +253,7 @@
   <span class="alto-punctuation">}</span>
 <span class="alto-punctuation">}</span>
 
-<span class="alto-keyword">class</span> <span class="alto-type">DerivedClass</span> <span class="alto-keyword">extends</span> <span class="alto-variable">BaseClass</span> <span class="alto-punctuation">{</span>
+<span class="alto-keyword">class</span> <span class="alto-type">DerivedClass</span> <span class="alto-keyword">extends</span> <span class="alto-type">BaseClass</span> <span class="alto-punctuation">{</span>
   <span class="alto-function">constructor</span><span class="alto-punctuation">(</span><span class="alto-variable">name</span><span class="alto-punctuation">,</span> <span class="alto-variable">age</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
     <span class="alto-keyword">super</span><span class="alto-punctuation">(</span><span class="alto-variable">name</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
     <span class="alto-variable-special">this</span><span class="alto-punctuation">.</span><span class="alto-variable">age</span> <span class="alto-operator">=</span> <span class="alto-variable">age</span><span class="alto-punctuation">;</span>
@@ -313,11 +313,11 @@
 
 <span class="alto-comment">// If-else</span>
 <span class="alto-keyword">if</span> <span class="alto-punctuation">(</span><span class="alto-variable">condition</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
-  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;true&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;true&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span> <span class="alto-keyword">else</span> <span class="alto-keyword">if</span> <span class="alto-punctuation">(</span><span class="alto-variable">otherCondition</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
-  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;other&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;other&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span> <span class="alto-keyword">else</span> <span class="alto-punctuation">{</span>
-  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;false&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;false&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span>
 
 <span class="alto-comment">// Ternary</span>
@@ -326,29 +326,29 @@
 <span class="alto-comment">// Switch</span>
 <span class="alto-keyword">switch</span> <span class="alto-punctuation">(</span><span class="alto-variable">value</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
   <span class="alto-keyword">case</span> <span class="alto-number">1</span><span class="alto-operator">:</span>
-    <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;one&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+    <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;one&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
     <span class="alto-keyword">break</span><span class="alto-punctuation">;</span>
   <span class="alto-keyword">case</span> <span class="alto-number">2</span><span class="alto-operator">:</span>
   <span class="alto-keyword">case</span> <span class="alto-number">3</span><span class="alto-operator">:</span>
-    <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;two or three&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+    <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;two or three&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
     <span class="alto-keyword">break</span><span class="alto-punctuation">;</span>
   <span class="alto-keyword">default</span><span class="alto-operator">:</span>
-    <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;other&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+    <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;other&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span>
 
 <span class="alto-comment">// For loop</span>
 <span class="alto-keyword">for</span> <span class="alto-punctuation">(</span><span class="alto-keyword">let</span> <span class="alto-variable">i</span> <span class="alto-operator">=</span> <span class="alto-number">0</span><span class="alto-punctuation">;</span> <span class="alto-variable">i</span> <span class="alto-operator">&lt;</span> <span class="alto-number">10</span><span class="alto-punctuation">;</span> <span class="alto-variable">i</span><span class="alto-operator">++</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
-  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">log</span><span class="alto-punctuation">(</span><span class="alto-variable">i</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-variable">i</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span>
 
 <span class="alto-comment">// For-in loop</span>
 <span class="alto-keyword">for</span> <span class="alto-punctuation">(</span><span class="alto-keyword">const</span> <span class="alto-variable">key</span> <span class="alto-keyword">in</span> <span class="alto-variable">object</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
-  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">log</span><span class="alto-punctuation">(</span><span class="alto-variable">key</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-variable">key</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span>
 
 <span class="alto-comment">// For-of loop</span>
 <span class="alto-keyword">for</span> <span class="alto-punctuation">(</span><span class="alto-keyword">const</span> <span class="alto-variable">item</span> <span class="alto-keyword">of</span> <span class="alto-variable">array</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
-  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">log</span><span class="alto-punctuation">(</span><span class="alto-variable">item</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-variable">item</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span>
 
 <span class="alto-comment">// While loop</span>
@@ -366,92 +366,92 @@
 <span class="alto-comment">// ============================================================================</span>
 
 <span class="alto-keyword">try</span> <span class="alto-punctuation">{</span>
-  <span class="alto-variable">riskyOperation</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+  <span class="alto-function">riskyOperation</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span> <span class="alto-keyword">catch</span> <span class="alto-punctuation">(</span><span class="alto-variable">error</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
-  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">error</span><span class="alto-punctuation">(</span><span class="alto-variable">error</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+  <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">error</span><span class="alto-punctuation">(</span><span class="alto-variable">error</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span> <span class="alto-keyword">finally</span> <span class="alto-punctuation">{</span>
-  <span class="alto-variable">cleanup</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+  <span class="alto-function">cleanup</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span>
 
 <span class="alto-comment">// ============================================================================</span>
 <span class="alto-comment">// Promises</span>
 <span class="alto-comment">// ============================================================================</span>
 
-<span class="alto-keyword">const</span> <span class="alto-variable">promise</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-variable">Promise</span><span class="alto-punctuation">(</span><span class="alto-punctuation">(</span><span class="alto-variable">resolve</span><span class="alto-punctuation">,</span> <span class="alto-variable">reject</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-punctuation">{</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">promise</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-type">Promise</span><span class="alto-punctuation">(</span><span class="alto-punctuation">(</span><span class="alto-variable">resolve</span><span class="alto-punctuation">,</span> <span class="alto-variable">reject</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-punctuation">{</span>
   <span class="alto-keyword">if</span> <span class="alto-punctuation">(</span><span class="alto-variable">success</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
-    <span class="alto-variable">resolve</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;Success!&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+    <span class="alto-function">resolve</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;Success!&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
   <span class="alto-punctuation">}</span> <span class="alto-keyword">else</span> <span class="alto-punctuation">{</span>
-    <span class="alto-variable">reject</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;Failed!&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+    <span class="alto-function">reject</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;Failed!&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
   <span class="alto-punctuation">}</span>
 <span class="alto-punctuation">}</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-variable">promise</span>
-  <span class="alto-punctuation">.</span><span class="alto-variable">then</span><span class="alto-punctuation">(</span><span class="alto-variable">result</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">log</span><span class="alto-punctuation">(</span><span class="alto-variable">result</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
-  <span class="alto-punctuation">.</span><span class="alto-keyword">catch</span><span class="alto-punctuation">(</span><span class="alto-variable">error</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">error</span><span class="alto-punctuation">(</span><span class="alto-variable">error</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
-  <span class="alto-punctuation">.</span><span class="alto-keyword">finally</span><span class="alto-punctuation">(</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-variable">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;Done&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+  <span class="alto-punctuation">.</span><span class="alto-function">then</span><span class="alto-punctuation">(</span><span class="alto-variable">result</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-variable">result</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
+  <span class="alto-punctuation">.</span><span class="alto-function">catch</span><span class="alto-punctuation">(</span><span class="alto-variable">error</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">error</span><span class="alto-punctuation">(</span><span class="alto-variable">error</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
+  <span class="alto-punctuation">.</span><span class="alto-function">finally</span><span class="alto-punctuation">(</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">console</span><span class="alto-punctuation">.</span><span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;Done&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Promise methods</span>
-<span class="alto-variable">Promise</span><span class="alto-punctuation">.</span><span class="alto-variable">all</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span><span class="alto-variable">promise1</span><span class="alto-punctuation">,</span> <span class="alto-variable">promise2</span><span class="alto-punctuation">,</span> <span class="alto-variable">promise3</span><span class="alto-punctuation">]</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
-<span class="alto-variable">Promise</span><span class="alto-punctuation">.</span><span class="alto-variable">race</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span><span class="alto-variable">promise1</span><span class="alto-punctuation">,</span> <span class="alto-variable">promise2</span><span class="alto-punctuation">]</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
-<span class="alto-variable">Promise</span><span class="alto-punctuation">.</span><span class="alto-variable">allSettled</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span><span class="alto-variable">promise1</span><span class="alto-punctuation">,</span> <span class="alto-variable">promise2</span><span class="alto-punctuation">]</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
-<span class="alto-variable">Promise</span><span class="alto-punctuation">.</span><span class="alto-variable">any</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span><span class="alto-variable">promise1</span><span class="alto-punctuation">,</span> <span class="alto-variable">promise2</span><span class="alto-punctuation">]</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-variable">Promise</span><span class="alto-punctuation">.</span><span class="alto-function">all</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span><span class="alto-variable">promise1</span><span class="alto-punctuation">,</span> <span class="alto-variable">promise2</span><span class="alto-punctuation">,</span> <span class="alto-variable">promise3</span><span class="alto-punctuation">]</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-variable">Promise</span><span class="alto-punctuation">.</span><span class="alto-function">race</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span><span class="alto-variable">promise1</span><span class="alto-punctuation">,</span> <span class="alto-variable">promise2</span><span class="alto-punctuation">]</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-variable">Promise</span><span class="alto-punctuation">.</span><span class="alto-function">allSettled</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span><span class="alto-variable">promise1</span><span class="alto-punctuation">,</span> <span class="alto-variable">promise2</span><span class="alto-punctuation">]</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-variable">Promise</span><span class="alto-punctuation">.</span><span class="alto-function">any</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span><span class="alto-variable">promise1</span><span class="alto-punctuation">,</span> <span class="alto-variable">promise2</span><span class="alto-punctuation">]</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// ============================================================================</span>
 <span class="alto-comment">// Advanced Features</span>
 <span class="alto-comment">// ============================================================================</span>
 
 <span class="alto-comment">// Symbols</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">symbol</span> <span class="alto-operator">=</span> <span class="alto-variable">Symbol</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;description&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">symbolFor</span> <span class="alto-operator">=</span> <span class="alto-variable">Symbol</span><span class="alto-punctuation">.</span><span class="alto-keyword">for</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;global&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">symbol</span> <span class="alto-operator">=</span> <span class="alto-function">Symbol</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;description&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">symbolFor</span> <span class="alto-operator">=</span> <span class="alto-variable">Symbol</span><span class="alto-punctuation">.</span><span class="alto-function">for</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;global&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Proxy</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">proxy</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-variable">Proxy</span><span class="alto-punctuation">(</span><span class="alto-variable">target</span><span class="alto-punctuation">,</span> <span class="alto-punctuation">{</span>
-  <span class="alto-keyword">get</span><span class="alto-punctuation">(</span><span class="alto-variable">target</span><span class="alto-punctuation">,</span> <span class="alto-variable">property</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">proxy</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-type">Proxy</span><span class="alto-punctuation">(</span><span class="alto-variable">target</span><span class="alto-punctuation">,</span> <span class="alto-punctuation">{</span>
+  <span class="alto-function">get</span><span class="alto-punctuation">(</span><span class="alto-variable">target</span><span class="alto-punctuation">,</span> <span class="alto-variable">property</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
     <span class="alto-keyword">return</span> <span class="alto-variable">property</span> <span class="alto-keyword">in</span> <span class="alto-variable">target</span> <span class="alto-operator">?</span> <span class="alto-variable">target</span><span class="alto-punctuation">[</span><span class="alto-variable">property</span><span class="alto-punctuation">]</span> <span class="alto-operator">:</span> <span class="alto-string">&#039;default&#039;</span><span class="alto-punctuation">;</span>
   <span class="alto-punctuation">}</span>
 <span class="alto-punctuation">}</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Reflect</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">hasProperty</span> <span class="alto-operator">=</span> <span class="alto-variable">Reflect</span><span class="alto-punctuation">.</span><span class="alto-variable">has</span><span class="alto-punctuation">(</span><span class="alto-variable">object</span><span class="alto-punctuation">,</span> <span class="alto-string">&#039;key&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">ownKeys</span> <span class="alto-operator">=</span> <span class="alto-variable">Reflect</span><span class="alto-punctuation">.</span><span class="alto-variable">ownKeys</span><span class="alto-punctuation">(</span><span class="alto-variable">object</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">hasProperty</span> <span class="alto-operator">=</span> <span class="alto-variable">Reflect</span><span class="alto-punctuation">.</span><span class="alto-function">has</span><span class="alto-punctuation">(</span><span class="alto-variable">object</span><span class="alto-punctuation">,</span> <span class="alto-string">&#039;key&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">ownKeys</span> <span class="alto-operator">=</span> <span class="alto-variable">Reflect</span><span class="alto-punctuation">.</span><span class="alto-function">ownKeys</span><span class="alto-punctuation">(</span><span class="alto-variable">object</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Map</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">map</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-variable">Map</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
-<span class="alto-variable">map</span><span class="alto-punctuation">.</span><span class="alto-keyword">set</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;key1&#039;</span><span class="alto-punctuation">,</span> <span class="alto-string">&#039;value1&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
-<span class="alto-variable">map</span><span class="alto-punctuation">.</span><span class="alto-keyword">set</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;key2&#039;</span><span class="alto-punctuation">,</span> <span class="alto-string">&#039;value2&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">map</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-type">Map</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-variable">map</span><span class="alto-punctuation">.</span><span class="alto-function">set</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;key1&#039;</span><span class="alto-punctuation">,</span> <span class="alto-string">&#039;value1&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-variable">map</span><span class="alto-punctuation">.</span><span class="alto-function">set</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;key2&#039;</span><span class="alto-punctuation">,</span> <span class="alto-string">&#039;value2&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Set</span>
-<span class="alto-keyword">const</span> <span class="alto-keyword">set</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-variable">Set</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span><span class="alto-number">1</span><span class="alto-punctuation">,</span> <span class="alto-number">2</span><span class="alto-punctuation">,</span> <span class="alto-number">3</span><span class="alto-punctuation">,</span> <span class="alto-number">3</span><span class="alto-punctuation">,</span> <span class="alto-number">4</span><span class="alto-punctuation">]</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">set</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-type">Set</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span><span class="alto-number">1</span><span class="alto-punctuation">,</span> <span class="alto-number">2</span><span class="alto-punctuation">,</span> <span class="alto-number">3</span><span class="alto-punctuation">,</span> <span class="alto-number">3</span><span class="alto-punctuation">,</span> <span class="alto-number">4</span><span class="alto-punctuation">]</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// WeakMap and WeakSet</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">weakMap</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-variable">WeakMap</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">weakSet</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-variable">WeakSet</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">weakMap</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-type">WeakMap</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">weakSet</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-type">WeakSet</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// ============================================================================</span>
 <span class="alto-comment">// typeof and instanceof</span>
 <span class="alto-comment">// ============================================================================</span>
 
 <span class="alto-keyword">const</span> <span class="alto-variable">typeCheck</span> <span class="alto-operator">=</span> <span class="alto-keyword">typeof</span> <span class="alto-variable">variable</span><span class="alto-punctuation">;</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">instanceCheck</span> <span class="alto-operator">=</span> <span class="alto-variable">object</span> <span class="alto-keyword">instanceof</span> <span class="alto-variable">Class</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">instanceCheck</span> <span class="alto-operator">=</span> <span class="alto-variable">object</span> <span class="alto-keyword">instanceof</span> <span class="alto-type">Class</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// ============================================================================</span>
 <span class="alto-comment">// this keyword</span>
 <span class="alto-comment">// ============================================================================</span>
 
 <span class="alto-keyword">const</span> <span class="alto-variable">obj</span> <span class="alto-operator">=</span> <span class="alto-punctuation">{</span>
-  <span class="alto-variable">method</span><span class="alto-operator">:</span> <span class="alto-keyword">function</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+  <span class="alto-function">method</span><span class="alto-operator">:</span> <span class="alto-keyword">function</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
     <span class="alto-keyword">return</span> <span class="alto-variable-special">this</span><span class="alto-punctuation">;</span>
   <span class="alto-punctuation">}</span><span class="alto-punctuation">,</span>
-  <span class="alto-variable">arrow</span><span class="alto-operator">:</span> <span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable-special">this</span>
+  <span class="alto-function">arrow</span><span class="alto-operator">:</span> <span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable-special">this</span>
 <span class="alto-punctuation">}</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// ============================================================================</span>
 <span class="alto-comment">// new keyword</span>
 <span class="alto-comment">// ============================================================================</span>
 
-<span class="alto-keyword">const</span> <span class="alto-variable">instance</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-variable">MyClass</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">date</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-variable">Date</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
-<span class="alto-keyword">const</span> <span class="alto-variable">error</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-variable">Error</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;message&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">instance</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-type">MyClass</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">date</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-type">Date</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">error</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-type">Error</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;message&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// ============================================================================</span>
 <span class="alto-comment">// Getter/Setter (outside class)</span>
@@ -459,10 +459,10 @@
 
 <span class="alto-keyword">const</span> <span class="alto-variable">objectWithGetSet</span> <span class="alto-operator">=</span> <span class="alto-punctuation">{</span>
   <span class="alto-variable">_value</span><span class="alto-operator">:</span> <span class="alto-number">0</span><span class="alto-punctuation">,</span>
-  <span class="alto-keyword">get</span> <span class="alto-variable">value</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+  <span class="alto-keyword">get</span> <span class="alto-function">value</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
     <span class="alto-keyword">return</span> <span class="alto-variable-special">this</span><span class="alto-punctuation">.</span><span class="alto-variable">_value</span><span class="alto-punctuation">;</span>
   <span class="alto-punctuation">}</span><span class="alto-punctuation">,</span>
-  <span class="alto-keyword">set</span> <span class="alto-variable">value</span><span class="alto-punctuation">(</span><span class="alto-variable">v</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+  <span class="alto-keyword">set</span> <span class="alto-function">value</span><span class="alto-punctuation">(</span><span class="alto-variable">v</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
     <span class="alto-variable-special">this</span><span class="alto-punctuation">.</span><span class="alto-variable">_value</span> <span class="alto-operator">=</span> <span class="alto-variable">v</span><span class="alto-punctuation">;</span>
   <span class="alto-punctuation">}</span>
 <span class="alto-punctuation">}</span><span class="alto-punctuation">;</span>
@@ -485,7 +485,7 @@
   <span class="alto-punctuation">}</span><span class="alto-punctuation">,</span> <span class="alto-string">&#039;&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span>
 
-<span class="alto-keyword">const</span> <span class="alto-variable">tagged</span> <span class="alto-operator">=</span> <span class="alto-variable">tag</span><span class="alto-string">`Hello </span><span class="alto-string">${name}</span><span class="alto-string">, you are </span><span class="alto-string">${age}</span><span class="alto-string"> years old`</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">const</span> <span class="alto-variable">tagged</span> <span class="alto-operator">=</span> <span class="alto-function">tag</span><span class="alto-string">`Hello </span><span class="alto-string">${name}</span><span class="alto-string">, you are </span><span class="alto-string">${age}</span><span class="alto-string"> years old`</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// ============================================================================</span>
 <span class="alto-comment">// Complex Expressions</span>

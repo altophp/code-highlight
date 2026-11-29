@@ -100,13 +100,19 @@ final class TypeScriptLanguageTest extends TestCase
     public function testParseTypeAssertion(): void
     {
         $tokens = $this->parse('const x = <string>value');
-        $this->assertTokenExists($tokens, '<string>', Scope::Meta);
+        $this->assertTokenExists($tokens, '<', Scope::Operator);
+        $this->assertTokenExists($tokens, 'string', Scope::BuiltInType);
+        $this->assertTokenExists($tokens, '>', Scope::Operator);
+        $this->assertTokenExists($tokens, 'value', Scope::Variable);
     }
 
     public function testParseTypeAssertionNested(): void
     {
         $tokens = $this->parse('const x = <Array<string>>value');
-        $this->assertTokenExists($tokens, '<Array<string>>', Scope::Meta);
+        $this->assertTokenExists($tokens, 'Array', Scope::TypeReference);
+        $this->assertTokenExists($tokens, 'string', Scope::BuiltInType);
+        $this->assertTokenExists($tokens, '>>', Scope::Operator);
+        $this->assertTokenExists($tokens, 'value', Scope::Variable);
     }
 
     public function testParseRegexLiteral(): void
@@ -310,11 +316,14 @@ final class TypeScriptLanguageTest extends TestCase
     public function testParseBuiltInTypes(): void
     {
         // These are recognized as BuiltInType in type annotation context
-        $types = ['string', 'number', 'boolean', 'object', 'undefined'];
+        $types = ['string', 'number', 'boolean', 'object', 'any', 'unknown', 'never', 'bigint', 'symbol'];
         foreach ($types as $type) {
             $tokens = $this->parse("let x: {$type}");
             $this->assertTokenExists($tokens, $type, Scope::BuiltInType);
         }
+
+        // The undefined type has the scope of the undefined value
+        $this->assertTokenExists($this->parse('let x: undefined'), 'undefined', Scope::Null);
     }
 
     public function testParseTypeKeywordsAsKeywords(): void
