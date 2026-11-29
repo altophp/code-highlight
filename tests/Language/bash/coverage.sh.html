@@ -1,17 +1,17 @@
 <pre class="alto-highlight language-bash"><code class="language-bash"><span class="alto-comment"># Comment at start</span>
 <span class="alto-function">echo</span> <span class="alto-string">&quot;Double quoted \&quot;string\&quot; with backslash \\&quot;</span>
-<span class="alto-string">echo &#039;Single quoted string&#039;</span>
-<span class="alto-string">cat &lt;&lt;EOF</span>
+<span class="alto-function">echo</span> <span class="alto-string">&#039;Single quoted string&#039;</span>
+<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;</span><span class="alto-keyword">EOF</span>
 <span class="alto-string">Here doc content</span>
-<span class="alto-string">EOF</span>
-<span class="alto-string">cat &lt;&lt;-INDENTED</span>
+<span class="alto-keyword">EOF</span>
+<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;-</span><span class="alto-keyword">INDENTED</span>
 <span class="alto-string">	Indented here doc</span>
-<span class="alto-string">INDENTED</span>
-<span class="alto-string">var=$(( 1 + 2 * (3 - 1) ))</span>
-<span class="alto-string">result=$(date +%Y)</span>
-<span class="alto-string">legacy=`ls -la`</span>
-<span class="alto-string">echo ${complex_var} $simple_var $? $# $@</span>
-<span class="alto-string">if [ -f file ]; then</span>
-<span class="alto-string">  exit 0</span>
-<span class="alto-string">fi</span>
+<span class="alto-keyword">INDENTED</span>
+<span class="alto-variable">var</span><span class="alto-operator">=</span><span class="alto-punctuation">$((</span> <span class="alto-number">1</span> <span class="alto-operator">+</span> <span class="alto-number">2</span> <span class="alto-operator">*</span> <span class="alto-punctuation">(</span><span class="alto-number">3</span> <span class="alto-operator">-</span> <span class="alto-number">1</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">))</span>
+<span class="alto-variable">result</span><span class="alto-operator">=</span><span class="alto-punctuation">$(</span><span class="alto-punctuation">date</span> <span class="alto-operator">+</span><span class="alto-operator">%</span><span class="alto-punctuation">Y</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">legacy</span><span class="alto-operator">=</span><span class="alto-punctuation">`</span><span class="alto-punctuation">ls</span> <span class="alto-punctuation">-la</span><span class="alto-punctuation">`</span>
+<span class="alto-function">echo</span> <span class="alto-variable">${complex_var}</span> <span class="alto-variable">$simple_var</span> <span class="alto-variable">$?</span> <span class="alto-variable">$#</span> <span class="alto-variable">$@</span>
+<span class="alto-keyword">if</span> <span class="alto-punctuation">[</span> <span class="alto-keyword">-f</span> <span class="alto-punctuation">file</span> <span class="alto-punctuation">]</span><span class="alto-operator">;</span> <span class="alto-keyword">then</span>
+  <span class="alto-function">exit</span> <span class="alto-number">0</span>
+<span class="alto-keyword">fi</span>
 </code></pre>

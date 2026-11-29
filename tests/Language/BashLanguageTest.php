@@ -73,6 +73,12 @@ class BashLanguageTest extends LanguageTestCase
         $result = $method->invokeArgs($language, [$code, &$pos]);
         $this->assertSame('"test \" escaped"', $result);
 
+        $code = '"escaped backslash \\\\" after';
+        $pos = 0;
+        $result = $method->invokeArgs($language, [$code, &$pos]);
+        $this->assertSame('"escaped backslash \\\\"', $result);
+        $this->assertSame(22, $pos);
+
         // parseSingleQuotedString
         $method = $reflection->getMethod('parseSingleQuotedString');
         $code = "'test'";
@@ -91,46 +97,5 @@ class BashLanguageTest extends LanguageTestCase
         $pos = 0;
         $result = $method->invokeArgs($language, [$code, &$pos]);
         $this->assertSame('${var}', $result);
-
-        // parseArithmetic
-        $method = $reflection->getMethod('parseArithmetic');
-        $code = '$((1+1))';
-        $pos = 0;
-        $result = $method->invokeArgs($language, [$code, &$pos]);
-        $this->assertSame('$((1+1))', $result);
-
-        // parseHereDoc
-        $method = $reflection->getMethod('parseHereDoc');
-        $code = "<<EOF\ncontent\nEOF";
-        $pos = 0;
-        $result = $method->invokeArgs($language, [$code, &$pos]);
-        $this->assertSame("<<EOF\ncontent\nEOF", $result);
-
-        $code = "<<-EOF\n\tcontent\nEOF";
-        $pos = 0;
-        $result = $method->invokeArgs($language, [$code, &$pos]);
-        $this->assertSame("<<-EOF\n\tcontent\nEOF", $result);
-
-        $code = "<< EOF \ncontent\nEOF";
-        $pos = 0;
-        $result = $method->invokeArgs($language, [$code, &$pos]);
-        $this->assertSame("<< EOF \ncontent\nEOF", $result);
-
-        // parseCommandSubstitution
-        $method = $reflection->getMethod('parseCommandSubstitution');
-        $code = '`ls`';
-        $pos = 0;
-        $result = $method->invokeArgs($language, [$code, &$pos]);
-        $this->assertSame('`ls`', $result);
-
-        $code = '$(ls)';
-        $pos = 0;
-        $result = $method->invokeArgs($language, [$code, &$pos]);
-        $this->assertSame('$(ls)', $result);
-
-        $code = '$(echo $(ls))';
-        $pos = 0;
-        $result = $method->invokeArgs($language, [$code, &$pos]);
-        $this->assertSame('$(echo $(ls))', $result);
     }
 }
