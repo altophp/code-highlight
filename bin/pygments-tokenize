@@ -50,6 +50,7 @@ LANGUAGE_MAP = {
     "swift": ("swift", {}),
     "python": ("python3", {}),
     "java": ("java", {}),
+    "kotlin": ("kotlin", {}),
     "csharp": ("csharp", {}),
     "dockerfile": ("docker", {}),
     "diff": ("diff", {}),

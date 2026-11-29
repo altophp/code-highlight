@@ -105,6 +105,13 @@ final class HighlighterTest extends TestCase
         $this->assertStringContainsString('<pre class="alto-highlight language-bash">', $sh);
         $this->assertSame('echo "$HOME"', $this->extractCodeText($sh));
         $this->assertStringContainsString('<pre class="alto-highlight language-bash">', $zsh);
+
+        $kt = $highlighter->highlight('val s = "x"', 'kt');
+        $kts = $highlighter->highlight('println(1)', 'KTS');
+
+        $this->assertStringContainsString('<pre class="alto-highlight language-kotlin">', $kt);
+        $this->assertSame('val s = "x"', $this->extractCodeText($kt));
+        $this->assertStringContainsString('<pre class="alto-highlight language-kotlin">', $kts);
     }
 
     public function testPhpLanguageParsesOneLineWithoutSyntheticContext(): void

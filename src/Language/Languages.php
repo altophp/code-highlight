@@ -47,6 +47,7 @@ final class Languages
             new SwiftLanguage(),
             new PythonLanguage(),
             new JavaLanguage(),
+            new KotlinLanguage(),
             new CSharpLanguage(),
             new DockerfileLanguage(),
             new DiffLanguage(),
@@ -68,6 +69,8 @@ final class Languages
             'php-snippet' => 'php',
             'sh' => 'bash',
             'zsh' => 'bash',
+            'kt' => 'kotlin',
+            'kts' => 'kotlin',
         ];
     }
 }

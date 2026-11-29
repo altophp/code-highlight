@@ -23,6 +23,7 @@ use Alto\Code\Highlight\Language\IniLanguage;
 use Alto\Code\Highlight\Language\JavaLanguage;
 use Alto\Code\Highlight\Language\JavaScriptLanguage;
 use Alto\Code\Highlight\Language\JsonLanguage;
+use Alto\Code\Highlight\Language\KotlinLanguage;
 use Alto\Code\Highlight\Language\LanguageInterface;
 use Alto\Code\Highlight\Language\PhpLanguage;
 use Alto\Code\Highlight\Language\PythonLanguage;
@@ -171,6 +172,16 @@ final class CrossLanguageSemanticTest extends TestCase
                 'class Foo { int f() { return 1; } }',
                 [['text' => 'return', 'scope_group' => 'keyword']],
             ],
+            'kotlin: fun keyword' => [
+                new KotlinLanguage(),
+                'fun test() {}',
+                [['text' => 'fun', 'scope_group' => 'keyword']],
+            ],
+            'kotlin: return keyword' => [
+                new KotlinLanguage(),
+                "fun f(): Int {\n    return 1\n}",
+                [['text' => 'return', 'scope_group' => 'keyword']],
+            ],
             'csharp: class keyword' => [
                 new CSharpLanguage(),
                 'class Foo {}',
@@ -233,6 +244,7 @@ final class CrossLanguageSemanticTest extends TestCase
             'java: string literal' => [new JavaLanguage(), 'String x = "hello";', 'hello'],
             'csharp: string literal' => [new CSharpLanguage(), 'string x = "hello";', 'hello'],
             'swift: string literal' => [new SwiftLanguage(), 'let x = "hello"', 'hello'],
+            'kotlin: string literal' => [new KotlinLanguage(), 'val x = "hello"', 'hello'],
             'typescript: string literal' => [new TypeScriptLanguage(), 'const x: string = "hello";', 'hello'],
             'sql: string literal' => [new SqlLanguage(), "SELECT * FROM t WHERE x = 'hello';", 'hello'],
             'json: string value' => [new JsonLanguage(), '{"key": "hello"}', 'hello'],
@@ -262,6 +274,8 @@ final class CrossLanguageSemanticTest extends TestCase
             'java: block comment' => [new JavaLanguage(), '/* comment */ int x = 1;'],
             'csharp: single-line comment' => [new CSharpLanguage(), "// comment\nint x = 1;"],
             'swift: single-line comment' => [new SwiftLanguage(), "// comment\nvar x = 1"],
+            'kotlin: single-line comment' => [new KotlinLanguage(), "// comment\nval x = 1"],
+            'kotlin: block comment' => [new KotlinLanguage(), '/* comment */ val x = 1'],
             'typescript: comment' => [new TypeScriptLanguage(), "// comment\nconst x = 1;"],
             'sql: comment' => [new SqlLanguage(), "-- comment\nSELECT 1;"],
             'yaml: comment' => [new YamlLanguage(), "# comment\nkey: value"],
@@ -286,6 +300,7 @@ final class CrossLanguageSemanticTest extends TestCase
             'java: integer' => [new JavaLanguage(), 'int x = 42;', '42'],
             'csharp: integer' => [new CSharpLanguage(), 'int x = 42;', '42'],
             'swift: integer' => [new SwiftLanguage(), 'var x = 42', '42'],
+            'kotlin: integer' => [new KotlinLanguage(), 'val x = 42', '42'],
             'typescript: integer' => [new TypeScriptLanguage(), 'const x: number = 42;', '42'],
             'sql: integer' => [new SqlLanguage(), 'SELECT * FROM t WHERE x = 42;', '42'],
             'json: integer' => [new JsonLanguage(), '{"x": 42}', '42'],
@@ -308,6 +323,7 @@ final class CrossLanguageSemanticTest extends TestCase
             'java: method' => [new JavaLanguage(), 'class X { void greet() {} }'],
             'csharp: method' => [new CSharpLanguage(), 'class X { void Greet() {} }'],
             'swift: function' => [new SwiftLanguage(), 'func greet() {}'],
+            'kotlin: function' => [new KotlinLanguage(), 'fun greet() {}'],
             'typescript: function' => [new TypeScriptLanguage(), 'function greet(): void {}'],
         ];
     }
@@ -547,6 +563,7 @@ final class CrossLanguageSemanticTest extends TestCase
             'csharp' => [new CSharpLanguage(), "class Main {\n    string Greet(string name) {\n        return \"Hello\";\n    }\n    // comment\n    int x = 42;\n}"],
             'swift' => [new SwiftLanguage(), "func greet(name: String) -> String {\n    return \"Hello\"\n}\n// comment\nvar x = 42"],
             'typescript' => [new TypeScriptLanguage(), "function greet(name: string): string {\n    return \"Hello\";\n}\n// comment\nconst x: number = 42;"],
+            'kotlin' => [new KotlinLanguage(), "fun greet(name: String): String {\n    return \"Hello, \$name\"\n}\n// comment\nval x = 42"],
             'sql' => [new SqlLanguage(), "SELECT name FROM users WHERE age > 18;\n-- comment"],
             'json' => [new JsonLanguage(), '{"name": "John", "age": 30, "active": true}'],
             'yaml' => [new YamlLanguage(), "name: John\nage: 30\n# comment"],

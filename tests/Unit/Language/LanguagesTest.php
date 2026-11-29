@@ -55,6 +55,13 @@ final class LanguagesTest extends TestCase
         $this->assertContains('typescript', $identifiers);
     }
 
+    public function testGetDefaultLanguagesContainsKotlin(): void
+    {
+        $identifiers = array_map(fn($l) => $l->getIdentifier(), Languages::getDefaultLanguages());
+
+        $this->assertContains('kotlin', $identifiers);
+    }
+
     public function testDefaultAliasesTargetDefaultLanguages(): void
     {
         $identifiers = array_map(fn($l) => $l->getIdentifier(), Languages::getDefaultLanguages());
@@ -62,6 +69,8 @@ final class LanguagesTest extends TestCase
 
         $this->assertSame('bash', $aliases['sh']);
         $this->assertSame('bash', $aliases['zsh']);
+        $this->assertSame('kotlin', $aliases['kt']);
+        $this->assertSame('kotlin', $aliases['kts']);
         $this->assertSame('php', $aliases['php-snippet']);
 
         foreach ($aliases as $alias => $identifier) {

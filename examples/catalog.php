@@ -220,6 +220,15 @@ return [
         'notes' => 'Packages, records, classes, typed methods, streams, and references.',
     ],
     [
+        'id' => 'kotlin',
+        'name' => 'Kotlin',
+        'category' => 'Programming',
+        'extension' => 'kt',
+        'source' => 'languages/kotlin.kt',
+        'featured' => false,
+        'notes' => 'Data classes, default arguments, lambdas, string templates, and references.',
+    ],
+    [
         'id' => 'csharp',
         'name' => 'C#',
         'category' => 'Programming',
