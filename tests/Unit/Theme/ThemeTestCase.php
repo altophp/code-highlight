@@ -100,7 +100,7 @@ abstract class ThemeTestCase extends TestCase
             [Scope::TagName, 'tag-name', 'keyword'],
             [Scope::TagAttributeName, 'tag-attribute-name', 'variable'],
             [Scope::TagAttributeValue, 'tag-attribute-value', 'string'],
-            [Scope::MarkupText, 'markup-text', 'punctuation'],
+            [Scope::MarkupText, 'markup-text', ''],
             [Scope::SectionName, 'section-name', 'type'],
             [Scope::DiffAdded, 'diff-added', 'string'],
             [Scope::DiffRemoved, 'diff-removed', 'constant'],

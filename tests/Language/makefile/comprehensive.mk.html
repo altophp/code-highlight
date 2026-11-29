@@ -11,40 +11,40 @@
 <span class="alto-comment"># Variables - Simple Assignment</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">VAR</span> <span class="alto-operator">=</span> <span class="alto-punctuation">value</span>
-<span class="alto-variable">CC</span> <span class="alto-operator">=</span> <span class="alto-punctuation">gcc</span>
-<span class="alto-variable">CXX</span> <span class="alto-operator">=</span> <span class="alto-punctuation">g++</span>
-<span class="alto-variable">CFLAGS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">-Wall</span> <span class="alto-punctuation">-Wextra</span> <span class="alto-punctuation">-O2</span>
-<span class="alto-variable">LDFLAGS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">-lm</span>
+<span class="alto-variable">VAR</span> <span class="alto-operator">=</span> value
+<span class="alto-variable">CC</span> <span class="alto-operator">=</span> gcc
+<span class="alto-variable">CXX</span> <span class="alto-operator">=</span> g++
+<span class="alto-variable">CFLAGS</span> <span class="alto-operator">=</span> -Wall -Wextra -O2
+<span class="alto-variable">LDFLAGS</span> <span class="alto-operator">=</span> -lm
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Variables - Immediate Assignment</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">NOW</span> <span class="alto-operator">:=</span> <span class="alto-punctuation">$(</span><span class="alto-function">shell</span> <span class="alto-punctuation">date</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">SOURCES</span> <span class="alto-operator">:=</span> <span class="alto-punctuation">$(</span><span class="alto-function">wildcard</span> <span class="alto-punctuation">*.c</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">NOW</span> <span class="alto-operator">:=</span> <span class="alto-punctuation">$(</span><span class="alto-function">shell</span> date<span class="alto-punctuation">)</span>
+<span class="alto-variable">SOURCES</span> <span class="alto-operator">:=</span> <span class="alto-punctuation">$(</span><span class="alto-function">wildcard</span> *.c<span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Variables - Conditional Assignment</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">PREFIX</span> <span class="alto-operator">?=</span> <span class="alto-punctuation">/usr/local</span>
+<span class="alto-variable">PREFIX</span> <span class="alto-operator">?=</span> /usr/local
 <span class="alto-variable">DESTDIR</span> <span class="alto-operator">?=</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Variables - Append Assignment</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">CFLAGS</span> <span class="alto-operator">+=</span> <span class="alto-punctuation">-g</span>
-<span class="alto-variable">LDFLAGS</span> <span class="alto-operator">+=</span> <span class="alto-punctuation">-lpthread</span>
+<span class="alto-variable">CFLAGS</span> <span class="alto-operator">+=</span> -g
+<span class="alto-variable">LDFLAGS</span> <span class="alto-operator">+=</span> -lpthread
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Variable References</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">OUTPUT</span> <span class="alto-operator">=</span> <span class="alto-variable">$(PREFIX)</span><span class="alto-punctuation">/bin</span>
-<span class="alto-variable">INCLUDE</span> <span class="alto-operator">=</span> <span class="alto-variable">${PREFIX}</span><span class="alto-punctuation">/include</span>
-<span class="alto-variable">LIB_DIR</span> <span class="alto-operator">=</span> <span class="alto-variable">$(PREFIX)</span><span class="alto-punctuation">/lib</span>
+<span class="alto-variable">OUTPUT</span> <span class="alto-operator">=</span> <span class="alto-variable">$(PREFIX)</span>/bin
+<span class="alto-variable">INCLUDE</span> <span class="alto-operator">=</span> <span class="alto-variable">${PREFIX}</span>/include
+<span class="alto-variable">LIB_DIR</span> <span class="alto-operator">=</span> <span class="alto-variable">$(PREFIX)</span>/lib
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Automatic Variables</span>
@@ -62,46 +62,46 @@
 <span class="alto-comment"># .PHONY Targets</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-constant">.PHONY</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">all</span> <span class="alto-punctuation">clean</span> <span class="alto-punctuation">install</span> <span class="alto-punctuation">uninstall</span> <span class="alto-punctuation">test</span> <span class="alto-punctuation">help</span>
+<span class="alto-constant">.PHONY</span><span class="alto-punctuation">:</span> all clean install uninstall test help
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Default Target</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-function">all</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">build</span> <span class="alto-punctuation">test</span>
+<span class="alto-function">all</span><span class="alto-punctuation">:</span> build test
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Pattern Rules</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-function">%.o</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">%.c</span>
-	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$(CFLAGS)</span> <span class="alto-punctuation">-c</span> <span class="alto-variable">$&lt;</span> <span class="alto-punctuation">-o</span> <span class="alto-variable">$@</span>
+<span class="alto-function">%.o</span><span class="alto-punctuation">:</span> %.c
+	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$(CFLAGS)</span> -c <span class="alto-variable">$&lt;</span> -o <span class="alto-variable">$@</span>
 
-<span class="alto-function">%.o</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">%.cpp</span>
-	<span class="alto-variable">$(CXX)</span> <span class="alto-variable">$(CXXFLAGS)</span> <span class="alto-punctuation">-c</span> <span class="alto-variable">$&lt;</span> <span class="alto-punctuation">-o</span> <span class="alto-variable">$@</span>
+<span class="alto-function">%.o</span><span class="alto-punctuation">:</span> %.cpp
+	<span class="alto-variable">$(CXX)</span> <span class="alto-variable">$(CXXFLAGS)</span> -c <span class="alto-variable">$&lt;</span> -o <span class="alto-variable">$@</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Explicit Rules</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-function">build</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">$(</span><span class="alto-variable">SOURCES</span><span class="alto-punctuation">:</span><span class="alto-punctuation">.c</span><span class="alto-operator">=</span><span class="alto-punctuation">.o</span><span class="alto-punctuation">)</span>
-	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$(CFLAGS)</span> <span class="alto-variable">$^</span> <span class="alto-punctuation">-o</span> <span class="alto-punctuation">app</span> <span class="alto-variable">$(LDFLAGS)</span>
+<span class="alto-function">build</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">$(</span><span class="alto-variable">SOURCES</span><span class="alto-punctuation">:</span>.c<span class="alto-operator">=</span>.o<span class="alto-punctuation">)</span>
+	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$(CFLAGS)</span> <span class="alto-variable">$^</span> -o app <span class="alto-variable">$(LDFLAGS)</span>
 
-<span class="alto-function">program</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">main.o</span> <span class="alto-punctuation">utils.o</span>
-	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$^</span> <span class="alto-punctuation">-o</span> <span class="alto-variable">$@</span> <span class="alto-variable">$(LDFLAGS)</span>
+<span class="alto-function">program</span><span class="alto-punctuation">:</span> main.o utils.o
+	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$^</span> -o <span class="alto-variable">$@</span> <span class="alto-variable">$(LDFLAGS)</span>
 
-<span class="alto-function">main.o</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">main.c</span> <span class="alto-punctuation">header.h</span>
-	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$(CFLAGS)</span> <span class="alto-punctuation">-c</span> <span class="alto-variable">$&lt;</span> <span class="alto-punctuation">-o</span> <span class="alto-variable">$@</span>
+<span class="alto-function">main.o</span><span class="alto-punctuation">:</span> main.c header.h
+	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$(CFLAGS)</span> -c <span class="alto-variable">$&lt;</span> -o <span class="alto-variable">$@</span>
 
-<span class="alto-function">utils.o</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">utils.c</span> <span class="alto-punctuation">utils.h</span>
-	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$(CFLAGS)</span> <span class="alto-punctuation">-c</span> <span class="alto-variable">$&lt;</span> <span class="alto-punctuation">-o</span> <span class="alto-variable">$@</span>
+<span class="alto-function">utils.o</span><span class="alto-punctuation">:</span> utils.c utils.h
+	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$(CFLAGS)</span> -c <span class="alto-variable">$&lt;</span> -o <span class="alto-variable">$@</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Multiple Targets</span>
 <span class="alto-comment"># ==============================================================================</span>
 
 <span class="alto-function">lib.a</span><span class="alto-punctuation">:</span> <span class="alto-variable">$(OBJECTS)</span>
-	<span class="alto-function">ar</span> <span class="alto-punctuation">rcs</span> <span class="alto-variable">$@</span> <span class="alto-variable">$^</span>
+	<span class="alto-function">ar</span> rcs <span class="alto-variable">$@</span> <span class="alto-variable">$^</span>
 	<span class="alto-function">ranlib</span> <span class="alto-variable">$@</span>
 
 <span class="alto-comment"># ==============================================================================</span>
@@ -109,36 +109,36 @@
 <span class="alto-comment"># ==============================================================================</span>
 
 <span class="alto-function">install</span><span class="alto-punctuation">:</span>
-	<span class="alto-function">mkdir</span> <span class="alto-punctuation">-p</span> <span class="alto-variable">$(DESTDIR)</span><span class="alto-variable">$(PREFIX)</span><span class="alto-punctuation">/bin</span>
-	<span class="alto-function">cp</span> <span class="alto-punctuation">app</span> <span class="alto-variable">$(DESTDIR)</span><span class="alto-variable">$(PREFIX)</span><span class="alto-punctuation">/bin/</span>
-	<span class="alto-function">chmod</span> <span class="alto-number">755</span> <span class="alto-variable">$(DESTDIR)</span><span class="alto-variable">$(PREFIX)</span><span class="alto-punctuation">/bin/app</span>
+	<span class="alto-function">mkdir</span> -p <span class="alto-variable">$(DESTDIR)</span><span class="alto-variable">$(PREFIX)</span>/bin
+	<span class="alto-function">cp</span> app <span class="alto-variable">$(DESTDIR)</span><span class="alto-variable">$(PREFIX)</span>/bin/
+	<span class="alto-function">chmod</span> <span class="alto-number">755</span> <span class="alto-variable">$(DESTDIR)</span><span class="alto-variable">$(PREFIX)</span>/bin/app
 
 <span class="alto-function">uninstall</span><span class="alto-punctuation">:</span>
-	<span class="alto-function">rm</span> <span class="alto-punctuation">-f</span> <span class="alto-variable">$(DESTDIR)</span><span class="alto-variable">$(PREFIX)</span><span class="alto-punctuation">/bin/app</span>
+	<span class="alto-function">rm</span> -f <span class="alto-variable">$(DESTDIR)</span><span class="alto-variable">$(PREFIX)</span>/bin/app
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Conditional Directives</span>
 <span class="alto-comment"># ==============================================================================</span>
 
 <span class="alto-keyword">ifdef</span> <span class="alto-variable">DEBUG</span>
-<span class="alto-variable">CFLAGS</span> <span class="alto-operator">+=</span> <span class="alto-punctuation">-DDEBUG</span> <span class="alto-punctuation">-g</span>
+<span class="alto-variable">CFLAGS</span> <span class="alto-operator">+=</span> -DDEBUG -g
 <span class="alto-keyword">else</span>
-<span class="alto-variable">CFLAGS</span> <span class="alto-operator">+=</span> <span class="alto-punctuation">-DNDEBUG</span>
+<span class="alto-variable">CFLAGS</span> <span class="alto-operator">+=</span> -DNDEBUG
 <span class="alto-keyword">endif</span>
 
 <span class="alto-keyword">ifndef</span> <span class="alto-variable">VERBOSE</span>
 <span class="alto-constant">.SILENT</span><span class="alto-punctuation">:</span>
 <span class="alto-keyword">endif</span>
 
-<span class="alto-keyword">ifeq</span> <span class="alto-punctuation">(</span><span class="alto-variable">$(OS)</span><span class="alto-punctuation">,</span><span class="alto-punctuation">Windows_NT</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">EXE</span> <span class="alto-operator">=</span> <span class="alto-punctuation">.exe</span>
-<span class="alto-variable">RM</span> <span class="alto-operator">=</span> <span class="alto-punctuation">del</span>
+<span class="alto-keyword">ifeq</span> <span class="alto-punctuation">(</span><span class="alto-variable">$(OS)</span><span class="alto-punctuation">,</span>Windows_NT<span class="alto-punctuation">)</span>
+<span class="alto-variable">EXE</span> <span class="alto-operator">=</span> .exe
+<span class="alto-variable">RM</span> <span class="alto-operator">=</span> del
 <span class="alto-keyword">else</span>
 <span class="alto-variable">EXE</span> <span class="alto-operator">=</span>
-<span class="alto-variable">RM</span> <span class="alto-operator">=</span> <span class="alto-punctuation">rm</span> <span class="alto-punctuation">-f</span>
+<span class="alto-variable">RM</span> <span class="alto-operator">=</span> rm -f
 <span class="alto-keyword">endif</span>
 
-<span class="alto-keyword">ifneq</span> <span class="alto-punctuation">(</span><span class="alto-variable">$(MAKECMDGOALS)</span><span class="alto-punctuation">,</span><span class="alto-punctuation">clean</span><span class="alto-punctuation">)</span>
+<span class="alto-keyword">ifneq</span> <span class="alto-punctuation">(</span><span class="alto-variable">$(MAKECMDGOALS)</span><span class="alto-punctuation">,</span>clean<span class="alto-punctuation">)</span>
 <span class="alto-keyword">-include</span> <span class="alto-variable">$(DEPS)</span>
 <span class="alto-keyword">endif</span>
 
@@ -146,57 +146,57 @@
 <span class="alto-comment"># Include Directives</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-keyword">include</span> <span class="alto-punctuation">config.mk</span>
-<span class="alto-keyword">-include</span> <span class="alto-punctuation">local.mk</span>
-<span class="alto-keyword">sinclude</span> <span class="alto-punctuation">optional.mk</span>
+<span class="alto-keyword">include</span> config.mk
+<span class="alto-keyword">-include</span> local.mk
+<span class="alto-keyword">sinclude</span> optional.mk
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Functions - Text Manipulation</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">SOURCES_C</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">wildcard</span> <span class="alto-punctuation">src/*.c</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">SOURCES_CPP</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">wildcard</span> <span class="alto-punctuation">src/*.cpp</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">SOURCES_C</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">wildcard</span> src/*.c<span class="alto-punctuation">)</span>
+<span class="alto-variable">SOURCES_CPP</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">wildcard</span> src/*.cpp<span class="alto-punctuation">)</span>
 <span class="alto-variable">ALL_SOURCES</span> <span class="alto-operator">=</span> <span class="alto-variable">$(SOURCES_C)</span> <span class="alto-variable">$(SOURCES_CPP)</span>
 
-<span class="alto-variable">OBJECTS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">patsubst</span> <span class="alto-punctuation">%.c</span><span class="alto-punctuation">,</span><span class="alto-punctuation">%.o</span><span class="alto-punctuation">,</span><span class="alto-variable">$(SOURCES_C)</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">OBJECTS</span> <span class="alto-operator">+=</span> <span class="alto-punctuation">$(</span><span class="alto-function">patsubst</span> <span class="alto-punctuation">%.cpp</span><span class="alto-punctuation">,</span><span class="alto-punctuation">%.o</span><span class="alto-punctuation">,</span><span class="alto-variable">$(SOURCES_CPP)</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">OBJECTS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">patsubst</span> %.c<span class="alto-punctuation">,</span>%.o<span class="alto-punctuation">,</span><span class="alto-variable">$(SOURCES_C)</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">OBJECTS</span> <span class="alto-operator">+=</span> <span class="alto-punctuation">$(</span><span class="alto-function">patsubst</span> %.cpp<span class="alto-punctuation">,</span>%.o<span class="alto-punctuation">,</span><span class="alto-variable">$(SOURCES_CPP)</span><span class="alto-punctuation">)</span>
 
 <span class="alto-variable">DIRS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">sort</span> <span class="alto-punctuation">$(</span><span class="alto-function">dir</span> <span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
 
 <span class="alto-variable">BASENAMES</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">basename</span> <span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span>
 <span class="alto-variable">SUFFIXES</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">suffix</span> <span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span>
 
-<span class="alto-variable">DEPS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-variable">SOURCES</span><span class="alto-punctuation">:</span><span class="alto-punctuation">.c</span><span class="alto-operator">=</span><span class="alto-punctuation">.d</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">DEPS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-variable">SOURCES</span><span class="alto-punctuation">:</span>.c<span class="alto-operator">=</span>.d<span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Functions - File Names</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">SRC_DIR</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">dir</span> <span class="alto-punctuation">src/main.c</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">SRC_NAME</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">notdir</span> <span class="alto-punctuation">src/main.c</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">SRC_BASE</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">basename</span> <span class="alto-punctuation">src/main.c</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">SRC_SUFFIX</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">suffix</span> <span class="alto-punctuation">src/main.c</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">SRC_DIR</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">dir</span> src/main.c<span class="alto-punctuation">)</span>
+<span class="alto-variable">SRC_NAME</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">notdir</span> src/main.c<span class="alto-punctuation">)</span>
+<span class="alto-variable">SRC_BASE</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">basename</span> src/main.c<span class="alto-punctuation">)</span>
+<span class="alto-variable">SRC_SUFFIX</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">suffix</span> src/main.c<span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Functions - Substitution</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">FILES</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">subst</span> <span class="alto-punctuation">.c</span><span class="alto-punctuation">,</span><span class="alto-punctuation">.o</span><span class="alto-punctuation">,</span><span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">FILES2</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">patsubst</span> <span class="alto-punctuation">src/%</span><span class="alto-punctuation">,</span><span class="alto-punctuation">build/%</span><span class="alto-punctuation">,</span><span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">FILES</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">subst</span> .c<span class="alto-punctuation">,</span>.o<span class="alto-punctuation">,</span><span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">FILES2</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">patsubst</span> src/%<span class="alto-punctuation">,</span>build/%<span class="alto-punctuation">,</span><span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Functions - Filter</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">C_FILES</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">filter</span> <span class="alto-punctuation">%.c</span><span class="alto-punctuation">,</span><span class="alto-variable">$(ALL_SOURCES)</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">CPP_FILES</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">filter</span> <span class="alto-punctuation">%.cpp</span><span class="alto-punctuation">,</span><span class="alto-variable">$(ALL_SOURCES)</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">NO_TEST</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">filter-out</span> <span class="alto-punctuation">%_test.c</span><span class="alto-punctuation">,</span><span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">C_FILES</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">filter</span> %.c<span class="alto-punctuation">,</span><span class="alto-variable">$(ALL_SOURCES)</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">CPP_FILES</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">filter</span> %.cpp<span class="alto-punctuation">,</span><span class="alto-variable">$(ALL_SOURCES)</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">NO_TEST</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">filter-out</span> %_test.c<span class="alto-punctuation">,</span><span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Functions - String</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">STRIPPED</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">strip</span>   <span class="alto-punctuation">foo</span>   <span class="alto-punctuation">bar</span>   <span class="alto-punctuation">)</span>
+<span class="alto-variable">STRIPPED</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">strip</span>   foo   bar   <span class="alto-punctuation">)</span>
 <span class="alto-variable">FIRST_WORD</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">firstword</span> <span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span>
 <span class="alto-variable">LAST_WORD</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">lastword</span> <span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span>
 <span class="alto-variable">WORD_COUNT</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">words</span> <span class="alto-variable">$(SOURCES)</span><span class="alto-punctuation">)</span>
@@ -207,40 +207,40 @@
 <span class="alto-comment"># Functions - File Operations</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">ABS_PATH</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">abspath</span> <span class="alto-punctuation">src/main.c</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">REAL_PATH</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">realpath</span> <span class="alto-punctuation">src/main.c</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">WILDCARDS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">wildcard</span> <span class="alto-punctuation">*.c</span> <span class="alto-punctuation">*.h</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">ABS_PATH</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">abspath</span> src/main.c<span class="alto-punctuation">)</span>
+<span class="alto-variable">REAL_PATH</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">realpath</span> src/main.c<span class="alto-punctuation">)</span>
+<span class="alto-variable">WILDCARDS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">wildcard</span> *.c *.h<span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Functions - Shell</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">GIT_HASH</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">shell</span> <span class="alto-punctuation">git</span> <span class="alto-punctuation">rev-parse</span> <span class="alto-punctuation">--short</span> <span class="alto-punctuation">HEAD</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">DATE</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">shell</span> <span class="alto-punctuation">date</span> <span class="alto-punctuation">+%Y-%m-%d</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">UNAME</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">shell</span> <span class="alto-punctuation">uname</span> <span class="alto-punctuation">-s</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">GIT_HASH</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">shell</span> git rev-parse --short HEAD<span class="alto-punctuation">)</span>
+<span class="alto-variable">DATE</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">shell</span> date +%Y-%m-%d<span class="alto-punctuation">)</span>
+<span class="alto-variable">UNAME</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">shell</span> uname -s<span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Functions - Control</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">CHECK</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">if</span> <span class="alto-variable">$(DEBUG)</span><span class="alto-punctuation">,</span><span class="alto-punctuation">debug</span><span class="alto-punctuation">,</span><span class="alto-punctuation">release</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">RESULT</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">or</span> <span class="alto-variable">$(VAR1)</span><span class="alto-punctuation">,</span><span class="alto-variable">$(VAR2)</span><span class="alto-punctuation">,</span><span class="alto-punctuation">default</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">CHECK</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">if</span> <span class="alto-variable">$(DEBUG)</span><span class="alto-punctuation">,</span>debug<span class="alto-punctuation">,</span>release<span class="alto-punctuation">)</span>
+<span class="alto-variable">RESULT</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">or</span> <span class="alto-variable">$(VAR1)</span><span class="alto-punctuation">,</span><span class="alto-variable">$(VAR2)</span><span class="alto-punctuation">,</span>default<span class="alto-punctuation">)</span>
 <span class="alto-variable">BOTH</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">and</span> <span class="alto-variable">$(VAR1)</span><span class="alto-punctuation">,</span><span class="alto-variable">$(VAR2)</span><span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Functions - Foreach</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">DIRS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">src</span> <span class="alto-punctuation">lib</span> <span class="alto-punctuation">bin</span>
-<span class="alto-variable">CREATE_DIRS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">foreach</span> <span class="alto-variable">dir</span><span class="alto-punctuation">,</span><span class="alto-variable">$(DIRS)</span><span class="alto-punctuation">,</span><span class="alto-punctuation">$(</span><span class="alto-function">shell</span> <span class="alto-punctuation">mkdir</span> <span class="alto-punctuation">-p</span> <span class="alto-variable">$(dir)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">DIRS</span> <span class="alto-operator">=</span> src lib bin
+<span class="alto-variable">CREATE_DIRS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">$(</span><span class="alto-function">foreach</span> <span class="alto-variable">dir</span><span class="alto-punctuation">,</span><span class="alto-variable">$(DIRS)</span><span class="alto-punctuation">,</span><span class="alto-punctuation">$(</span><span class="alto-function">shell</span> mkdir -p <span class="alto-variable">$(dir)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Functions - Call</span>
 <span class="alto-comment"># ==============================================================================</span>
 
 <span class="alto-keyword">define</span> <span class="alto-variable">compile-c</span>
-<span class="alto-variable">$(1)</span><span class="alto-punctuation">.o:</span> <span class="alto-variable">$(1)</span><span class="alto-punctuation">.c</span>
-	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$(CFLAGS)</span> <span class="alto-punctuation">-c</span> <span class="alto-variable">$$&lt;</span> <span class="alto-punctuation">-o</span> <span class="alto-variable">$$@</span>
+<span class="alto-variable">$(1)</span>.o: <span class="alto-variable">$(1)</span>.c
+	<span class="alto-variable">$(CC)</span> <span class="alto-variable">$(CFLAGS)</span> -c <span class="alto-variable">$$&lt;</span> -o <span class="alto-variable">$$@</span>
 <span class="alto-keyword">endef</span>
 
 <span class="alto-punctuation">$(</span><span class="alto-function">foreach</span> <span class="alto-variable">src</span><span class="alto-punctuation">,</span><span class="alto-variable">$(BASENAMES)</span><span class="alto-punctuation">,</span><span class="alto-punctuation">$(</span><span class="alto-function">eval</span> <span class="alto-punctuation">$(</span><span class="alto-function">call</span> <span class="alto-function">compile-c</span><span class="alto-punctuation">,</span><span class="alto-variable">$(src)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
@@ -250,15 +250,15 @@
 <span class="alto-comment"># ==============================================================================</span>
 
 <span class="alto-keyword">define</span> <span class="alto-variable">HELP_TEXT</span>
-<span class="alto-punctuation">Usage:</span> <span class="alto-punctuation">make</span> <span class="alto-punctuation">[target]</span>
+Usage: make [target]
 
-<span class="alto-punctuation">Targets:</span>
-  <span class="alto-punctuation">all</span>      <span class="alto-punctuation">-</span> <span class="alto-punctuation">Build</span> <span class="alto-punctuation">everything</span>
-  <span class="alto-punctuation">build</span>    <span class="alto-punctuation">-</span> <span class="alto-punctuation">Build</span> <span class="alto-punctuation">the</span> <span class="alto-punctuation">program</span>
-  <span class="alto-punctuation">clean</span>    <span class="alto-punctuation">-</span> <span class="alto-punctuation">Remove</span> <span class="alto-punctuation">build</span> <span class="alto-punctuation">artifacts</span>
-  <span class="alto-punctuation">install</span>  <span class="alto-punctuation">-</span> <span class="alto-punctuation">Install</span> <span class="alto-punctuation">the</span> <span class="alto-punctuation">program</span>
-  <span class="alto-punctuation">test</span>     <span class="alto-punctuation">-</span> <span class="alto-punctuation">Run</span> <span class="alto-punctuation">tests</span>
-  <span class="alto-punctuation">help</span>     <span class="alto-punctuation">-</span> <span class="alto-punctuation">Show</span> <span class="alto-punctuation">this</span> <span class="alto-punctuation">help</span>
+Targets:
+  all      - Build everything
+  build    - Build the program
+  clean    - Remove build artifacts
+  install  - Install the program
+  test     - Run tests
+  help     - Show this help
 <span class="alto-keyword">endef</span>
 
 <span class="alto-comment"># ==============================================================================</span>
@@ -273,53 +273,53 @@
 <span class="alto-comment"># Override Directive</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-keyword">override</span> <span class="alto-variable">CFLAGS</span> <span class="alto-operator">+=</span> <span class="alto-punctuation">-DOVERRIDE</span>
+<span class="alto-keyword">override</span> <span class="alto-variable">CFLAGS</span> <span class="alto-operator">+=</span> -DOVERRIDE
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Private Variables (GNU Make 3.82+)</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-keyword">private</span> <span class="alto-variable">INTERNAL</span> <span class="alto-operator">=</span> <span class="alto-punctuation">secret</span>
+<span class="alto-keyword">private</span> <span class="alto-variable">INTERNAL</span> <span class="alto-operator">=</span> secret
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># VPATH</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">VPATH</span> <span class="alto-operator">=</span> <span class="alto-punctuation">src:lib:include</span>
-<span class="alto-keyword">vpath</span> <span class="alto-punctuation">%.c</span> <span class="alto-punctuation">src</span>
-<span class="alto-keyword">vpath</span> <span class="alto-punctuation">%.h</span> <span class="alto-punctuation">include</span>
+<span class="alto-variable">VPATH</span> <span class="alto-operator">=</span> src:lib:include
+<span class="alto-keyword">vpath</span> %.c src
+<span class="alto-keyword">vpath</span> %.h include
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Special Targets</span>
 <span class="alto-comment"># ==============================================================================</span>
 
 <span class="alto-constant">.SUFFIXES</span><span class="alto-punctuation">:</span>
-<span class="alto-constant">.SUFFIXES</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">.c</span> <span class="alto-punctuation">.o</span> <span class="alto-punctuation">.h</span>
+<span class="alto-constant">.SUFFIXES</span><span class="alto-punctuation">:</span> .c .o .h
 
-<span class="alto-variable">.DEFAULT_GOAL</span> <span class="alto-operator">:=</span> <span class="alto-punctuation">all</span>
+<span class="alto-variable">.DEFAULT_GOAL</span> <span class="alto-operator">:=</span> all
 
 <span class="alto-constant">.DELETE_ON_ERROR</span><span class="alto-punctuation">:</span>
 
 <span class="alto-constant">.SECONDARY</span><span class="alto-punctuation">:</span> <span class="alto-variable">$(OBJECTS)</span>
 
-<span class="alto-constant">.PRECIOUS</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">%.o</span>
+<span class="alto-constant">.PRECIOUS</span><span class="alto-punctuation">:</span> %.o
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Complex Targets</span>
 <span class="alto-comment"># ==============================================================================</span>
 
 <span class="alto-function">clean</span><span class="alto-punctuation">:</span>
-	<span class="alto-variable">$(RM)</span> <span class="alto-punctuation">*.o</span>
-	<span class="alto-variable">$(RM)</span> <span class="alto-punctuation">*.d</span>
-	<span class="alto-variable">$(RM)</span> <span class="alto-punctuation">app</span><span class="alto-variable">$(EXE)</span>
-	<span class="alto-variable">$(RM)</span> <span class="alto-punctuation">-r</span> <span class="alto-punctuation">build/</span>
+	<span class="alto-variable">$(RM)</span> *.o
+	<span class="alto-variable">$(RM)</span> *.d
+	<span class="alto-variable">$(RM)</span> app<span class="alto-variable">$(EXE)</span>
+	<span class="alto-variable">$(RM)</span> -r build/
 
-<span class="alto-function">distclean</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">clean</span>
-	<span class="alto-variable">$(RM)</span> <span class="alto-punctuation">config.mk</span>
+<span class="alto-function">distclean</span><span class="alto-punctuation">:</span> clean
+	<span class="alto-variable">$(RM)</span> config.mk
 
-<span class="alto-function">test</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">build</span>
+<span class="alto-function">test</span><span class="alto-punctuation">:</span> build
 	<span class="alto-operator">@</span><span class="alto-function">echo</span> <span class="alto-string">&quot;Running tests...&quot;</span>
-	<span class="alto-function">./app</span> <span class="alto-punctuation">--test</span>
+	<span class="alto-function">./app</span> --test
 	<span class="alto-operator">@</span><span class="alto-function">echo</span> <span class="alto-string">&quot;Tests completed&quot;</span>
 
 <span class="alto-function">help</span><span class="alto-punctuation">:</span>
@@ -329,72 +329,72 @@
 <span class="alto-comment"># Quiet Output</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">quiet_CC</span> <span class="alto-operator">=</span> <span class="alto-punctuation">@echo</span> <span class="alto-string">&quot;  CC    </span><span class="alto-variable">$@</span><span class="alto-string">&quot;</span><span class="alto-punctuation">;</span> <span class="alto-variable">$(CC)</span>
-<span class="alto-variable">quiet_LD</span> <span class="alto-operator">=</span> <span class="alto-punctuation">@echo</span> <span class="alto-string">&quot;  LD    </span><span class="alto-variable">$@</span><span class="alto-string">&quot;</span><span class="alto-punctuation">;</span> <span class="alto-variable">$(CC)</span>
+<span class="alto-variable">quiet_CC</span> <span class="alto-operator">=</span> @echo <span class="alto-string">&quot;  CC    </span><span class="alto-variable">$@</span><span class="alto-string">&quot;</span>; <span class="alto-variable">$(CC)</span>
+<span class="alto-variable">quiet_LD</span> <span class="alto-operator">=</span> @echo <span class="alto-string">&quot;  LD    </span><span class="alto-variable">$@</span><span class="alto-string">&quot;</span>; <span class="alto-variable">$(CC)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Dependency Generation</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-function">%.d</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">%.c</span>
-	<span class="alto-operator">@</span><span class="alto-function">set</span> <span class="alto-punctuation">-e</span><span class="alto-punctuation">;</span> <span class="alto-function">rm</span> <span class="alto-punctuation">-f</span> <span class="alto-variable">$@</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">\</span>
-	<span class="alto-variable">$(CC)</span> <span class="alto-punctuation">-MM</span> <span class="alto-variable">$(CFLAGS)</span> <span class="alto-variable">$&lt;</span> <span class="alto-operator">&gt;</span> <span class="alto-variable">$@</span><span class="alto-punctuation">.</span><span class="alto-variable">$$$$</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">\</span>
-	<span class="alto-function">sed</span> <span class="alto-string">&#039;s,\(</span><span class="alto-variable">$*</span><span class="alto-string">\)\.o[ :]*,\1.o </span><span class="alto-variable">$@</span><span class="alto-string"> : ,g&#039;</span> <span class="alto-operator">&lt;</span> <span class="alto-variable">$@</span><span class="alto-punctuation">.</span><span class="alto-variable">$$$$</span> <span class="alto-operator">&gt;</span> <span class="alto-variable">$@</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">\</span>
-	<span class="alto-function">rm</span> <span class="alto-punctuation">-f</span> <span class="alto-variable">$@</span><span class="alto-punctuation">.</span><span class="alto-variable">$$$$</span>
+<span class="alto-function">%.d</span><span class="alto-punctuation">:</span> %.c
+	<span class="alto-operator">@</span><span class="alto-function">set</span> -e<span class="alto-punctuation">;</span> <span class="alto-function">rm</span> -f <span class="alto-variable">$@</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">\</span>
+	<span class="alto-variable">$(CC)</span> -MM <span class="alto-variable">$(CFLAGS)</span> <span class="alto-variable">$&lt;</span> <span class="alto-operator">&gt;</span> <span class="alto-variable">$@</span>.<span class="alto-variable">$$$$</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">\</span>
+	<span class="alto-function">sed</span> <span class="alto-string">&#039;s,\(</span><span class="alto-variable">$*</span><span class="alto-string">\)\.o[ :]*,\1.o </span><span class="alto-variable">$@</span><span class="alto-string"> : ,g&#039;</span> <span class="alto-operator">&lt;</span> <span class="alto-variable">$@</span>.<span class="alto-variable">$$$$</span> <span class="alto-operator">&gt;</span> <span class="alto-variable">$@</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">\</span>
+	<span class="alto-function">rm</span> -f <span class="alto-variable">$@</span>.<span class="alto-variable">$$$$</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Archive Creation</span>
 <span class="alto-comment"># ==============================================================================</span>
 
 <span class="alto-function">libmylib.a</span><span class="alto-punctuation">:</span> <span class="alto-variable">$(LIB_OBJECTS)</span>
-	<span class="alto-variable">$(AR)</span> <span class="alto-punctuation">rcs</span> <span class="alto-variable">$@</span> <span class="alto-variable">$^</span>
+	<span class="alto-variable">$(AR)</span> rcs <span class="alto-variable">$@</span> <span class="alto-variable">$^</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Shared Library</span>
 <span class="alto-comment"># ==============================================================================</span>
 
 <span class="alto-function">libmylib.so</span><span class="alto-punctuation">:</span> <span class="alto-variable">$(LIB_OBJECTS)</span>
-	<span class="alto-variable">$(CC)</span> <span class="alto-punctuation">-shared</span> <span class="alto-punctuation">-o</span> <span class="alto-variable">$@</span> <span class="alto-variable">$^</span> <span class="alto-variable">$(LDFLAGS)</span>
+	<span class="alto-variable">$(CC)</span> -shared -o <span class="alto-variable">$@</span> <span class="alto-variable">$^</span> <span class="alto-variable">$(LDFLAGS)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Static Pattern Rules</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">OBJECTS</span> <span class="alto-operator">=</span> <span class="alto-punctuation">foo.o</span> <span class="alto-punctuation">bar.o</span> <span class="alto-punctuation">baz.o</span>
-<span class="alto-variable">$(OBJECTS)</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">%.o</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">%.c</span>
-	<span class="alto-variable">$(CC)</span> <span class="alto-punctuation">-c</span> <span class="alto-variable">$(CFLAGS)</span> <span class="alto-variable">$&lt;</span> <span class="alto-punctuation">-o</span> <span class="alto-variable">$@</span>
+<span class="alto-variable">OBJECTS</span> <span class="alto-operator">=</span> foo.o bar.o baz.o
+<span class="alto-variable">$(OBJECTS)</span><span class="alto-punctuation">:</span> %.o<span class="alto-punctuation">:</span> %.c
+	<span class="alto-variable">$(CC)</span> -c <span class="alto-variable">$(CFLAGS)</span> <span class="alto-variable">$&lt;</span> -o <span class="alto-variable">$@</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Double-Colon Rules</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-function">all</span><span class="alto-punctuation">::</span> <span class="alto-punctuation">build</span>
-<span class="alto-function">all</span><span class="alto-punctuation">::</span> <span class="alto-punctuation">test</span>
+<span class="alto-function">all</span><span class="alto-punctuation">::</span> build
+<span class="alto-function">all</span><span class="alto-punctuation">::</span> test
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Order-Only Prerequisites</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-variable">$(OBJECTS)</span><span class="alto-punctuation">:</span> <span class="alto-operator">|</span> <span class="alto-punctuation">build</span>
+<span class="alto-variable">$(OBJECTS)</span><span class="alto-punctuation">:</span> <span class="alto-operator">|</span> build
 
 <span class="alto-function">build</span><span class="alto-punctuation">:</span>
-	<span class="alto-function">mkdir</span> <span class="alto-punctuation">-p</span> <span class="alto-punctuation">build</span>
+	<span class="alto-function">mkdir</span> -p build
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Grouped Targets (GNU Make 4.3+)</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-function">lib.so</span> <span class="alto-function">lib.h</span> <span class="alto-punctuation">&amp;:</span> <span class="alto-punctuation">source.c</span>
+<span class="alto-function">lib.so</span> <span class="alto-function">lib.h</span> <span class="alto-punctuation">&amp;:</span> source.c
 	<span class="alto-function">./generate-lib.sh</span> <span class="alto-variable">$&lt;</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># Complex Recipe</span>
 <span class="alto-comment"># ==============================================================================</span>
 
-<span class="alto-function">release</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">clean</span>
+<span class="alto-function">release</span><span class="alto-punctuation">:</span> clean
 	<span class="alto-operator">@</span><span class="alto-function">echo</span> <span class="alto-string">&quot;Building release version...&quot;</span>
 	<span class="alto-variable">$(MAKE)</span> <span class="alto-variable">CFLAGS</span><span class="alto-operator">=</span><span class="alto-string">&quot;-O3 -DNDEBUG&quot;</span>
-	<span class="alto-function">strip</span> <span class="alto-punctuation">app</span>
+	<span class="alto-function">strip</span> app
 	<span class="alto-operator">@</span><span class="alto-function">echo</span> <span class="alto-string">&quot;Release build complete&quot;</span>
 
 <span class="alto-comment"># ==============================================================================</span>
@@ -402,11 +402,11 @@
 <span class="alto-comment"># ==============================================================================</span>
 
 <span class="alto-function">check</span><span class="alto-punctuation">:</span>
-<span class="alto-keyword">ifeq</span> <span class="alto-punctuation">(</span><span class="alto-punctuation">$(</span><span class="alto-function">shell</span> <span class="alto-punctuation">test</span> <span class="alto-punctuation">-f</span> <span class="alto-punctuation">app</span> <span class="alto-punctuation">&amp;&amp;</span> <span class="alto-punctuation">echo</span> <span class="alto-punctuation">yes</span><span class="alto-punctuation">)</span><span class="alto-punctuation">,</span><span class="alto-punctuation">yes</span><span class="alto-punctuation">)</span>
+<span class="alto-keyword">ifeq</span> <span class="alto-punctuation">(</span><span class="alto-punctuation">$(</span><span class="alto-function">shell</span> test -f app &amp;&amp; echo yes<span class="alto-punctuation">)</span><span class="alto-punctuation">,</span>yes<span class="alto-punctuation">)</span>
 	<span class="alto-operator">@</span><span class="alto-function">echo</span> <span class="alto-string">&quot;App exists&quot;</span>
 <span class="alto-keyword">else</span>
 	<span class="alto-operator">@</span><span class="alto-function">echo</span> <span class="alto-string">&quot;App not found&quot;</span>
-	<span class="alto-variable">$(MAKE)</span> <span class="alto-punctuation">build</span>
+	<span class="alto-variable">$(MAKE)</span> build
 <span class="alto-keyword">endif</span>
 
 <span class="alto-comment"># ==============================================================================</span>
@@ -415,7 +415,7 @@
 
 <span class="alto-function">subdirs</span><span class="alto-punctuation">:</span>
 	<span class="alto-keyword">for</span> <span class="alto-variable">dir</span> <span class="alto-keyword">in</span> <span class="alto-variable">$(SUBDIRS)</span><span class="alto-punctuation">;</span> <span class="alto-keyword">do</span> <span class="alto-punctuation">\</span>
-		<span class="alto-variable">$(MAKE)</span> <span class="alto-punctuation">-C</span> <span class="alto-variable">$$dir</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">\</span>
+		<span class="alto-variable">$(MAKE)</span> -C <span class="alto-variable">$$dir</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">\</span>
 	<span class="alto-keyword">done</span>
 
 <span class="alto-comment"># ==============================================================================</span>
@@ -424,10 +424,10 @@
 
 <span class="alto-function">check-env</span><span class="alto-punctuation">:</span>
 <span class="alto-keyword">ifndef</span> <span class="alto-variable">PREFIX</span>
-	<span class="alto-punctuation">$(</span><span class="alto-function">error</span> <span class="alto-punctuation">PREFIX</span> <span class="alto-punctuation">is</span> <span class="alto-punctuation">not</span> <span class="alto-punctuation">set</span><span class="alto-punctuation">)</span>
+	<span class="alto-punctuation">$(</span><span class="alto-function">error</span> PREFIX is not set<span class="alto-punctuation">)</span>
 <span class="alto-keyword">endif</span>
-	<span class="alto-punctuation">$(</span><span class="alto-function">warning</span> <span class="alto-punctuation">This</span> <span class="alto-punctuation">is</span> <span class="alto-punctuation">a</span> <span class="alto-punctuation">warning</span><span class="alto-punctuation">)</span>
-	<span class="alto-punctuation">$(</span><span class="alto-function">info</span> <span class="alto-punctuation">This</span> <span class="alto-punctuation">is</span> <span class="alto-punctuation">info</span><span class="alto-punctuation">)</span>
+	<span class="alto-punctuation">$(</span><span class="alto-function">warning</span> This is a warning<span class="alto-punctuation">)</span>
+	<span class="alto-punctuation">$(</span><span class="alto-function">info</span> This is info<span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># ==============================================================================</span>
 <span class="alto-comment"># End</span>

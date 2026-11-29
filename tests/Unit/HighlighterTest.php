@@ -73,6 +73,16 @@ final class HighlighterTest extends TestCase
         $this->assertStringContainsString('hello', $html);
     }
 
+    public function testPlainTextIsNotWrapped(): void
+    {
+        $highlighter = new Highlighter(new AltoTheme());
+
+        $html = $highlighter->highlight("FROM ubuntu:22.04\n", 'dockerfile');
+
+        $this->assertStringContainsString('<span class="alto-keyword">FROM</span> ubuntu:22.04', $html);
+        $this->assertStringNotContainsString('class=""', $html);
+    }
+
     public function testNormalizesLanguageIdentifier(): void
     {
         $theme = new SolarTheme();

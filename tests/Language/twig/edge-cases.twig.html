@@ -80,21 +80,21 @@
 
 <span class="alto-comment">{# Control structures #}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">if</span> <span class="alto-variable">condition</span> <span class="alto-punctuation">%}</span>
-<span class="alto-punctuation">    true</span>
+    true
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">elseif</span> <span class="alto-variable">other</span> <span class="alto-punctuation">%}</span>
-<span class="alto-punctuation">    other</span>
+    other
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">else</span> <span class="alto-punctuation">%}</span>
-<span class="alto-punctuation">    false</span>
+    false
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endif</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">for</span> <span class="alto-variable">item</span> <span class="alto-keyword">in</span> <span class="alto-variable">items</span> <span class="alto-punctuation">%}</span>
-    <span class="alto-punctuation">{{</span> <span class="alto-variable">loop</span><span class="alto-operator">.</span><span class="alto-variable">index</span> <span class="alto-punctuation">}}</span><span class="alto-punctuation">: </span><span class="alto-punctuation">{{</span> <span class="alto-variable">item</span> <span class="alto-punctuation">}}</span>
+    <span class="alto-punctuation">{{</span> <span class="alto-variable">loop</span><span class="alto-operator">.</span><span class="alto-variable">index</span> <span class="alto-punctuation">}}</span>: <span class="alto-punctuation">{{</span> <span class="alto-variable">item</span> <span class="alto-punctuation">}}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">else</span> <span class="alto-punctuation">%}</span>
-<span class="alto-punctuation">    No items</span>
+    No items
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endfor</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">for</span> <span class="alto-variable">key</span><span class="alto-operator">,</span> <span class="alto-variable">value</span> <span class="alto-keyword">in</span> <span class="alto-variable">hash</span> <span class="alto-punctuation">%}</span>
-    <span class="alto-punctuation">{{</span> <span class="alto-variable">key</span> <span class="alto-punctuation">}}</span><span class="alto-punctuation">: </span><span class="alto-punctuation">{{</span> <span class="alto-variable">value</span> <span class="alto-punctuation">}}</span>
+    <span class="alto-punctuation">{{</span> <span class="alto-variable">key</span> <span class="alto-punctuation">}}</span>: <span class="alto-punctuation">{{</span> <span class="alto-variable">value</span> <span class="alto-punctuation">}}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endfor</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">for</span> <span class="alto-variable">i</span> <span class="alto-keyword">in</span> <span class="alto-number">0</span><span class="alto-operator">..</span><span class="alto-number">10</span> <span class="alto-punctuation">%}</span>
@@ -106,15 +106,15 @@
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endfor</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">while</span> <span class="alto-variable">condition</span> <span class="alto-punctuation">%}</span>
-<span class="alto-punctuation">    continue</span>
+    continue
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endwhile</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">set</span> <span class="alto-variable">var</span> <span class="alto-operator">=</span> <span class="alto-string">&#039;value&#039;</span> <span class="alto-punctuation">%}</span>
-<span class="alto-punctuation">{%</span> <span class="alto-keyword">set</span> <span class="alto-variable">var</span> <span class="alto-punctuation">%}</span><span class="alto-punctuation">value</span><span class="alto-punctuation">{%</span> <span class="alto-keyword">endset</span> <span class="alto-punctuation">%}</span>
+<span class="alto-punctuation">{%</span> <span class="alto-keyword">set</span> <span class="alto-variable">var</span> <span class="alto-punctuation">%}</span>value<span class="alto-punctuation">{%</span> <span class="alto-keyword">endset</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-comment">{# Macros #}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">macro</span> <span class="alto-function">input</span><span class="alto-operator">(</span><span class="alto-variable">name</span><span class="alto-operator">,</span> <span class="alto-variable">value</span><span class="alto-operator">,</span> <span class="alto-variable">type</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;text&quot;</span><span class="alto-operator">)</span> <span class="alto-punctuation">%}</span>
-    <span class="alto-keyword">&lt;</span><span class="alto-keyword">input</span> <span class="alto-variable">type</span><span class="alto-punctuation">=</span><span class="alto-string">&quot;</span><span class="alto-punctuation">{{</span> <span class="alto-variable">type</span> <span class="alto-punctuation">}}</span><span class="alto-punctuation">&quot; name=&quot;</span><span class="alto-punctuation">{{</span> <span class="alto-variable">name</span> <span class="alto-punctuation">}}</span><span class="alto-punctuation">&quot; value=&quot;</span><span class="alto-punctuation">{{</span> <span class="alto-variable">value</span> <span class="alto-punctuation">}}</span><span class="alto-punctuation">&quot;&gt;</span>
+    <span class="alto-keyword">&lt;</span><span class="alto-keyword">input</span> <span class="alto-variable">type</span><span class="alto-punctuation">=</span><span class="alto-string">&quot;</span><span class="alto-punctuation">{{</span> <span class="alto-variable">type</span> <span class="alto-punctuation">}}</span>&quot; name=&quot;<span class="alto-punctuation">{{</span> <span class="alto-variable">name</span> <span class="alto-punctuation">}}</span>&quot; value=&quot;<span class="alto-punctuation">{{</span> <span class="alto-variable">value</span> <span class="alto-punctuation">}}</span>&quot;&gt;
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endmacro</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">import</span> <span class="alto-string">&#039;forms.twig&#039;</span> <span class="alto-keyword">as</span> <span class="alto-variable">forms</span> <span class="alto-punctuation">%}</span>
@@ -132,10 +132,10 @@
 <span class="alto-comment">{# Extends and blocks #}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">extends</span> <span class="alto-string">&#039;base.twig&#039;</span> <span class="alto-punctuation">%}</span>
 
-<span class="alto-punctuation">{%</span> <span class="alto-keyword">block</span> <span class="alto-variable">title</span> <span class="alto-punctuation">%}</span><span class="alto-punctuation">Page Title</span><span class="alto-punctuation">{%</span> <span class="alto-keyword">endblock</span> <span class="alto-punctuation">%}</span>
+<span class="alto-punctuation">{%</span> <span class="alto-keyword">block</span> <span class="alto-variable">title</span> <span class="alto-punctuation">%}</span>Page Title<span class="alto-punctuation">{%</span> <span class="alto-keyword">endblock</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">block</span> <span class="alto-variable">content</span> <span class="alto-punctuation">%}</span>
-    <span class="alto-keyword">&lt;</span><span class="alto-keyword">p</span><span class="alto-keyword">&gt;</span><span class="alto-punctuation">Content</span><span class="alto-keyword">&lt;/</span><span class="alto-keyword">p</span><span class="alto-keyword">&gt;</span>
+    <span class="alto-keyword">&lt;</span><span class="alto-keyword">p</span><span class="alto-keyword">&gt;</span>Content<span class="alto-keyword">&lt;/</span><span class="alto-keyword">p</span><span class="alto-keyword">&gt;</span>
     <span class="alto-punctuation">{{</span> <span class="alto-function">parent</span><span class="alto-operator">(</span><span class="alto-operator">)</span> <span class="alto-punctuation">}}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endblock</span> <span class="alto-punctuation">%}</span>
 
@@ -145,7 +145,7 @@
 
 <span class="alto-comment">{# Embed #}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">embed</span> <span class="alto-string">&#039;template.twig&#039;</span> <span class="alto-punctuation">%}</span>
-    <span class="alto-punctuation">{%</span> <span class="alto-keyword">block</span> <span class="alto-variable">title</span> <span class="alto-punctuation">%}</span><span class="alto-punctuation">Embedded</span><span class="alto-punctuation">{%</span> <span class="alto-keyword">endblock</span> <span class="alto-punctuation">%}</span>
+    <span class="alto-punctuation">{%</span> <span class="alto-keyword">block</span> <span class="alto-variable">title</span> <span class="alto-punctuation">%}</span>Embedded<span class="alto-punctuation">{%</span> <span class="alto-keyword">endblock</span> <span class="alto-punctuation">%}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endembed</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-comment">{# Use #}</span>
@@ -155,7 +155,7 @@
 <span class="alto-comment">{# Whitespace control #}</span>
 <span class="alto-punctuation">{{</span><span class="alto-operator">-</span> <span class="alto-variable">var</span> <span class="alto-operator">-</span><span class="alto-punctuation">}}</span>
 <span class="alto-punctuation">{%</span><span class="alto-operator">-</span> <span class="alto-keyword">if</span> <span class="alto-number">true</span> <span class="alto-operator">-</span><span class="alto-punctuation">%}</span>
-<span class="alto-punctuation">    content</span>
+    content
 <span class="alto-punctuation">{%</span><span class="alto-operator">-</span> <span class="alto-keyword">endif</span> <span class="alto-operator">-</span><span class="alto-punctuation">%}</span>
 
 <span class="alto-comment">{# Expressions #}</span>
@@ -231,17 +231,17 @@
 <span class="alto-comment">{# Spaceless #}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">spaceless</span> <span class="alto-punctuation">%}</span>
     <span class="alto-keyword">&lt;</span><span class="alto-keyword">div</span><span class="alto-keyword">&gt;</span>
-        <span class="alto-keyword">&lt;</span><span class="alto-keyword">strong</span><span class="alto-keyword">&gt;</span><span class="alto-punctuation">foo</span><span class="alto-keyword">&lt;/</span><span class="alto-keyword">strong</span><span class="alto-keyword">&gt;</span>
+        <span class="alto-keyword">&lt;</span><span class="alto-keyword">strong</span><span class="alto-keyword">&gt;</span>foo<span class="alto-keyword">&lt;/</span><span class="alto-keyword">strong</span><span class="alto-keyword">&gt;</span>
     <span class="alto-keyword">&lt;/</span><span class="alto-keyword">div</span><span class="alto-keyword">&gt;</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endspaceless</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-comment">{# Apply #}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">apply</span> <span class="alto-function">upper</span> <span class="alto-punctuation">%}</span>
-<span class="alto-punctuation">    This text becomes uppercase</span>
+    This text becomes uppercase
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endapply</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">apply</span> <span class="alto-function">upper</span><span class="alto-operator">|</span><span class="alto-function">escape</span> <span class="alto-punctuation">%}</span>
-<span class="alto-punctuation">    This text becomes uppercase and escaped</span>
+    This text becomes uppercase and escaped
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endapply</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-comment">{# Deprecated #}</span>
@@ -263,8 +263,8 @@
 <span class="alto-comment">{# Nested blocks #}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">block</span> <span class="alto-variable">outer</span> <span class="alto-punctuation">%}</span>
     <span class="alto-punctuation">{%</span> <span class="alto-keyword">block</span> <span class="alto-variable">inner</span> <span class="alto-punctuation">%}</span>
-<span class="alto-punctuation">        nested</span>
-<span class="alto-punctuation">    </span><span class="alto-punctuation">{%</span> <span class="alto-keyword">endblock</span> <span class="alto-punctuation">%}</span>
+        nested
+    <span class="alto-punctuation">{%</span> <span class="alto-keyword">endblock</span> <span class="alto-punctuation">%}</span>
 <span class="alto-punctuation">{%</span> <span class="alto-keyword">endblock</span> <span class="alto-punctuation">%}</span>
 
 <span class="alto-comment">{# Complex expressions #}</span>

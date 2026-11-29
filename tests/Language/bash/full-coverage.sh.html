@@ -10,7 +10,7 @@
 <span class="alto-function">echo</span> <span class="alto-string">&quot;Escaped backslash: \\&quot;</span>
 
 <span class="alto-comment"># Here-doc with dash (&lt;&lt;-)</span>
-<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;-</span><span class="alto-keyword">EOF</span>
+cat <span class="alto-operator">&lt;&lt;-</span><span class="alto-keyword">EOF</span>
 <span class="alto-string">	This is indented</span>
 <span class="alto-string">	And will be dedented</span>
 	<span class="alto-keyword">EOF</span>
@@ -31,8 +31,8 @@
 <span class="alto-function">echo</span> <span class="alto-string">&quot;Background PID: </span><span class="alto-variable">$!</span><span class="alto-string">&quot;</span>
 
 <span class="alto-comment"># Escaped backticks</span>
-<span class="alto-variable">result</span><span class="alto-operator">=</span><span class="alto-punctuation">`</span><span class="alto-function">echo</span> <span class="alto-string">\`</span><span class="alto-punctuation">nested</span><span class="alto-string">\`</span> <span class="alto-function">command</span><span class="alto-punctuation">`</span>
+<span class="alto-variable">result</span><span class="alto-operator">=</span><span class="alto-punctuation">`</span><span class="alto-function">echo</span> <span class="alto-string">\`</span>nested<span class="alto-string">\`</span> <span class="alto-function">command</span><span class="alto-punctuation">`</span>
 
 <span class="alto-comment"># Nested parentheses in command substitution</span>
-<span class="alto-variable">output</span><span class="alto-operator">=</span><span class="alto-punctuation">$(</span><span class="alto-function">echo</span> <span class="alto-punctuation">$(</span><span class="alto-function">echo</span> <span class="alto-punctuation">$(</span><span class="alto-function">echo</span> <span class="alto-punctuation">nested</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">output</span><span class="alto-operator">=</span><span class="alto-punctuation">$(</span><span class="alto-function">echo</span> <span class="alto-punctuation">$(</span><span class="alto-function">echo</span> <span class="alto-punctuation">$(</span><span class="alto-function">echo</span> nested<span class="alto-punctuation">)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
 <span class="alto-variable">calc</span><span class="alto-operator">=</span><span class="alto-punctuation">$((</span><span class="alto-number">1</span> <span class="alto-operator">+</span> <span class="alto-punctuation">(</span><span class="alto-number">2</span> <span class="alto-operator">*</span> <span class="alto-punctuation">(</span><span class="alto-number">3</span> <span class="alto-operator">+</span> <span class="alto-number">4</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">))</span></code></pre>
