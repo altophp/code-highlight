@@ -19,6 +19,41 @@ namespace Alto\Code\Highlight\Embedded;
 final class EmbeddedLanguageRegistry
 {
     /**
+     * Values of the `type` attribute that mark an HTML <script> element as a
+     * JSON data block: JSON, JSON-LD, import maps and speculation rules.
+     *
+     * Compared as whole values, case-insensitively.
+     */
+    private const array JSON_SCRIPT_TYPES = [
+        'application/json',
+        'application/ld+json',
+        'importmap',
+        'speculationrules',
+    ];
+
+    /**
+     * Media types that mark an HTML <script> element as TypeScript.
+     *
+     * Compared as whole values, case-insensitively.
+     */
+    private const array TYPESCRIPT_SCRIPT_TYPES = [
+        'text/typescript',
+        'application/typescript',
+        'application/x-typescript',
+    ];
+
+    /**
+     * Values of the `lang` attribute that mark an HTML <script> element as
+     * TypeScript, as used by Vue and Svelte single-file components.
+     *
+     * Compared as whole values, case-insensitively.
+     */
+    private const array TYPESCRIPT_SCRIPT_LANGS = [
+        'ts',
+        'typescript',
+    ];
+
+    /**
      * @var array<string, EmbeddedLanguagePlan>
      */
     private array $plans = [];
@@ -47,9 +82,15 @@ final class EmbeddedLanguageRegistry
     public static function getDefaultPlans(): array
     {
         return [
-            // HTML: Embedded CSS and JavaScript in tags
+            // HTML: Embedded CSS, JSON, TypeScript and JavaScript in tags.
+            // The first matching trigger wins: the JSON trigger comes first, so a
+            // JSON `type` wins over a TypeScript `lang`, then the TypeScript
+            // triggers, then the generic <script> trigger.
             EmbeddedLanguagePlan::forHost('html', [
                 EmbeddedTrigger::tag('style', 'css'),
+                EmbeddedTrigger::tag('script', 'json', ['type' => self::JSON_SCRIPT_TYPES]),
+                EmbeddedTrigger::tag('script', 'typescript', ['type' => self::TYPESCRIPT_SCRIPT_TYPES]),
+                EmbeddedTrigger::tag('script', 'typescript', ['lang' => self::TYPESCRIPT_SCRIPT_LANGS]),
                 EmbeddedTrigger::tag('script', 'javascript'),
             ]),
 
