@@ -40,8 +40,6 @@ final class SourceRoundTripTest extends TestCase
      */
     private const array KNOWN_FAILURES = [
         'tests/Language/csharp/comprehensive.cs' => 'csharp line 30, `@$"Path: {path}"` is emitted as `@$@"ath: {path}"`',
-        'tests/Language/ruby/comprehensive.rb' => 'ruby line 68, operator line loses the text after "/"',
-        'tests/Language/ruby/more-edge-cases.rb' => 'ruby line 14, `/^anchors$/` loses the "$"',
         'tests/Language/swift/comprehensive.swift' => 'swift line 53, operator "@" is dropped',
     ];
 

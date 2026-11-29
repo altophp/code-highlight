@@ -91,6 +91,7 @@ class RubySemanticParser
             RubyTokenType::GlobalVariable => Scope::Variable,
             RubyTokenType::Keyword => $this->classifyKeyword($token->text),
             RubyTokenType::Identifier => $this->classifyIdentifier($token, $tokens, $index),
+            RubyTokenType::Text => Scope::MarkupText,
         };
     }
 

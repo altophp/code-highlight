@@ -42,6 +42,21 @@ class RubyLexer
     private const NIL_LITERALS = ['nil'];
 
     /**
+     * Keywords that end a value, so a following `/` divides instead of opening a regex.
+     */
+    private const VALUE_KEYWORDS = ['self', 'end', '__FILE__', '__LINE__', '__ENCODING__'];
+
+    /**
+     * A character literal: `?` and one character or escape, not followed by a word character.
+     */
+    private const CHARACTER_LITERAL = '/\\G\\?(?:\\\\[MC]-)*(?:\\\\(?:x[0-9a-fA-F]{1,2}|u[0-9a-fA-F]{4}|[0-7]{1,3}|.)|[^\\s\\\\])(?!\\w)/u';
+
+    /**
+     * Characters that form a two-character special global variable after `$`: `$!`, `$/`, `$~`.
+     */
+    private const SPECIAL_GLOBAL_CHARS = '!@&`\'+~=/\\,;.<>_*$?:"';
+
+    /**
      * Tokenize Ruby source code.
      *
      * @return list<RubyToken>
@@ -128,6 +143,14 @@ class RubyLexer
                 continue;
             }
 
+            // Command string `...`
+            if ('`' === $char) {
+                $str = $this->parseString($code, $position, '`');
+                $tokens[] = new RubyToken($str, RubyTokenType::String);
+                $position += strlen($str);
+                continue;
+            }
+
             // Single-quoted string '...'
             if ('\'' === $char) {
                 $str = $this->parseSingleQuotedString($code, $position);
@@ -147,22 +170,22 @@ class RubyLexer
 
             // Instance variable: @name or @@name
             if ('@' === $char && $position + 1 < $length) {
-                if ('@' === $code[$position + 1] && $position + 2 < $length && (ctype_alpha($code[$position + 2]) || '_' === $code[$position + 2])) {
+                if ('@' === $code[$position + 1] && $position + 2 < $length && $this->isIdentifierStart($code[$position + 2])) {
                     // Class variable @@name
                     $var = '@@';
                     $position += 2;
-                    while ($position < $length && (ctype_alnum($code[$position]) || '_' === $code[$position])) {
+                    while ($position < $length && $this->isIdentifierChar($code[$position])) {
                         $var .= $code[$position];
                         ++$position;
                     }
                     $tokens[] = new RubyToken($var, RubyTokenType::ClassVariable);
                     continue;
                 }
-                if (ctype_alpha($code[$position + 1]) || '_' === $code[$position + 1]) {
+                if ($this->isIdentifierStart($code[$position + 1])) {
                     // Instance variable @name
                     $var = '@';
                     ++$position;
-                    while ($position < $length && (ctype_alnum($code[$position]) || '_' === $code[$position])) {
+                    while ($position < $length && $this->isIdentifierChar($code[$position])) {
                         $var .= $code[$position];
                         ++$position;
                     }
@@ -171,16 +194,14 @@ class RubyLexer
                 }
             }
 
-            // Global variable: $name
-            if ('$' === $char && $position + 1 < $length && (ctype_alpha($code[$position + 1]) || '_' === $code[$position + 1] || ctype_digit($code[$position + 1]))) {
-                $var = '$';
-                ++$position;
-                while ($position < $length && (ctype_alnum($code[$position]) || '_' === $code[$position])) {
-                    $var .= $code[$position];
-                    ++$position;
+            // Global variable: $name, $0, $12, $!, $/, $-w
+            if ('$' === $char) {
+                $global = $this->parseGlobalVariable($code, $position);
+                if (null !== $global) {
+                    $tokens[] = new RubyToken($global, RubyTokenType::GlobalVariable);
+                    $position += strlen($global);
+                    continue;
                 }
-                $tokens[] = new RubyToken($var, RubyTokenType::GlobalVariable);
-                continue;
             }
 
             // Number
@@ -190,17 +211,25 @@ class RubyLexer
                 continue;
             }
 
-            // Regex literal /pattern/flags (simple context detection)
-            if ('/' === $char && $this->isRegexContext($tokens)) {
+            // Regex literal /pattern/flags; an unterminated one falls back to the `/` operator
+            if ('/' === $char && $this->isRegexContext($tokens, $code, $position)) {
                 $regex = $this->parseRegex($code, $position);
                 if (null !== $regex) {
                     $tokens[] = new RubyToken($regex, RubyTokenType::Regex);
+                    $position += strlen($regex);
                     continue;
                 }
             }
 
+            // Character literal: ?a, ?\n, ?\C-a
+            if ('?' === $char && $this->isExpressionStart($tokens) && 1 === preg_match(self::CHARACTER_LITERAL, $code, $match, 0, $position)) {
+                $tokens[] = new RubyToken($match[0], RubyTokenType::String);
+                $position += strlen($match[0]);
+                continue;
+            }
+
             // Identifiers and keywords
-            if (ctype_alpha($char) || '_' === $char) {
+            if ($this->isIdentifierStart($char)) {
                 $identifier = $this->parseIdentifier($code, $position);
                 $type = $this->classifyIdentifier($identifier);
                 $tokens[] = new RubyToken($identifier, $type);
@@ -245,7 +274,8 @@ class RubyLexer
                 continue;
             }
 
-            // Unknown character — skip
+            // Unknown character: keep it as plain text so the source is never altered
+            $tokens[] = new RubyToken($char, RubyTokenType::Text);
             ++$position;
         }
 
@@ -552,7 +582,7 @@ class RubyLexer
         return $number;
     }
 
-    private function parseRegex(string $code, int &$position): ?string
+    private function parseRegex(string $code, int $position): ?string
     {
         $regex = '/';
         ++$position;
@@ -615,27 +645,110 @@ class RubyLexer
     }
 
     /**
+     * Reads a global variable at $position, or returns null when `$` starts none.
+     */
+    private function parseGlobalVariable(string $code, int $position): ?string
+    {
+        $next = $code[$position + 1] ?? '';
+
+        if ('' === $next) {
+            return null;
+        }
+
+        // Named globals: $stdout, $LOAD_PATH, $_special
+        if ($this->isIdentifierStart($next)) {
+            $end = $position + 2;
+            while ($end < strlen($code) && $this->isIdentifierChar($code[$end])) {
+                ++$end;
+            }
+
+            return substr($code, $position, $end - $position);
+        }
+
+        // Match references and the program name: $0, $1, $12
+        if (ctype_digit($next)) {
+            $end = $position + 2;
+            while ($end < strlen($code) && ctype_digit($code[$end])) {
+                ++$end;
+            }
+
+            return substr($code, $position, $end - $position);
+        }
+
+        // Option variables: $-w, $-0
+        if ('-' === $next && $position + 2 < strlen($code) && ctype_alnum($code[$position + 2])) {
+            return substr($code, $position, 3);
+        }
+
+        // Special globals: $!, $@, $/, $\, $', $", $~
+        if (str_contains(self::SPECIAL_GLOBAL_CHARS, $next)) {
+            return '$' . $next;
+        }
+
+        return null;
+    }
+
+    /**
+     * Decides whether a `/` at $position opens a regex rather than a division.
+     *
      * @param list<RubyToken> $tokens
      */
-    private function isRegexContext(array $tokens): bool
+    private function isRegexContext(array $tokens, string $code, int $position): bool
     {
-        if (empty($tokens)) {
+        if ($this->isExpressionStart($tokens)) {
             return true;
         }
 
-        $lastToken = end($tokens);
-        if (RubyTokenType::Whitespace === $lastToken->type) {
-            for ($i = count($tokens) - 1; $i >= 0; --$i) {
-                if (RubyTokenType::Whitespace !== $tokens[$i]->type) {
-                    $lastToken = $tokens[$i];
-                    break;
-                }
-            }
+        // Method call with a regex argument: `split /,\s*/`, but `a / b` and `a /= b` divide
+        $count = count($tokens);
+        $next = $code[$position + 1] ?? ' ';
+
+        return $count >= 2
+            && RubyTokenType::Whitespace === $tokens[$count - 1]->type
+            && RubyTokenType::Identifier === $tokens[$count - 2]->type
+            && !ctype_space($next)
+            && '=' !== $next;
+    }
+
+    /**
+     * Tells whether the next token starts an expression, where `/` opens a regex and `?` a
+     * character literal, rather than following a value.
+     *
+     * @param list<RubyToken> $tokens
+     */
+    private function isExpressionStart(array $tokens): bool
+    {
+        $count = count($tokens);
+        if (0 === $count) {
+            return true;
         }
 
-        return in_array($lastToken->text, ['=', '(', '[', ',', ':', 'return', '{', ';', 'if', 'unless', 'while', 'until', 'and', 'or', 'not'], true)
-            || RubyTokenType::Operator === $lastToken->type
-            || RubyTokenType::Keyword === $lastToken->type;
+        $previous = $tokens[$count - 1];
+        if (RubyTokenType::Whitespace === $previous->type) {
+            // A line break ends the statement
+            if (1 === $count || str_contains($previous->text, "\n")) {
+                return true;
+            }
+            $previous = $tokens[$count - 2];
+        }
+
+        if (RubyTokenType::Keyword === $previous->type) {
+            return !in_array($previous->text, self::VALUE_KEYWORDS, true);
+        }
+
+        return in_array($previous->text, ['(', '[', '{', ',', ':', ';'], true)
+            || RubyTokenType::Operator === $previous->type
+            || RubyTokenType::Comment === $previous->type;
+    }
+
+    private function isIdentifierStart(string $char): bool
+    {
+        return ctype_alpha($char) || '_' === $char || ord($char) >= 0x80;
+    }
+
+    private function isIdentifierChar(string $char): bool
+    {
+        return ctype_alnum($char) || '_' === $char || ord($char) >= 0x80;
     }
 
     private function parseIdentifier(string $code, int &$position): string
@@ -643,7 +756,7 @@ class RubyLexer
         $identifier = '';
         $length = strlen($code);
 
-        while ($position < $length && (ctype_alnum($code[$position]) || '_' === $code[$position])) {
+        while ($position < $length && $this->isIdentifierChar($code[$position])) {
             $identifier .= $code[$position];
             ++$position;
         }
