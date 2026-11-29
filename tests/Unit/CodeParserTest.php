@@ -113,6 +113,58 @@ final class CodeParserTest extends TestCase
         self::assertTrue($this->hasToken($parser->parse($code, 'html'), 'var', Scope::KeywordDeclaration));
     }
 
+    public function testAssignsPositionsRelativeToTheInputForEveryLanguage(): void
+    {
+        $token = $this->findToken((new CodeParser())->parse("a {\n  color: red;\n}", 'css'), 'red');
+
+        self::assertSame([13, 2, 9], [$token->offset, $token->line, $token->column]);
+    }
+
+    public function testAssignsEmbeddedTokenPositionsRelativeToTheHostInput(): void
+    {
+        $parser = new CodeParser();
+        $html = "<p>x</p>\n<style>\nb { color: red; }\n</style>\n<script>let n = 1;</script>";
+        $markdown = "# Title\n\n```php\n\$total = 1;\n```\n";
+
+        $color = $this->findToken($parser->parse($html, 'html'), 'red');
+        $declaration = $this->findToken($parser->parse($html, 'html'), 'let');
+        $variable = $this->findToken($parser->parse($markdown, 'markdown'), '$total');
+
+        self::assertSame([(int) strpos($html, 'red'), 3, 11], [$color->offset, $color->line, $color->column]);
+        self::assertSame([(int) strpos($html, 'let'), 5, 8], [$declaration->offset, $declaration->line, $declaration->column]);
+        self::assertSame([(int) strpos($markdown, '$total'), 4, 0], [$variable->offset, $variable->line, $variable->column]);
+    }
+
+    public function testAssignsPositionsToCustomLanguageTokens(): void
+    {
+        $parser = new CodeParser(languages: [new class implements LanguageInterface {
+            public function parse(string $code): ParsedStream
+            {
+                return new ParsedStream(array_map(
+                    static fn(string $line): ParsedToken => new ParsedToken($line, Scope::String),
+                    preg_split('/(?<=\n)/', $code) ?: [],
+                ));
+            }
+
+            public function getIdentifier(): string
+            {
+                return 'lines';
+            }
+        }]);
+
+        $tokens = $parser->parse("first\nsecond\nthird", 'lines')->tokens;
+
+        self::assertSame([13, 3, 0], [$tokens[2]->offset, $tokens[2]->line, $tokens[2]->column]);
+    }
+
+    private function findToken(ParsedStream $stream, string $text): ParsedToken
+    {
+        $token = $stream->find(static fn(ParsedToken $token): bool => $text === $token->text);
+        self::assertNotNull($token, sprintf('No token "%s".', $text));
+
+        return $token;
+    }
+
     private static function customLanguage(string $identifier): LanguageInterface
     {
         return new class ($identifier) implements LanguageInterface {
