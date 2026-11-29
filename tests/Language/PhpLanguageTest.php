@@ -16,6 +16,7 @@ namespace Alto\Code\Highlight\Tests\Language;
 use Alto\Code\Highlight\Language\Php\PhpLexer;
 use Alto\Code\Highlight\Language\Php\PhpSemanticParser;
 use Alto\Code\Highlight\Language\Php\PhpState;
+use Alto\Code\Highlight\Language\Php\PhpTypeScanner;
 use Alto\Code\Highlight\Language\PhpLanguage;
 use Alto\Code\Highlight\Tests\LanguageTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -24,6 +25,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(PhpLexer::class)]
 #[CoversClass(PhpSemanticParser::class)]
 #[CoversClass(PhpState::class)]
+#[CoversClass(PhpTypeScanner::class)]
 final class PhpLanguageTest extends LanguageTestCase
 {
     protected string $language = 'php';

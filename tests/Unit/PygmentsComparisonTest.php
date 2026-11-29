@@ -110,7 +110,7 @@ final class PygmentsComparisonTest extends TestCase
         'diff.added' => 'diff.added',
         'diff.removed' => 'diff.removed',
         'diff.changed' => 'diff.changed',
-        'meta' => 'other',
+        'meta' => 'meta',
         'diagnostic.error' => 'other',
         'diagnostic.warning' => 'other',
         'diagnostic.info' => 'other',
@@ -140,6 +140,8 @@ final class PygmentsComparisonTest extends TestCase
         ['tag', 'keyword'],
         ['punctuation', 'operator'],
         ['punctuation', 'comment'],
+        // Pygments files PHP open and close tags under Comment.Preproc.
+        ['meta', 'comment'],
         ['operator', 'keyword'],
         ['other', 'string'],
         // Pygments lexes INI sections and TOML table headers as Keyword.

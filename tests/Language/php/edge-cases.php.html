@@ -1,6 +1,6 @@
-<pre class="alto-highlight language-php"><code class="language-php"><span class="alto-punctuation">&lt;?php</span>
+<pre class="alto-highlight language-php"><code class="language-php"><span class="alto-constant">&lt;?php</span>
 
-<span class="alto-punctuation">declare</span><span class="alto-punctuation">(</span><span class="alto-constant">strict_types</span><span class="alto-operator">=</span><span class="alto-number">1</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">declare</span><span class="alto-punctuation">(</span><span class="alto-constant">strict_types</span><span class="alto-operator">=</span><span class="alto-number">1</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">/*</span>
 <span class="alto-comment"> * This file is part of the ALTO library.</span>
@@ -18,11 +18,11 @@
 <span class="alto-comment">// Class definition vs instantiation</span>
 <span class="alto-keyword">class</span> <span class="alto-type">User</span>
 <span class="alto-punctuation">{</span>
-    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">__construct</span><span class="alto-punctuation">(</span><span class="alto-keyword">public</span> <span class="alto-constant">string</span> <span class="alto-variable">$name</span><span class="alto-punctuation">)</span>
+    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">__construct</span><span class="alto-punctuation">(</span><span class="alto-keyword">public</span> <span class="alto-type">string</span> <span class="alto-variable">$name</span><span class="alto-punctuation">)</span>
     <span class="alto-punctuation">{</span>
     <span class="alto-punctuation">}</span>
 <span class="alto-punctuation">}</span>
-<span class="alto-variable">$user</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-function">User</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;Alice&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-variable">$user</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-type">User</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;Alice&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Function definition vs call</span>
 <span class="alto-keyword">function</span> <span class="alto-function">calculate</span><span class="alto-punctuation">(</span><span class="alto-variable">$a</span><span class="alto-punctuation">,</span> <span class="alto-variable">$b</span><span class="alto-punctuation">)</span>
@@ -39,7 +39,7 @@
         <span class="alto-keyword">return</span> <span class="alto-variable">$x</span> <span class="alto-operator">+</span> <span class="alto-variable">$y</span><span class="alto-punctuation">;</span>
     <span class="alto-punctuation">}</span>
 <span class="alto-punctuation">}</span>
-<span class="alto-variable">$sum</span> <span class="alto-operator">=</span> <span class="alto-constant">Math</span><span class="alto-operator">::</span><span class="alto-function">add</span><span class="alto-punctuation">(</span><span class="alto-number">3</span><span class="alto-punctuation">,</span> <span class="alto-number">4</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-variable">$sum</span> <span class="alto-operator">=</span> <span class="alto-type">Math</span><span class="alto-operator">::</span><span class="alto-function">add</span><span class="alto-punctuation">(</span><span class="alto-number">3</span><span class="alto-punctuation">,</span> <span class="alto-number">4</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Variable variations</span>
 <span class="alto-variable">$simple</span> <span class="alto-operator">=</span> <span class="alto-number">123</span><span class="alto-punctuation">;</span>
@@ -57,25 +57,25 @@
 <span class="alto-keyword">namespace</span> <span class="alto-type">App\Service</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Attributes</span>
-<span class="alto-punctuation">#[</span><span class="alto-function">Route</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;/api&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">#[</span><span class="alto-type">Route</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;/api&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">]</span>
 <span class="alto-keyword">class</span> <span class="alto-type">ApiController</span>
 <span class="alto-punctuation">{</span>
-    <span class="alto-punctuation">#[</span><span class="alto-function">Get</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;/users&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">]</span>
-    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">getUsers</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">:</span> <span class="alto-punctuation">array</span>
+    <span class="alto-punctuation">#[</span><span class="alto-type">Get</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;/users&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">]</span>
+    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">getUsers</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">:</span> <span class="alto-type">array</span>
     <span class="alto-punctuation">{</span>
         <span class="alto-keyword">return</span> <span class="alto-punctuation">[</span><span class="alto-punctuation">]</span><span class="alto-punctuation">;</span>
     <span class="alto-punctuation">}</span>
 <span class="alto-punctuation">}</span>
 
 <span class="alto-comment">// Arrow functions and closures</span>
-<span class="alto-variable">$arrow</span> <span class="alto-operator">=</span> <span class="alto-punctuation">fn</span> <span class="alto-punctuation">(</span><span class="alto-variable">$x</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">$x</span> <span class="alto-operator">*</span> <span class="alto-number">2</span><span class="alto-punctuation">;</span>
+<span class="alto-variable">$arrow</span> <span class="alto-operator">=</span> <span class="alto-keyword">fn</span> <span class="alto-punctuation">(</span><span class="alto-variable">$x</span><span class="alto-punctuation">)</span> <span class="alto-operator">=&gt;</span> <span class="alto-variable">$x</span> <span class="alto-operator">*</span> <span class="alto-number">2</span><span class="alto-punctuation">;</span>
 <span class="alto-variable">$closure</span> <span class="alto-operator">=</span> <span class="alto-keyword">function</span> <span class="alto-punctuation">(</span><span class="alto-variable">$y</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span> <span class="alto-keyword">return</span> <span class="alto-variable">$y</span> <span class="alto-operator">+</span> <span class="alto-number">1</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">}</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Match expression</span>
 <span class="alto-variable">$type</span> <span class="alto-operator">=</span> <span class="alto-keyword">match</span> <span class="alto-punctuation">(</span><span class="alto-variable">$value</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
     <span class="alto-number">1</span> <span class="alto-operator">=&gt;</span> <span class="alto-string">&#039;one&#039;</span><span class="alto-punctuation">,</span>
     <span class="alto-number">2</span> <span class="alto-operator">=&gt;</span> <span class="alto-string">&#039;two&#039;</span><span class="alto-punctuation">,</span>
-    <span class="alto-punctuation">default</span> <span class="alto-operator">=&gt;</span> <span class="alto-string">&#039;other&#039;</span><span class="alto-punctuation">,</span>
+    <span class="alto-keyword">default</span> <span class="alto-operator">=&gt;</span> <span class="alto-string">&#039;other&#039;</span><span class="alto-punctuation">,</span>
 <span class="alto-punctuation">}</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Heredoc and nowdoc</span>
@@ -97,12 +97,12 @@
 <span class="alto-comment">// Interface and trait</span>
 <span class="alto-keyword">interface</span> <span class="alto-type">Loggable</span>
 <span class="alto-punctuation">{</span>
-    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-constant">string</span> <span class="alto-variable">$message</span><span class="alto-punctuation">)</span><span class="alto-punctuation">:</span> <span class="alto-constant">void</span><span class="alto-punctuation">;</span>
+    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">log</span><span class="alto-punctuation">(</span><span class="alto-type">string</span> <span class="alto-variable">$message</span><span class="alto-punctuation">)</span><span class="alto-punctuation">:</span> <span class="alto-type">void</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span>
 
 <span class="alto-keyword">trait</span> <span class="alto-type">Timestampable</span>
 <span class="alto-punctuation">{</span>
-    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">getTimestamp</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">:</span> <span class="alto-constant">int</span>
+    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">getTimestamp</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">:</span> <span class="alto-type">int</span>
     <span class="alto-punctuation">{</span>
         <span class="alto-keyword">return</span> <span class="alto-function">time</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
     <span class="alto-punctuation">}</span>

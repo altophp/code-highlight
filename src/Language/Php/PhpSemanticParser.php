@@ -46,6 +46,7 @@ class PhpSemanticParser
         T_FUNC_C,
         T_CLASS_C,
         T_TRAIT_C,
+        T_PROPERTY_C,
         T_LINE,
     ];
 
@@ -55,9 +56,103 @@ class PhpSemanticParser
         '__METHOD__',
         '__NAMESPACE__',
         '__TRAIT__',
+        '__PROPERTY__',
         '__FILE__',
         '__LINE__',
         '__DIR__',
+    ];
+
+    /**
+     * Scope of each keyword token, by token id.
+     *
+     * Open and close tags are listed here too: they delimit PHP code and use the meta scope.
+     */
+    private const array KEYWORD_SCOPES = [
+        T_OPEN_TAG => Scope::Meta,
+        T_OPEN_TAG_WITH_ECHO => Scope::Meta,
+        T_CLOSE_TAG => Scope::Meta,
+
+        T_CLASS => Scope::KeywordDeclaration,
+        T_INTERFACE => Scope::KeywordDeclaration,
+        T_TRAIT => Scope::KeywordDeclaration,
+        T_ENUM => Scope::KeywordDeclaration,
+        T_FUNCTION => Scope::KeywordDeclaration,
+        T_FN => Scope::KeywordDeclaration,
+        T_NAMESPACE => Scope::KeywordDeclaration,
+        T_CONST => Scope::KeywordDeclaration,
+        T_USE => Scope::KeywordDeclaration,
+        T_DECLARE => Scope::KeywordDeclaration,
+        T_ENDDECLARE => Scope::KeywordDeclaration,
+        T_GLOBAL => Scope::KeywordDeclaration,
+
+        T_IF => Scope::KeywordControl,
+        T_ELSE => Scope::KeywordControl,
+        T_ELSEIF => Scope::KeywordControl,
+        T_ENDIF => Scope::KeywordControl,
+        T_WHILE => Scope::KeywordControl,
+        T_ENDWHILE => Scope::KeywordControl,
+        T_DO => Scope::KeywordControl,
+        T_FOR => Scope::KeywordControl,
+        T_ENDFOR => Scope::KeywordControl,
+        T_FOREACH => Scope::KeywordControl,
+        T_ENDFOREACH => Scope::KeywordControl,
+        T_SWITCH => Scope::KeywordControl,
+        T_ENDSWITCH => Scope::KeywordControl,
+        T_CASE => Scope::KeywordControl,
+        T_DEFAULT => Scope::KeywordControl,
+        T_MATCH => Scope::KeywordControl,
+        T_BREAK => Scope::KeywordControl,
+        T_CONTINUE => Scope::KeywordControl,
+        T_GOTO => Scope::KeywordControl,
+        T_RETURN => Scope::KeywordControl,
+        T_YIELD => Scope::KeywordControl,
+        T_YIELD_FROM => Scope::KeywordControl,
+        T_TRY => Scope::KeywordControl,
+        T_CATCH => Scope::KeywordControl,
+        T_FINALLY => Scope::KeywordControl,
+        T_THROW => Scope::KeywordControl,
+        T_EXIT => Scope::KeywordControl,
+        T_ECHO => Scope::KeywordControl,
+        T_PRINT => Scope::KeywordControl,
+        T_INCLUDE => Scope::KeywordControl,
+        T_INCLUDE_ONCE => Scope::KeywordControl,
+        T_REQUIRE => Scope::KeywordControl,
+        T_REQUIRE_ONCE => Scope::KeywordControl,
+
+        T_NEW => Scope::KeywordOperator,
+        T_CLONE => Scope::KeywordOperator,
+        T_INSTANCEOF => Scope::KeywordOperator,
+        T_LOGICAL_AND => Scope::KeywordOperator,
+        T_LOGICAL_OR => Scope::KeywordOperator,
+        T_LOGICAL_XOR => Scope::KeywordOperator,
+
+        T_PUBLIC => Scope::StorageModifier,
+        T_PROTECTED => Scope::StorageModifier,
+        T_PRIVATE => Scope::StorageModifier,
+        T_STATIC => Scope::StorageModifier,
+        T_ABSTRACT => Scope::StorageModifier,
+        T_FINAL => Scope::StorageModifier,
+        T_READONLY => Scope::StorageModifier,
+        T_VAR => Scope::StorageModifier,
+
+        T_EXTENDS => Scope::Keyword,
+        T_IMPLEMENTS => Scope::Keyword,
+        T_AS => Scope::Keyword,
+        T_INSTEADOF => Scope::Keyword,
+        T_ARRAY => Scope::Keyword,
+        T_LIST => Scope::Keyword,
+        T_ISSET => Scope::Keyword,
+        T_UNSET => Scope::Keyword,
+        T_EMPTY => Scope::Keyword,
+        T_EVAL => Scope::Keyword,
+        T_HALT_COMPILER => Scope::Keyword,
+    ];
+
+    /**
+     * Declaration keywords that read as a type name right after a type declaration keyword.
+     */
+    private const array TYPE_NAME_KEYWORD_IDS = [
+        T_CLASS, T_INTERFACE, T_TRAIT, T_ENUM, T_FUNCTION, T_NAMESPACE, T_CONST,
     ];
 
     private PhpState $state = PhpState::TopLevel;
@@ -68,6 +163,25 @@ class PhpSemanticParser
     private array $stateStack = [];
 
     /**
+     * Type scope of each token in a type position, by token index.
+     *
+     * @var array<int, Scope>
+     */
+    private array $typeScopes = [];
+
+    /**
+     * State to restore once the function being declared ends.
+     */
+    private PhpState $stateBeforeFunction = PhpState::TopLevel;
+
+    /**
+     * Open brackets, innermost last: "(", "[", "{" or "#[" for an attribute group.
+     *
+     * @var list<string>
+     */
+    private array $brackets = [];
+
+    /**
      * Parse a stream of tokens and assign semantic scopes.
      *
      * @param list<\PhpToken> $tokens
@@ -76,6 +190,9 @@ class PhpSemanticParser
     {
         $this->state = PhpState::TopLevel;
         $this->stateStack = [];
+        $this->typeScopes = (new PhpTypeScanner())->scan($tokens);
+        $this->brackets = [];
+        $this->stateBeforeFunction = PhpState::TopLevel;
 
         $parsedTokens = [];
         $lineStartOffset = 0;
@@ -114,6 +231,7 @@ class PhpSemanticParser
             );
 
             // Update state based on token
+            $this->trackBrackets($token);
             $this->updateState($token, $tokens, $i);
             $this->advanceLineStartOffset($token, $lineStartOffset);
         }
@@ -161,6 +279,11 @@ class PhpSemanticParser
                 PhpState::InFunctionParams => Scope::VariableParameter,
                 default => Scope::Variable,
             };
+        }
+
+        // Handle names in type positions (parameters, return types, properties, ...)
+        if (isset($this->typeScopes[$index])) {
+            return $this->typeScopes[$index];
         }
 
         // Handle keywords
@@ -236,14 +359,23 @@ class PhpSemanticParser
         } elseif (T_ENUM === $token->id) {
             $this->state = PhpState::ExpectingEnumName;
         } elseif (T_FUNCTION === $token->id) {
+            if (PhpState::ExpectingFunctionName !== $this->state && PhpState::InFunctionParams !== $this->state) {
+                $this->stateBeforeFunction = $this->state;
+            }
             $this->state = PhpState::ExpectingFunctionName;
         } elseif ('(' === $token->text && PhpState::ExpectingFunctionName === $this->state) {
             $this->state = PhpState::InFunctionParams;
         } elseif ('{' === $token->text) {
-            $this->pushState($this->state);
             if (PhpState::InFunctionParams === $this->state || PhpState::ExpectingFunctionName === $this->state) {
+                // The body ends back in the state that preceded the declaration.
+                $this->pushState($this->stateBeforeFunction);
                 $this->state = PhpState::InFunctionBody;
+            } else {
+                $this->pushState($this->state);
             }
+        } elseif (';' === $token->text && PhpState::InFunctionParams === $this->state) {
+            // Abstract and interface methods have no body.
+            $this->state = $this->stateBeforeFunction;
         } elseif ('}' === $token->text) {
             $this->popState();
         }
@@ -254,41 +386,19 @@ class PhpSemanticParser
      */
     private function classifyKeyword(\PhpToken $token): Scope
     {
-        $declarationKeywords = ['class', 'interface', 'trait', 'enum', 'function', 'namespace', 'const'];
-        $controlKeywords = ['if', 'else', 'elseif', 'while', 'for', 'foreach', 'do', 'switch', 'case', 'return', 'break', 'continue', 'yield', 'match', 'try', 'catch', 'finally', 'throw', 'echo', 'print', 'include', 'include_once', 'require', 'require_once'];
-        $operatorKeywords = ['new', 'clone', 'instanceof'];
-        $modifierKeywords = ['public', 'protected', 'private', 'static', 'abstract', 'final', 'readonly'];
-        $inheritanceKeywords = ['extends', 'implements'];
-
-        $text = strtolower($token->text);
-
-        if (in_array($text, $declarationKeywords, true)) {
-            return match ($this->state) {
-                PhpState::ExpectingClassName => Scope::TypeDefinition,
-                PhpState::ExpectingInterfaceName => Scope::TypeDefinition,
-                PhpState::ExpectingTraitName => Scope::TypeDefinition,
-                PhpState::ExpectingEnumName => Scope::TypeDefinition,
-                default => Scope::KeywordDeclaration,
-            };
+        if (
+            in_array($token->id, self::TYPE_NAME_KEYWORD_IDS, true)
+            && in_array($this->state, [
+                PhpState::ExpectingClassName,
+                PhpState::ExpectingInterfaceName,
+                PhpState::ExpectingTraitName,
+                PhpState::ExpectingEnumName,
+            ], true)
+        ) {
+            return Scope::TypeDefinition;
         }
 
-        if (in_array($text, $controlKeywords, true)) {
-            return Scope::KeywordControl;
-        }
-
-        if (in_array($text, $operatorKeywords, true)) {
-            return Scope::KeywordOperator;
-        }
-
-        if (in_array($text, $modifierKeywords, true)) {
-            return Scope::StorageModifier;
-        }
-
-        if (in_array($text, $inheritanceKeywords, true)) {
-            return Scope::Keyword;
-        }
-
-        return Scope::Keyword;
+        return self::KEYWORD_SCOPES[$token->id] ?? Scope::Keyword;
     }
 
     /**
@@ -334,13 +444,59 @@ class PhpSemanticParser
             return Scope::BuiltInConstant;
         }
 
+        $previous = $this->peekPreviousNonWhitespace($tokens, $index);
+        $next = $this->peekNextNonWhitespace($tokens, $index);
+        $bracket = [] === $this->brackets ? null : $this->brackets[array_key_last($this->brackets)];
+
+        // The class of an attribute: #[Route('/x')], #[A, B]
+        if ('#[' === $bracket && null !== $previous && (T_ATTRIBUTE === $previous->id || ',' === $previous->text)) {
+            return Scope::TypeReference;
+        }
+
+        // A class before "::" or after "new": Foo::BAR, new Foo()
+        if ((null !== $next && T_DOUBLE_COLON === $next->id) || (null !== $previous && T_NEW === $previous->id)) {
+            return Scope::TypeReference;
+        }
+
+        // A named argument: foo(name: $value), #[Route(methods: ['GET'])]
+        if ('(' === $bracket && null !== $next && ':' === $next->text
+            && null !== $previous && in_array($previous->text, ['(', ','], true)) {
+            return Scope::VariableParameter;
+        }
+
         // Look ahead for function call pattern
-        $nextNonWhitespace = $this->peekNextNonWhitespace($tokens, $index);
-        if (null !== $nextNonWhitespace && '(' === $nextNonWhitespace->text) {
+        if (null !== $next && '(' === $next->text) {
             return Scope::FunctionCall;
         }
 
         return Scope::Constant;
+    }
+
+    private function trackBrackets(\PhpToken $token): void
+    {
+        if (T_ATTRIBUTE === $token->id) {
+            $this->brackets[] = '#[';
+        } elseif (in_array($token->text, ['(', '['], true) || T_CURLY_OPEN === $token->id || T_DOLLAR_OPEN_CURLY_BRACES === $token->id || '{' === $token->text) {
+            $this->brackets[] = T_CURLY_OPEN === $token->id || T_DOLLAR_OPEN_CURLY_BRACES === $token->id ? '{' : $token->text;
+        } elseif (in_array($token->text, [')', ']', '}'], true)) {
+            array_pop($this->brackets);
+        }
+    }
+
+    /**
+     * Peek at the previous token that is neither whitespace nor a comment.
+     *
+     * @param list<\PhpToken> $tokens
+     */
+    private function peekPreviousNonWhitespace(array $tokens, int $currentIndex): ?\PhpToken
+    {
+        for ($i = $currentIndex - 1; $i >= 0; --$i) {
+            if (!in_array($tokens[$i]->id, [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)) {
+                return $tokens[$i];
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -364,22 +520,11 @@ class PhpSemanticParser
     }
 
     /**
-     * Check if a token is a keyword.
+     * Check if a token is a keyword or a PHP open or close tag.
      */
     private function isKeyword(\PhpToken $token): bool
     {
-        return in_array($token->id, [
-            T_CLASS, T_INTERFACE, T_TRAIT, T_ENUM, T_FUNCTION,
-            T_IF, T_ELSE, T_ELSEIF, T_WHILE, T_FOR, T_FOREACH, T_DO,
-            T_SWITCH, T_CASE, T_RETURN, T_BREAK, T_CONTINUE,
-            T_NEW, T_CLONE, T_INSTANCEOF, T_YIELD, T_NAMESPACE,
-            T_ECHO, T_PRINT, T_MATCH,
-            T_TRY, T_CATCH, T_FINALLY, T_THROW,
-            T_INCLUDE, T_INCLUDE_ONCE, T_REQUIRE, T_REQUIRE_ONCE,
-            T_EXTENDS, T_IMPLEMENTS,
-            T_ABSTRACT, T_FINAL, T_CONST,
-            T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_READONLY,
-        ], true);
+        return isset(self::KEYWORD_SCOPES[$token->id]);
     }
 
     /**
@@ -449,9 +594,9 @@ class PhpSemanticParser
 
         $column = $token->pos - $lineStartOffset;
         $keywordLength = strlen($keyword);
-        $parsedTokens[] = new ParsedToken($keyword, Scope::Keyword, offset: $token->pos, line: $token->line, column: $column);
+        $parsedTokens[] = new ParsedToken($keyword, Scope::StorageModifier, offset: $token->pos, line: $token->line, column: $column);
         $parsedTokens[] = new ParsedToken('(', Scope::Punctuation, offset: $token->pos + $keywordLength, line: $token->line, column: $column + $keywordLength);
-        $parsedTokens[] = new ParsedToken($inner, Scope::Constant, offset: $token->pos + $keywordLength + 1, line: $token->line, column: $column + $keywordLength + 1);
+        $parsedTokens[] = new ParsedToken($inner, Scope::StorageModifier, offset: $token->pos + $keywordLength + 1, line: $token->line, column: $column + $keywordLength + 1);
         $parsedTokens[] = new ParsedToken(')', Scope::Punctuation, offset: $token->pos + strlen($token->text) - 1, line: $token->line, column: $column + strlen($token->text) - 1);
     }
 
