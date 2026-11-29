@@ -103,6 +103,7 @@ class RustSemanticParser
             RustTokenType::Macro => Scope::FunctionBuiltin,
             RustTokenType::Keyword => $this->classifyKeyword($token->text),
             RustTokenType::Identifier => $this->classifyIdentifier($token, $tokens, $index),
+            RustTokenType::Text => Scope::MarkupText,
         };
     }
 

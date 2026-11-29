@@ -131,22 +131,12 @@ class RustLexer
                 }
             }
 
-            // Raw strings: r"..." or r#"..."# or r##"..."##
-            if ('r' === $char && $position + 1 < $length && ('#' === $code[$position + 1] || '"' === $code[$position + 1])) {
-                $raw = $this->parseRawString($code, $position);
-                if (null !== $raw) {
-                    $tokens[] = new RustToken($raw, RustTokenType::RawString);
-                    continue;
-                }
-            }
-
-            // Byte string literals: b"..." or b'...'
-            if ('b' === $char && $position + 1 < $length && ('"' === $code[$position + 1] || '\'' === $code[$position + 1])) {
-                $quote = $code[$position + 1];
-                if ('"' === $quote) {
-                    $str = 'b' . $this->parseQuotedString($code, $position + 1, '"');
-                    $tokens[] = new RustToken($str, RustTokenType::String);
-                    $position += strlen($str);
+            // Prefixed literals: b"..." b'x' c"..." and raw r"..." br"..." cr"..." with any number of #
+            if ('b' === $char || 'c' === $char || 'r' === $char) {
+                $literal = $this->parsePrefixedLiteral($code, $position);
+                if (null !== $literal) {
+                    $tokens[] = $literal;
+                    $position += strlen($literal->text);
                     continue;
                 }
             }
@@ -177,7 +167,7 @@ class RustLexer
             }
 
             // Identifiers and keywords (including macro detection)
-            if (ctype_alpha($char) || '_' === $char) {
+            if ($this->isIdentifierByte($char, false)) {
                 $identifier = $this->parseIdentifier($code, $position);
 
                 // Macro invocation: identifier followed by !  (but not !=)
@@ -222,52 +212,139 @@ class RustLexer
                 continue;
             }
 
-            // Unknown character — skip
+            // Unknown character: keep it as plain text so the source is never altered
+            $tokens[] = new RustToken($char, RustTokenType::Text);
             ++$position;
         }
 
         return $tokens;
     }
 
-    private function parseRawString(string $code, int &$position): ?string
+    /**
+     * Parse a literal that starts with a b, c or r prefix.
+     *
+     * Returns null when the prefix letters do not start a literal, so the caller reads them as an
+     * identifier.
+     */
+    private function parsePrefixedLiteral(string $code, int $position): ?RustToken
     {
-        $start = $position;
         $length = strlen($code);
-        $raw = 'r';
-        ++$position;
+        $prefix = $code[$position];
+        $next = $position + 1;
 
-        // Count opening hashes
-        $hashes = 0;
-        while ($position < $length && '#' === $code[$position]) {
-            ++$hashes;
-            ++$position;
+        if ('r' !== $prefix && $next < $length && 'r' === $code[$next]) {
+            $prefix .= 'r';
+            ++$next;
         }
 
-        if ($position >= $length || '"' !== $code[$position]) {
-            // Not a valid raw string — reset
-            $position = $start;
+        if (str_ends_with($prefix, 'r')) {
+            $end = $this->findRawStringEnd($code, $next);
 
+            return null === $end ? null : new RustToken(substr($code, $position, $end - $position), RustTokenType::RawString);
+        }
+
+        if ($next >= $length) {
             return null;
         }
 
-        $raw .= str_repeat('#', $hashes) . '"';
-        ++$position;
-
-        $closing = '"' . str_repeat('#', $hashes);
-        $closingLen = strlen($closing);
-
-        while ($position < $length) {
-            if (substr($code, $position, $closingLen) === $closing) {
-                $raw .= $closing;
-                $position += $closingLen;
-
-                return $raw;
-            }
-            $raw .= $code[$position];
-            ++$position;
+        if ('"' === $code[$next]) {
+            return new RustToken($prefix . $this->parseQuotedString($code, $next, '"'), RustTokenType::String);
         }
 
-        return $raw; // Unclosed raw string
+        if ('b' === $prefix && '\'' === $code[$next]) {
+            $end = $this->findCharLiteralEnd($code, $next);
+
+            return null === $end ? null : new RustToken(substr($code, $position, $end - $position), RustTokenType::Char);
+        }
+
+        return null;
+    }
+
+    /**
+     * Find the end of a raw string body that starts with its optional hashes at $position.
+     *
+     * Returns null when the hashes are not followed by a double quote. An unclosed raw string ends
+     * with the source.
+     */
+    private function findRawStringEnd(string $code, int $position): ?int
+    {
+        $length = strlen($code);
+        $hashes = strspn($code, '#', $position);
+        $quote = $position + $hashes;
+
+        if ($quote >= $length || '"' !== $code[$quote]) {
+            return null;
+        }
+
+        $closing = '"' . str_repeat('#', $hashes);
+        $close = strpos($code, $closing, $quote + 1);
+
+        return false === $close ? $length : $close + strlen($closing);
+    }
+
+    /**
+     * Find the end of a character literal whose opening quote is at $position.
+     *
+     * Returns null when the quote does not open a complete character literal.
+     */
+    private function findCharLiteralEnd(string $code, int $position): ?int
+    {
+        $length = strlen($code);
+        $i = $position + 1;
+
+        if ($i >= $length || '\'' === $code[$i] || "\n" === $code[$i]) {
+            return null;
+        }
+
+        if ('\\' === $code[$i]) {
+            $i = $this->skipEscape($code, $i);
+        } else {
+            $i += $this->characterLength($code, $i);
+        }
+
+        return $i < $length && '\'' === $code[$i] ? $i + 1 : null;
+    }
+
+    /**
+     * Return the position after the escape sequence whose backslash is at $position.
+     */
+    private function skipEscape(string $code, int $position): int
+    {
+        $length = strlen($code);
+        $i = $position + 1;
+
+        if ($i >= $length) {
+            return $i;
+        }
+
+        if ('x' === $code[$i]) {
+            return $i + 1 + strspn($code, '0123456789abcdefABCDEF', $i + 1, 2);
+        }
+
+        if ('u' === $code[$i] && $i + 1 < $length && '{' === $code[$i + 1]) {
+            $close = $i + 2 + strspn($code, '0123456789abcdefABCDEF_', $i + 2);
+
+            return $close < $length && '}' === $code[$close] ? $close + 1 : $close;
+        }
+
+        return $i + $this->characterLength($code, $i);
+    }
+
+    /**
+     * Byte length of the UTF-8 character at $position (1 for an invalid lead byte).
+     */
+    private function characterLength(string $code, int $position): int
+    {
+        $byte = ord($code[$position]);
+        $length = match (true) {
+            $byte < 0xC0 => 1,
+            $byte < 0xE0 => 2,
+            $byte < 0xF0 => 3,
+            $byte < 0xF8 => 4,
+            default => 1,
+        };
+
+        return min($length, strlen($code) - $position);
     }
 
     private function parseQuotedString(string $code, int $position, string $quote): string
@@ -306,68 +383,27 @@ class RustLexer
     private function parseLifetimeOrChar(string $code, int $position): RustToken
     {
         $length = strlen($code);
-        // After the opening '
+
+        // Complete char literal: 'x', 'é', '\n', '\x7F', '\u{1F600}'
+        $end = $this->findCharLiteralEnd($code, $position);
+        if (null !== $end) {
+            return new RustToken(substr($code, $position, $end - $position), RustTokenType::Char);
+        }
+
         $next = $position + 1 < $length ? $code[$position + 1] : null;
 
-        // Empty char ''  — treat as operator/punctuation
-        if (null === $next) {
-            return new RustToken("'", RustTokenType::Punctuation);
+        // Lifetime or loop label: 'ident
+        if (null !== $next && $this->isIdentifierByte($next, false)) {
+            $nameEnd = $position + 1;
+
+            return new RustToken("'" . $this->parseIdentifier($code, $nameEnd), RustTokenType::Lifetime);
         }
 
-        // If next is a letter or underscore, this could be a lifetime OR char like 'a'
-        if (ctype_alpha($next) || '_' === $next) {
-            // Read the identifier-like content
-            $content = '';
-            $i = $position + 1;
-            while ($i < $length && (ctype_alnum($code[$i]) || '_' === $code[$i])) {
-                $content .= $code[$i];
-                ++$i;
-            }
-
-            // If followed by a closing quote, it's a char literal (e.g., 'a')
-            if ($i < $length && '\'' === $code[$i] && 1 === strlen($content)) {
-                return new RustToken("'" . $content . "'", RustTokenType::Char);
-            }
-
-            // Otherwise it's a lifetime: 'ident
-            return new RustToken("'" . $content, RustTokenType::Lifetime);
-        }
-
-        // Char literal: '\n', '\t', '\\', '\'' etc. or any single char
+        // Unclosed escaped char: keep the quote, the escape, and nothing more
         if ('\\' === $next) {
-            // Escaped char
-            $escaped = '\'\\';
-            $i = $position + 2;
-            if ($i < $length) {
-                $escaped .= $code[$i];
-                ++$i;
-                // Unicode escape \u{...}
-                if ('u' === $code[$i - 1] && $i < $length && '{' === $code[$i]) {
-                    $escaped .= $code[$i];
-                    ++$i;
-                    while ($i < $length && '}' !== $code[$i]) {
-                        $escaped .= $code[$i];
-                        ++$i;
-                    }
-                    if ($i < $length) {
-                        $escaped .= $code[$i];
-                        ++$i;
-                    }
-                }
-                if ($i < $length && '\'' === $code[$i]) {
-                    $escaped .= '\'';
-                }
-            }
-
-            return new RustToken($escaped, RustTokenType::Char);
+            return new RustToken(substr($code, $position, $this->skipEscape($code, $position + 1) - $position), RustTokenType::Char);
         }
 
-        // Single char literal like '+'  or 'x'
-        if ($position + 2 < $length && '\'' === $code[$position + 2]) {
-            return new RustToken("'" . $next . "'", RustTokenType::Char);
-        }
-
-        // Fallback: bare '
         return new RustToken("'", RustTokenType::Punctuation);
     }
 
@@ -466,7 +502,7 @@ class RustLexer
             if (substr($code, $position, $len) === $suffix) {
                 // Make sure it's not part of a longer identifier
                 $after = $position + $len;
-                if ($after >= $length || (!ctype_alnum($code[$after]) && '_' !== $code[$after])) {
+                if ($after >= $length || !$this->isIdentifierByte($code[$after])) {
                     $position += $len;
 
                     return $suffix;
@@ -482,12 +518,23 @@ class RustLexer
         $identifier = '';
         $length = strlen($code);
 
-        while ($position < $length && (ctype_alnum($code[$position]) || '_' === $code[$position])) {
+        while ($position < $length && $this->isIdentifierByte($code[$position])) {
             $identifier .= $code[$position];
             ++$position;
         }
 
         return $identifier;
+    }
+
+    /**
+     * Whether a byte can be part of an identifier.
+     *
+     * Bytes of multibyte UTF-8 characters always qualify, so a non-ASCII identifier stays in one
+     * token whatever the ctype locale.
+     */
+    private function isIdentifierByte(string $byte, bool $allowDigit = true): bool
+    {
+        return '_' === $byte || ord($byte) >= 0x80 || ctype_alpha($byte) || ($allowDigit && ctype_digit($byte));
     }
 
     private function classifyIdentifier(string $identifier): RustTokenType
