@@ -291,4 +291,13 @@ return [
         'featured' => false,
         'notes' => 'Tables, arrays of tables, dotted keys, dates, arrays, and inline tables.',
     ],
+    [
+        'id' => 'rst',
+        'name' => 'reStructuredText',
+        'category' => 'Markup',
+        'extension' => 'rst',
+        'source' => 'languages/rst.rst',
+        'featured' => false,
+        'notes' => 'Section titles, inline markup, roles, directives with options, and literal blocks.',
+    ],
 ];

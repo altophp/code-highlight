@@ -58,6 +58,7 @@ LANGUAGE_MAP = {
     "c": ("c", {}),
     "cpp": ("cpp", {}),
     "toml": ("toml", {}),
+    "rst": ("rst", {}),
 }
 
 # Map Pygments token types to alto scope categories
