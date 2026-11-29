@@ -25,52 +25,48 @@ final class GitHubThemeTest extends ThemeTestCase
         yield 'light mode' => [new GitHubTheme(dark: false), 'GitHub Light', false, self::expectedCssClasses('github-light-')];
     }
 
+    public function testLanguageRulesFollowGithubColours(): void
+    {
+        $dark = (new GitHubTheme())->getStylesheet();
+        $light = (new GitHubTheme(dark: false))->getStylesheet();
+
+        // JSON keys are green on github.com, attributes are blue elsewhere.
+        $this->assertMatchesRegularExpression('/\.language-json \.github-dark-attribute[^{]*\{\s*color: #7ee787;/', $dark);
+        $this->assertMatchesRegularExpression('/\.language-json \.github-light-attribute[^{]*\{\s*color: #116329;/', $light);
+    }
+
     /**
      * @return array<string, string>
      */
     private static function expectedCssClasses(string $prefix): array
     {
         return self::prefixedExpectedClasses($prefix, [
-            'comment-doc' => 'comment',
-            'comment-task' => 'comment',
-            'keyword-declaration' => 'keyword',
-            'keyword-operator' => 'keyword',
-            'keyword-control' => 'keyword',
-            'storage-modifier' => 'keyword',
-            'string-interpolated' => 'string',
-            'string-template-expression' => 'string',
-            'boolean' => 'constant',
-            'null' => 'constant',
-            'regexp' => 'string',
-            'constant-builtin' => 'constant',
-            'enum-case' => 'constant',
-            'variable-parameter' => 'variable',
-            'variable-property' => 'variable',
-            'variable-this' => 'keyword',
-            'namespace' => 'type',
-            'type-definition' => 'type',
-            'type-reference' => 'type',
-            'builtin-type' => 'keyword',
-            'function-definition' => 'function',
-            'function-call' => 'function',
-            'function-builtin' => 'function',
-            'attribute' => 'attribute',
-            'attribute-value' => 'string',
-            'tag-name' => 'tag',
-            'tag-attribute-name' => 'attribute',
-            'tag-attribute-value' => 'string',
-            'markup-text' => '',
-            'section-name' => 'type',
+            'comment-task' => 'comment-task',
+            'storage-modifier' => 'storage-modifier',
+            'string-template-expression' => 'string-template-expression',
+            'regexp' => 'regexp',
+            'constant-builtin' => 'constant-builtin',
+            'namespace' => 'namespace',
+            'type-definition' => 'type-definition',
+            'type-reference' => 'type-reference',
+            'builtin-type' => 'builtin-type',
+            'function-builtin' => 'function-builtin',
+            'attribute-value' => 'attribute-value',
+            'tag-name' => 'tag-name',
+            'tag-attribute-name' => 'tag-attribute-name',
+            'tag-attribute-value' => 'tag-attribute-value',
+            'markup-text' => 'markup-text',
+            'section-name' => 'section-name',
             'diff-added' => 'diff-added',
             'diff-removed' => 'diff-removed',
             'diff-changed' => 'diff-changed',
-            'diagnostic-error' => 'diff-removed',
-            'diagnostic-warning' => 'number',
-            'diagnostic-info' => 'constant',
-            'support-type' => 'type',
-            'support-function' => 'function',
-            'support-constant' => 'constant',
-            'meta' => 'constant',
+            'meta' => 'meta',
+            'diagnostic-error' => 'diagnostic-error',
+            'diagnostic-warning' => 'diagnostic-warning',
+            'diagnostic-info' => 'diagnostic-info',
+            'support-type' => 'support-type',
+            'support-function' => 'support-function',
+            'support-constant' => 'support-constant',
             'whitespace' => '',
         ]);
     }
