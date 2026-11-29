@@ -22,6 +22,7 @@ use Alto\Code\Highlight\Parser\ParsedToken;
 use Alto\Code\Highlight\Scope;
 use Alto\Code\Highlight\Tests\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 #[CoversClass(CodeParser::class)]
 final class CodeParserTest extends TestCase
@@ -50,6 +51,64 @@ final class CodeParserTest extends TestCase
 
         self::assertSame($code, $parser->parse($code, ' PHP ')->toString());
         self::assertSame($code, $parser->parse($code, 'php-snippet')->toString());
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function aliasProvider(): iterable
+    {
+        yield 'sh' => ['sh', 'bash'];
+        yield 'zsh' => [' ZSH ', 'bash'];
+        yield 'php-snippet' => ['php-snippet', 'php'];
+    }
+
+    #[DataProvider('aliasProvider')]
+    public function testResolvesDefaultAliases(string $alias, string $identifier): void
+    {
+        $parser = new CodeParser();
+
+        self::assertSame($identifier, $parser->resolveLanguage($alias));
+        self::assertSame('int x;', $parser->parse('int x;', $alias)->toString());
+    }
+
+    public function testRegisteredIdentifierTakesPrecedenceOverAlias(): void
+    {
+        $parser = new CodeParser();
+        $parser->registerLanguage(self::customLanguage('sh'));
+
+        self::assertSame('sh', $parser->resolveLanguage('sh'));
+        self::assertSame('bash', $parser->resolveLanguage('bash'));
+    }
+
+    public function testAliasToAnUnregisteredLanguageIsNotResolved(): void
+    {
+        $parser = new CodeParser(languages: []);
+
+        self::assertSame('zsh', $parser->resolveLanguage('zsh'));
+
+        $this->expectException(LanguageNotFoundException::class);
+        $this->expectExceptionMessage('zsh');
+
+        $parser->parse('int x;', 'zsh');
+    }
+
+    public function testZshAliasParsesZshSyntaxWithTheBashGrammar(): void
+    {
+        $code = <<<'ZSH'
+            #!/usr/bin/env zsh
+            setopt extended_glob null_glob
+            typeset -A config
+            lines=(${(f)"$(git status --short)"})
+            for file in *(.); do
+              print -r -- "${file:t} ${#lines}"
+            done
+            ZSH;
+
+        $stream = (new CodeParser())->parse($code, 'zsh');
+
+        self::assertSame($code, $stream->toString());
+        self::assertTrue($this->hasToken($stream, 'for', Scope::KeywordControl));
     }
 
     public function testThrowsForUnknownLanguage(): void

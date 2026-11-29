@@ -55,13 +55,7 @@ final class Highlighter implements HighlighterInterface
         bool $lineNumbers = false,
         array $highlightLines = [],
     ): string {
-        // Normalize language identifier
-        $language = strtolower(trim($language));
-
-        // Keep the historical convenience identifier as a PHP alias.
-        if ('php-snippet' === $language) {
-            $language = 'php';
-        }
+        $language = $this->parser->resolveLanguage($language);
 
         $parsedStream = $this->parser->parse($code, $language);
 

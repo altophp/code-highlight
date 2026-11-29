@@ -60,13 +60,24 @@ final class CodeParser
      */
     public function parse(string $code, string $language): ParsedStream
     {
+        return $this->parseWithLanguage($this->getLanguage($this->resolveLanguage($language)), $code);
+    }
+
+    /**
+     * Normalize a language identifier and resolve a default alias, such as
+     * `php-snippet`, to the identifier of its registered language.
+     */
+    public function resolveLanguage(string $language): string
+    {
         $language = strtolower(trim($language));
 
-        if ('php-snippet' === $language) {
-            $language = 'php';
+        if (isset($this->languages[$language])) {
+            return $language;
         }
 
-        return $this->parseWithLanguage($this->getLanguage($language), $code);
+        $target = Languages::getDefaultAliases()[$language] ?? null;
+
+        return null !== $target && isset($this->languages[$target]) ? $target : $language;
     }
 
     /**
