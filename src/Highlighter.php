@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight;
 
+use Alto\Code\Highlight\Ansi\AnsiColorMode;
+use Alto\Code\Highlight\Ansi\AnsiRenderer;
+use Alto\Code\Highlight\Ansi\AnsiTheme;
 use Alto\Code\Highlight\Embedded\EmbeddedLanguageRegistry;
 use Alto\Code\Highlight\Language\LanguageInterface;
 use Alto\Code\Highlight\Parser\ParsedStream;
@@ -27,6 +30,11 @@ use Alto\Code\Highlight\Parser\ParsedStream;
 final class Highlighter implements HighlighterInterface
 {
     private CodeParser $parser;
+
+    /**
+     * @var array<string, AnsiTheme> Terminal styles per language identifier
+     */
+    private array $ansiThemes = [];
 
     /**
      * @param list<LanguageInterface>|null $languages
@@ -61,6 +69,42 @@ final class Highlighter implements HighlighterInterface
 
         // Format the output
         return $this->format($parsedStream, $language, $lineNumbers, $highlightLines);
+    }
+
+    /**
+     * Highlight source code and return text with ANSI escape sequences.
+     *
+     * Colors and text attributes come from the theme stylesheet. Control
+     * characters of the source are removed, so it cannot emit its own escape
+     * sequences.
+     *
+     * @param string        $code           The source code to highlight
+     * @param string        $language       The language identifier ('php', 'html', etc.)
+     * @param bool          $lineNumbers    Whether to prefix each line with its number
+     * @param list<int>     $highlightLines Line numbers to emphasize in the gutter (1-indexed)
+     * @param AnsiColorMode $colorMode      24-bit colors or the nearest xterm 256-color entry
+     *
+     * @return string The highlighted terminal output, without a trailing line break
+     */
+    public function highlightAnsi(
+        string $code,
+        string $language,
+        bool $lineNumbers = false,
+        array $highlightLines = [],
+        AnsiColorMode $colorMode = AnsiColorMode::TrueColor,
+    ): string {
+        $language = strtolower(trim($language));
+        if ('php-snippet' === $language) {
+            $language = 'php';
+        }
+
+        $this->ansiThemes[$language] ??= AnsiTheme::fromTheme($this->theme, $language);
+
+        return new AnsiRenderer($this->ansiThemes[$language], $colorMode)->render(
+            $this->parser->parse($code, $language),
+            $lineNumbers,
+            $highlightLines,
+        );
     }
 
     /**

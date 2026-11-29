@@ -29,6 +29,7 @@ The following details are implementation details:
 
 - concrete lexer, parser, state, and token classes inside a built-in language;
 - exact whitespace inside generated HTML;
+- the grouping and order of escape sequences inside ANSI output;
 - private methods and undocumented types;
 - test fixtures, documentation tooling, and generated showcase assets.
 
