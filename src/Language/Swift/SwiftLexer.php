@@ -133,6 +133,16 @@ class SwiftLexer
                 }
             }
 
+            // Raw string: #"..."#, ##"..."##, #"""..."""#
+            if ('#' === $char) {
+                $raw = $this->parseRawString($code, $position);
+                if (null !== $raw) {
+                    $tokens[] = new SwiftToken($raw, SwiftTokenType::String);
+                    $position += strlen($raw);
+                    continue;
+                }
+            }
+
             // Compiler directives: #if, #else, #endif, #available, #selector, #file, etc.
             if ('#' === $char && $position + 1 < $length && ctype_alpha($code[$position + 1])) {
                 $directive = '#';
@@ -145,15 +155,27 @@ class SwiftLexer
                 continue;
             }
 
-            // Attribute: @name
-            if ('@' === $char && $position + 1 < $length && (ctype_alpha($code[$position + 1]) || '_' === $code[$position + 1])) {
+            // Attribute: @available, @MainActor, @State
+            if ('@' === $char && $position + 1 < $length && $this->isIdentifierStart($code[$position + 1])) {
                 $attr = '@';
                 ++$position;
-                while ($position < $length && (ctype_alnum($code[$position]) || '_' === $code[$position])) {
+                while ($position < $length && $this->isIdentifierChar($code[$position])) {
                     $attr .= $code[$position];
                     ++$position;
                 }
                 $tokens[] = new SwiftToken($attr, SwiftTokenType::Attribute);
+                continue;
+            }
+
+            // Implicit closure parameter or property wrapper projection: $0, $value
+            if ('$' === $char && $position + 1 < $length && $this->isIdentifierChar($code[$position + 1])) {
+                $ident = '$';
+                ++$position;
+                while ($position < $length && $this->isIdentifierChar($code[$position])) {
+                    $ident .= $code[$position];
+                    ++$position;
+                }
+                $tokens[] = new SwiftToken($ident, SwiftTokenType::Identifier);
                 continue;
             }
 
@@ -195,7 +217,7 @@ class SwiftLexer
             }
 
             // Identifiers and keywords
-            if (ctype_alpha($char) || '_' === $char) {
+            if ($this->isIdentifierStart($char)) {
                 $identifier = $this->parseIdentifier($code, $position);
                 $type = $this->classifyIdentifier($identifier);
                 $tokens[] = new SwiftToken($identifier, $type);
@@ -228,18 +250,42 @@ class SwiftLexer
                 continue;
             }
 
-            // Punctuation
-            if (in_array($char, ['(', ')', '{', '}', '[', ']', ';', ',', '.', ':'], true)) {
+            // Punctuation, including `@` and `#` outside attributes and directives
+            if (in_array($char, ['(', ')', '{', '}', '[', ']', ';', ',', '.', ':', '@', '#'], true)) {
                 $tokens[] = new SwiftToken($char, SwiftTokenType::Punctuation);
                 ++$position;
                 continue;
             }
 
-            // Unknown — skip
+            // Unknown character: keep it as plain text so the source is never altered
+            $tokens[] = new SwiftToken($char, SwiftTokenType::Text);
             ++$position;
         }
 
         return $tokens;
+    }
+
+    /**
+     * Reads a raw string at $position, or returns null when the `#` signs open none.
+     */
+    private function parseRawString(string $code, int $position): ?string
+    {
+        $hashes = strspn($code, '#', $position);
+        $start = $position + $hashes;
+
+        if (!isset($code[$start]) || '"' !== $code[$start]) {
+            return null;
+        }
+
+        $quotes = str_starts_with(substr($code, $start, 3), '"""') ? '"""' : '"';
+        $end = strpos($code, $quotes . str_repeat('#', $hashes), $start + strlen($quotes));
+
+        // An unterminated raw string runs to the end of the source
+        if (false === $end) {
+            return substr($code, $position);
+        }
+
+        return substr($code, $position, $end + strlen($quotes) + $hashes - $position);
     }
 
     private function parseMultilineString(string $code, int &$position): string
@@ -404,12 +450,22 @@ class SwiftLexer
         $identifier = '';
         $length = strlen($code);
 
-        while ($position < $length && (ctype_alnum($code[$position]) || '_' === $code[$position])) {
+        while ($position < $length && $this->isIdentifierChar($code[$position])) {
             $identifier .= $code[$position];
             ++$position;
         }
 
         return $identifier;
+    }
+
+    private function isIdentifierStart(string $char): bool
+    {
+        return ctype_alpha($char) || '_' === $char || ord($char) >= 0x80;
+    }
+
+    private function isIdentifierChar(string $char): bool
+    {
+        return ctype_alnum($char) || '_' === $char || ord($char) >= 0x80;
     }
 
     private function classifyIdentifier(string $identifier): SwiftTokenType

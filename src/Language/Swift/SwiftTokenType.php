@@ -33,4 +33,5 @@ enum SwiftTokenType
     case Punctuation;
     case Attribute;     // @available, @objc, etc.
     case Directive;     // #if, #else, #endif, #available, etc.
+    case Text;          // characters the lexer does not recognize, kept as plain text
 }
