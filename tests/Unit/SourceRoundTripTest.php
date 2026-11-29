@@ -39,7 +39,6 @@ final class SourceRoundTripTest extends TestCase
      * round-trips.
      */
     private const array KNOWN_FAILURES = [
-        'tests/Language/csharp/comprehensive.cs' => 'csharp line 30, `@$"Path: {path}"` is emitted as `@$@"ath: {path}"`',
     ];
 
     /**
