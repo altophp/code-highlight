@@ -137,6 +137,20 @@ final class PygmentsComparisonTest extends TestCase
         ['punctuation', 'comment'],
         ['operator', 'keyword'],
         ['other', 'string'],
+        // Pygments lexes INI sections and TOML table headers as Keyword.
+        ['section', 'keyword'],
+    ];
+
+    /**
+     * Tokens whose category differs by design in one language, with the reason.
+     *
+     * @var array<string, array<string, string>>
+     */
+    private const array ACCEPTED_DIFFERENCES = [
+        'toml' => [
+            '[[' => 'Pygments lexes array-of-tables headers, brackets included, as Keyword',
+            ']]' => 'Pygments lexes array-of-tables headers, brackets included, as Keyword',
+        ],
     ];
 
     /**
@@ -287,6 +301,23 @@ const x: number = 42;',
             'ini' => "[section]\nkey = value\n; comment",
             'dockerfile' => "FROM ubuntu:22.04\nRUN apt-get update\nCOPY . /app\nCMD [\"python\", \"app.py\"]",
             'makefile' => "all: build\n\nbuild:\n\tgcc -o main main.c\n\n# comment",
+            'toml' => '# Application settings
+title = "Example service"
+version = 3
+ratio = 0.75
+debug = false
+released = 2026-05-27T07:32:00Z
+tags = ["web", "api"]
+owner = { name = "Ada", active = true }
+
+[server]
+host = "127.0.0.1"
+port = 8080
+limits.max_connections = 1_000
+
+[[servers.backup]]
+name = \'backup-1\'
+weight = 1.5e2',
         ];
     }
 
@@ -472,7 +503,7 @@ const x: number = 42;',
         $mismatches = [];
         foreach ($altoTokens as $token) {
             $text = trim($token['text']);
-            if ('' === $text || !isset($pygmentsMap[$text])) {
+            if ('' === $text || !isset($pygmentsMap[$text]) || isset(self::ACCEPTED_DIFFERENCES[$language][$text])) {
                 continue;
             }
 

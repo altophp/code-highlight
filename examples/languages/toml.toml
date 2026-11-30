@@ -1,0 +1,11 @@
+[package]
+name = "alto"
+version = "1.2.0"
+released = 2026-09-14
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+
+[[bin]]
+name = "highlight"
+path = "src/main.rs"

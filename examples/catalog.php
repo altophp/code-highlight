@@ -282,4 +282,13 @@ return [
         'featured' => false,
         'notes' => 'Namespaces, templates, concepts, trailing return types, and calls.',
     ],
+    [
+        'id' => 'toml',
+        'name' => 'TOML',
+        'category' => 'Configuration',
+        'extension' => 'toml',
+        'source' => 'languages/toml.toml',
+        'featured' => false,
+        'notes' => 'Tables, arrays of tables, dotted keys, dates, arrays, and inline tables.',
+    ],
 ];
