@@ -25,7 +25,9 @@ use Alto\Code\Highlight\Parser\ParsedToken;
 use Alto\Code\Highlight\Scope;
 use Alto\Code\Highlight\Tests\TestCase;
 use Alto\Code\Highlight\Theme\AltoTheme;
+use Alto\Code\Highlight\Theme\DraculaTheme;
 use Alto\Code\Highlight\Theme\GitHubTheme;
+use Alto\Code\Highlight\Theme\MidnightTheme;
 use Alto\Code\Highlight\Theme\NoctisTheme;
 use Alto\Code\Highlight\Theme\SolarTheme;
 use Alto\Code\Highlight\ThemeInterface;
@@ -236,14 +238,23 @@ $c = 3;';
         $this->assertStringNotContainsString('<script>', $html);
     }
 
-    public function testWorksWithNoctisTheme(): void
+    public function testWorksWithMidnightTheme(): void
     {
-        $theme = new NoctisTheme();
+        $theme = new MidnightTheme();
         $highlighter = new Highlighter($theme);
 
         $html = $highlighter->highlight('<?php $x = 1;', 'php');
 
         $this->assertStringContainsString('<pre class="alto-highlight language-php">', $html);
+    }
+
+    public function testDeprecatedThemeNamesKeepTheirCssClasses(): void
+    {
+        $noctis = (new Highlighter(new NoctisTheme()))->highlight('<?php $x = 1;', 'php');
+        $dracula = (new Highlighter(new DraculaTheme()))->highlight('<?php $x = 1;', 'php');
+
+        $this->assertStringContainsString('class="noctis-dark-variable"', $noctis);
+        $this->assertStringContainsString('class="dracula-variable"', $dracula);
     }
 
     public function testHandlesEmptyCode(): void
