@@ -55,6 +55,7 @@ final class Languages
             new CLanguage(),
             new CppLanguage(),
             new TomlLanguage(),
+            new RstLanguage(),
         ];
     }
 
@@ -80,6 +81,7 @@ final class Languages
             'cxx' => 'cpp',
             'hpp' => 'cpp',
             'hxx' => 'cpp',
+            'rest' => 'rst',
         ];
     }
 }

@@ -325,6 +325,27 @@ limits.max_connections = 1_000
 [[servers.backup]]
 name = \'backup-1\'
 weight = 1.5e2',
+            'rst' => 'Section Title
+=============
+
+Some *emphasis*, **strong** text, ``literal`` and :ref:`a role <target>`.
+
+.. note::
+
+   A note body.
+
+.. code-block:: php
+   :linenos:
+
+   echo 1;
+
+.. _target: https://example.com
+
+.. A comment
+
+A paragraph::
+
+    literal block',
         ];
     }
 
