@@ -33,4 +33,8 @@ enum JavaScriptTokenType
     case NullLiteral;
     case Operator;
     case Punctuation;
+    /**
+     * Characters the lexer does not recognize, kept as plain text.
+     */
+    case Text;
 }

@@ -42,12 +42,10 @@ final class SourceRoundTripTest extends TestCase
         'tests/Language/csharp/comprehensive.cs' => 'csharp line 30, `@$"Path: {path}"` is emitted as `@$@"ath: {path}"`',
         'tests/Language/http/response.http' => 'http line 2, header parameter loses the space after ";"',
         'tests/Language/json/edge-cases.json' => 'json line 5, escaped quote desyncs the string lexer and drops 852 bytes',
-        'tests/Language/markdown/full-coverage.md' => 'markdown line 21, the JavaScript lexer of an unclosed fence drops "##"',
         'tests/Language/ruby/comprehensive.rb' => 'ruby line 68, operator line loses the text after "/"',
         'tests/Language/ruby/more-edge-cases.rb' => 'ruby line 14, `/^anchors$/` loses the "$"',
         'tests/Language/rust/more-edge-cases.rs' => 'rust line 13, `br#"..."#` drops the "#" after "br"',
         'tests/Language/swift/comprehensive.swift' => 'swift line 53, operator "@" is dropped',
-        'tests/Language/typescript/comprehensive.ts' => 'typescript line 125, template literal loses its opening backtick',
     ];
 
     /**
