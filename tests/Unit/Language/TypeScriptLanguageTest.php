@@ -246,14 +246,14 @@ final class TypeScriptLanguageTest extends TestCase
     {
         $tokens = $this->parse('namespace App {}');
         $this->assertTokenExists($tokens, 'namespace', Scope::KeywordDeclaration);
-        $this->assertTokenExists($tokens, 'App', Scope::Namespace);
+        $this->assertTokenExists($tokens, 'App', Scope::NamespaceName);
     }
 
     public function testParseModuleDeclaration(): void
     {
         $tokens = $this->parse('module App {}');
         $this->assertTokenExists($tokens, 'module', Scope::KeywordDeclaration);
-        $this->assertTokenExists($tokens, 'App', Scope::Namespace);
+        $this->assertTokenExists($tokens, 'App', Scope::NamespaceName);
     }
 
     public function testParseExtendsKeyword(): void

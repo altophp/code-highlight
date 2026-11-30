@@ -96,7 +96,7 @@ final class HighlightJsThemeAdapter implements ThemeInterface
         Scope::VariableThis->value => 'hljs-variable language_',
 
         // Namespaces & types
-        Scope::Namespace->value => 'hljs-title class_',
+        Scope::NamespaceName->value => 'hljs-title class_',
         Scope::TypeDefinition->value => 'hljs-title class_',
         Scope::TypeReference->value => 'hljs-type',
         Scope::BuiltInType->value => 'hljs-type',

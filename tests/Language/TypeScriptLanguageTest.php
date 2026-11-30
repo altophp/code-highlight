@@ -60,7 +60,7 @@ final class TypeScriptLanguageTest extends SemanticLanguageTestCase
                 [';', Scope::Punctuation],
                 ['}', Scope::Punctuation],
                 ['namespace', Scope::KeywordDeclaration],
-                ['App', Scope::Namespace],
+                ['App', Scope::NamespaceName],
                 ['{', Scope::Punctuation],
                 ['@Injectable', Scope::AttributeName],
                 ['(', Scope::Punctuation],
@@ -130,9 +130,9 @@ final class TypeScriptLanguageTest extends SemanticLanguageTestCase
         $namespaceIdentifier = $this->findToken($tokens, 'Core');
 
         self::assertNotNull($moduleIdentifier);
-        self::assertSame(Scope::Namespace, $moduleIdentifier->getScope());
+        self::assertSame(Scope::NamespaceName, $moduleIdentifier->getScope());
         self::assertNotNull($namespaceIdentifier);
-        self::assertSame(Scope::Namespace, $namespaceIdentifier->getScope());
+        self::assertSame(Scope::NamespaceName, $namespaceIdentifier->getScope());
     }
 
     public function testTypeAnnotationStateResetsBetweenStatements(): void

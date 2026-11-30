@@ -57,7 +57,7 @@ enum Scope: string
     case VariableThis = 'variable.this';
 
     // Namespaces, types & functions
-    case Namespace = 'namespace';
+    case NamespaceName = 'namespace';
     case TypeDefinition = 'type.definition';
     case TypeReference = 'type.reference';
     case BuiltInType = 'type.builtin';

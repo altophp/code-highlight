@@ -89,7 +89,7 @@ final class GitHubTheme implements ThemeInterface
             [Scope::VariableParameter, 'variable-parameter'],
             [Scope::VariableProperty, 'variable-property'],
             [Scope::VariableThis, 'variable-this'],
-            [Scope::Namespace, 'namespace'],
+            [Scope::NamespaceName, 'namespace'],
             [Scope::TypeDefinition, 'type-definition'],
             [Scope::TypeReference, 'type-reference'],
             [Scope::BuiltInType, 'builtin-type'],

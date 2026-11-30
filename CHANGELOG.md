@@ -21,6 +21,8 @@
 - Plain text uses the base text colour.
 - PHP open and close tags are `meta`.
 - PHP 8.6 is tested.
+- `Scope::Namespace` is renamed `Scope::NamespaceName`: PHP 8.6 deprecates enum cases named
+  `Namespace`. The scope value stays `namespace`.
 
 ### Deprecated
 

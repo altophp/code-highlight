@@ -794,7 +794,7 @@ abstract class AbstractCssLanguage implements LanguageInterface
         }
 
         return match (true) {
-            '@namespace' === $this->atRule => Scope::Namespace,
+            '@namespace' === $this->atRule => Scope::NamespaceName,
             '@scope' === $this->atRule && 'to' === $lower => Scope::Keyword,
             default => null,
         };

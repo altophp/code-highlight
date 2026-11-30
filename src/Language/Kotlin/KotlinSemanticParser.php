@@ -265,7 +265,7 @@ final class KotlinSemanticParser
 
         switch ($this->state) {
             case KotlinState::InImportPath:
-                return $this->startsUppercase($text) ? Scope::TypeReference : Scope::Namespace;
+                return $this->startsUppercase($text) ? Scope::TypeReference : Scope::NamespaceName;
 
             case KotlinState::ExpectingTypeName:
                 return Scope::TypeDefinition;
@@ -313,11 +313,11 @@ final class KotlinSemanticParser
 
         // Qualified type names: java.io.Serializable, kotlin.collections.List
         if ($this->namespaceChain && $this->previousIs('.')) {
-            return '.' === $next?->text && !$this->startsUppercase($text) ? Scope::Namespace : $this->typeScope($text);
+            return '.' === $next?->text && !$this->startsUppercase($text) ? Scope::NamespaceName : $this->typeScope($text);
         }
 
         if ($this->isTypeContext() || ($this->inSupertypes && $this->isInClassHeader())) {
-            return '.' === $next?->text && !$this->startsUppercase($text) ? Scope::Namespace : $this->typeScope($text);
+            return '.' === $next?->text && !$this->startsUppercase($text) ? Scope::NamespaceName : $this->typeScope($text);
         }
 
         if ($this->isEnumEntry($index)) {
@@ -603,7 +603,7 @@ final class KotlinSemanticParser
             default => null,
         };
 
-        $this->namespaceChain = Scope::Namespace === $scope || ($this->namespaceChain && '.' === $token->text);
+        $this->namespaceChain = Scope::NamespaceName === $scope || ($this->namespaceChain && '.' === $token->text);
         $this->previous = $token;
         $this->previousScope = $scope;
         $this->atLineStart = false;

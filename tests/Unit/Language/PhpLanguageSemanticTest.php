@@ -104,7 +104,7 @@ final class PhpLanguageSemanticTest extends SemanticLanguageTestCase
             [
                 ["<?php\n", Scope::Meta],
                 ['namespace', Scope::KeywordDeclaration],
-                ['App\\Demo', Scope::Namespace],
+                ['App\\Demo', Scope::NamespaceName],
                 [';', Scope::Punctuation],
                 ['class', Scope::KeywordDeclaration],
                 ['Runner', Scope::TypeDefinition],

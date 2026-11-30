@@ -159,7 +159,7 @@ final class CSharpSemanticParser
         // For simplicity, we'll handle this case by checking previous tokens
         $prevNonWhitespace = $this->peekPreviousNonWhitespace($tokens, $index);
         if (null !== $prevNonWhitespace && CSharpTokenType::Keyword === $prevNonWhitespace->type && 'namespace' === $prevNonWhitespace->text) {
-            return Scope::Namespace;
+            return Scope::NamespaceName;
         }
 
         // Check if this identifier is followed by an opening parenthesis (function call/definition)

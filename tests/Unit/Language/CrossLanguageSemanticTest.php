@@ -396,7 +396,7 @@ final class CrossLanguageSemanticTest extends TestCase
             Scope::DiffAdded => 'diff_added',
             Scope::DiffRemoved => 'diff_removed',
 
-            Scope::Namespace => 'namespace',
+            Scope::NamespaceName => 'namespace',
             Scope::EnumCase => 'enum_case',
             Scope::RegExp => 'regexp',
 
