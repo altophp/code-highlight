@@ -29,3 +29,34 @@ jobs:
     uses: altophp/.github/.github/workflows/tests.yml@main
     with:
       php-version: ${{ matrix.php }}
+
+  pygments:
+    name: "Pygments comparison"
+    runs-on: ubuntu-latest
+    env:
+      ALTO_REQUIRE_PYGMENTS: "1"
+
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Setup PHP 8.5"
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          coverage: none
+          tools: composer
+
+      - name: "Setup Python"
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: "Install Pygments"
+        run: python -m pip install "pygments==2.21.0"
+
+      - name: "Composer install"
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: "Run PHPUnit with the Pygments comparison"
+        run: vendor/bin/phpunit --colors=never --no-coverage
