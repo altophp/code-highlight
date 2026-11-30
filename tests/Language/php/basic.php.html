@@ -1,6 +1,6 @@
-<pre class="alto-highlight language-php"><code class="language-php"><span class="alto-punctuation">&lt;?php</span>
+<pre class="alto-highlight language-php"><code class="language-php"><span class="alto-constant">&lt;?php</span>
 
-<span class="alto-punctuation">declare</span><span class="alto-punctuation">(</span><span class="alto-constant">strict_types</span><span class="alto-operator">=</span><span class="alto-number">1</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">declare</span><span class="alto-punctuation">(</span><span class="alto-constant">strict_types</span><span class="alto-operator">=</span><span class="alto-number">1</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">/*</span>
 <span class="alto-comment"> * This file is part of the ALTO library.</span>
@@ -29,21 +29,21 @@
 <span class="alto-comment">// Basic class</span>
 <span class="alto-keyword">class</span> <span class="alto-type">User</span>
 <span class="alto-punctuation">{</span>
-    <span class="alto-keyword">public</span> <span class="alto-constant">string</span> <span class="alto-variable">$name</span><span class="alto-punctuation">;</span>
+    <span class="alto-keyword">public</span> <span class="alto-type">string</span> <span class="alto-variable">$name</span><span class="alto-punctuation">;</span>
 
-    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">__construct</span><span class="alto-punctuation">(</span><span class="alto-constant">string</span> <span class="alto-variable">$name</span><span class="alto-punctuation">)</span>
+    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">__construct</span><span class="alto-punctuation">(</span><span class="alto-type">string</span> <span class="alto-variable">$name</span><span class="alto-punctuation">)</span>
     <span class="alto-punctuation">{</span>
         <span class="alto-variable-special">$this</span><span class="alto-operator">-&gt;</span><span class="alto-constant">name</span> <span class="alto-operator">=</span> <span class="alto-variable">$name</span><span class="alto-punctuation">;</span>
     <span class="alto-punctuation">}</span>
 
-    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">getName</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">:</span> <span class="alto-constant">string</span>
+    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">getName</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">:</span> <span class="alto-type">string</span>
     <span class="alto-punctuation">{</span>
         <span class="alto-keyword">return</span> <span class="alto-variable-special">$this</span><span class="alto-operator">-&gt;</span><span class="alto-constant">name</span><span class="alto-punctuation">;</span>
     <span class="alto-punctuation">}</span>
 <span class="alto-punctuation">}</span>
 
 <span class="alto-comment">// Class instantiation</span>
-<span class="alto-variable">$user</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-function">User</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;Alice&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-variable">$user</span> <span class="alto-operator">=</span> <span class="alto-keyword">new</span> <span class="alto-type">User</span><span class="alto-punctuation">(</span><span class="alto-string">&#039;Alice&#039;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 <span class="alto-variable">$userName</span> <span class="alto-operator">=</span> <span class="alto-variable">$user</span><span class="alto-operator">-&gt;</span><span class="alto-function">getName</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
 <span class="alto-comment">// Basic array</span>
@@ -57,7 +57,7 @@
     <span class="alto-keyword">echo</span> <span class="alto-string">&#039;false&#039;</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span>
 
-<span class="alto-keyword">foreach</span> <span class="alto-punctuation">(</span><span class="alto-variable">$array</span> <span class="alto-punctuation">as</span> <span class="alto-variable">$item</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+<span class="alto-keyword">foreach</span> <span class="alto-punctuation">(</span><span class="alto-variable">$array</span> <span class="alto-keyword">as</span> <span class="alto-variable">$item</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
     <span class="alto-keyword">echo</span> <span class="alto-variable">$item</span><span class="alto-punctuation">;</span>
 <span class="alto-punctuation">}</span>
 

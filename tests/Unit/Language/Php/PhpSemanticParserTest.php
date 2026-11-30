@@ -93,6 +93,66 @@ final class PhpSemanticParserTest extends TestCase
         ];
     }
 
+    #[DataProvider('keywordProvider')]
+    public function testClassifiesKeyword(string $code, string $keyword, Scope $scope): void
+    {
+        $matches = array_values(array_filter(
+            $this->parse($code)->getTokens(),
+            static fn(ParsedToken $token): bool => $keyword === $token->getText(),
+        ));
+
+        self::assertNotSame([], $matches, sprintf('Token "%s" not found in: %s', $keyword, $code));
+        self::assertSame($scope, $matches[0]->getScope(), sprintf('Scope of "%s" in: %s', $keyword, $code));
+    }
+
+    /**
+     * @return array<string, array{string, string, Scope}>
+     */
+    public static function keywordProvider(): array
+    {
+        return [
+            'open tag' => ["<?php\necho 1;", "<?php\n", Scope::Meta],
+            'open tag with echo' => ['<?= $a ?>', '<?=', Scope::Meta],
+            'close tag' => ['<?php echo 1; ?>', '?>', Scope::Meta],
+            'declare' => ['<?php declare(strict_types=1);', 'declare', Scope::KeywordDeclaration],
+            'enddeclare' => ['<?php declare(ticks=1): enddeclare;', 'enddeclare', Scope::KeywordDeclaration],
+            'use import' => ['<?php use Foo\\Bar;', 'use', Scope::KeywordDeclaration],
+            'use in closure' => ['<?php function () use ($a) {};', 'use', Scope::KeywordDeclaration],
+            'use trait' => ['<?php class A { use T; }', 'use', Scope::KeywordDeclaration],
+            'fn' => ['<?php $f = fn($x) => $x;', 'fn', Scope::KeywordDeclaration],
+            'global' => ['<?php function f() { global $x; }', 'global', Scope::KeywordDeclaration],
+            'as in use' => ['<?php use Foo\\Bar as Baz;', 'as', Scope::Keyword],
+            'as in foreach' => ['<?php foreach ($a as $v) {}', 'as', Scope::Keyword],
+            'insteadof' => ['<?php class A { use T, U { T::a insteadof U; } }', 'insteadof', Scope::Keyword],
+            'array' => ['<?php $a = array(1, 2);', 'array', Scope::Keyword],
+            'list' => ['<?php list($a, $b) = $c;', 'list', Scope::Keyword],
+            'isset' => ['<?php isset($a);', 'isset', Scope::Keyword],
+            'unset' => ['<?php unset($a);', 'unset', Scope::Keyword],
+            'empty' => ['<?php empty($a);', 'empty', Scope::Keyword],
+            'eval' => ['<?php eval($code);', 'eval', Scope::Keyword],
+            'halt compiler' => ['<?php __halt_compiler();', '__halt_compiler', Scope::Keyword],
+            'endif' => ['<?php if ($a): endif;', 'endif', Scope::KeywordControl],
+            'endwhile' => ['<?php while ($a): endwhile;', 'endwhile', Scope::KeywordControl],
+            'endfor' => ['<?php for (;;): endfor;', 'endfor', Scope::KeywordControl],
+            'endforeach' => ['<?php foreach ($a as $v): endforeach;', 'endforeach', Scope::KeywordControl],
+            'endswitch' => ['<?php switch ($a): endswitch;', 'endswitch', Scope::KeywordControl],
+            'default in switch' => ['<?php switch ($a) { default: break; }', 'default', Scope::KeywordControl],
+            'default in match' => ['<?php match ($a) { default => 1 };', 'default', Scope::KeywordControl],
+            'goto' => ['<?php goto end;', 'goto', Scope::KeywordControl],
+            'yield from' => ['<?php function g() { yield from h(); }', 'yield from', Scope::KeywordControl],
+            'exit' => ['<?php exit(1);', 'exit', Scope::KeywordControl],
+            'die' => ["<?php die('x');", 'die', Scope::KeywordControl],
+            'and' => ['<?php $a and $b;', 'and', Scope::KeywordOperator],
+            'or' => ['<?php $a or $b;', 'or', Scope::KeywordOperator],
+            'xor' => ['<?php $a xor $b;', 'xor', Scope::KeywordOperator],
+            'var' => ['<?php class A { var $v; }', 'var', Scope::StorageModifier],
+            'asymmetric visibility modifier' => ['<?php class A { public private(set) int $v; }', 'private', Scope::StorageModifier],
+            'asymmetric visibility hook' => ['<?php class A { public private(set) int $v; }', 'set', Scope::StorageModifier],
+            'property magic constant' => ['<?php echo __PROPERTY__;', '__PROPERTY__', Scope::BuiltInConstant],
+            'uppercase keyword' => ['<?php ECHO 1; DECLARE(ticks=1);', 'DECLARE', Scope::KeywordDeclaration],
+        ];
+    }
+
     private function parse(string $code): ParsedStream
     {
         $tokens = $this->lexer->tokenize($code);
