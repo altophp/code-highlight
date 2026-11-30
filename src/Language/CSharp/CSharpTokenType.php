@@ -35,4 +35,5 @@ enum CSharpTokenType
     case NullLiteral;
     case Operator;
     case Punctuation;
+    case Text;        // characters the lexer does not recognize, kept as plain text
 }

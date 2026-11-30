@@ -107,6 +107,7 @@ final class CSharpSemanticParser
             CSharpTokenType::Attribute => Scope::AttributeName,
             CSharpTokenType::Keyword => $this->classifyKeyword($token->text),
             CSharpTokenType::Identifier => $this->classifyIdentifier($token, $tokens, $index),
+            CSharpTokenType::Text => Scope::MarkupText,
         };
     }
 

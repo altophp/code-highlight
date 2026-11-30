@@ -124,40 +124,21 @@ final class CSharpLexer
                 continue;
             }
 
-            // Verbatim interpolated string: @$"..." or $@"..."
-            if (
-                ($position + 2 < $length && '@' === $char && '$' === $code[$position + 1] && ('"' === $code[$position + 2]))
-                || ($position + 2 < $length && '$' === $char && '@' === $code[$position + 1] && ('"' === $code[$position + 2]))
-            ) {
-                $prefix = substr($code, $position, 2);
-                $position += 2;
-                $string = $this->parseVerbatimString($code, $position);
-                $tokens[] = new CSharpToken($prefix . $string, CSharpTokenType::VerbatimString);
-                $position += strlen($string);
-                continue;
+            // String literals: "...", @"...", $"...", $@"...", @$"...", """...""", $$"""..."""
+            if ('"' === $char || '@' === $char || '$' === $char) {
+                $literal = $this->parseStringLiteral($code, $position);
+                if (null !== $literal) {
+                    $tokens[] = new CSharpToken($literal[0], $literal[1]);
+                    $position += strlen($literal[0]);
+                    continue;
+                }
             }
 
-            // Interpolated string: $"..."
-            if ('$' === $char && $position + 1 < $length && '"' === $code[$position + 1]) {
-                $string = $this->parseInterpolatedString($code, $position);
-                $tokens[] = new CSharpToken($string, CSharpTokenType::Interpolation);
-                $position += strlen($string);
-                continue;
-            }
-
-            // Verbatim string: @"..."
-            if ('@' === $char && $position + 1 < $length && '"' === $code[$position + 1]) {
-                $string = $this->parseVerbatimString($code, $position);
-                $tokens[] = new CSharpToken($string, CSharpTokenType::VerbatimString);
-                $position += strlen($string);
-                continue;
-            }
-
-            // Regular string: "..."
-            if ('"' === $char) {
-                $string = $this->parseString($code, $position);
-                $tokens[] = new CSharpToken($string, CSharpTokenType::String);
-                $position += strlen($string);
+            // Verbatim identifier: @class, @event
+            if ('@' === $char && $position + 1 < $length && preg_match('/[a-zA-Z_\x80-\xff]/', $code[$position + 1])) {
+                $identifier = '@' . $this->parseIdentifier($code, $position + 1);
+                $tokens[] = new CSharpToken($identifier, CSharpTokenType::Identifier);
+                $position += strlen($identifier);
                 continue;
             }
 
@@ -195,14 +176,14 @@ final class CSharpLexer
             }
 
             // Punctuation
-            if (preg_match('/[(){};,]/', $char)) {
+            if (preg_match('/[(){};,:]/', $char)) {
                 $tokens[] = new CSharpToken($char, CSharpTokenType::Punctuation);
                 ++$position;
                 continue;
             }
 
-            // Identifier or keyword
-            if (preg_match('/[a-zA-Z_]/', $char)) {
+            // Identifier or keyword, including Unicode letters
+            if (preg_match('/[a-zA-Z_\x80-\xff]/', $char)) {
                 $identifier = $this->parseIdentifier($code, $position);
                 $type = $this->classifyIdentifier($identifier);
                 $tokens[] = new CSharpToken($identifier, $type);
@@ -210,7 +191,8 @@ final class CSharpLexer
                 continue;
             }
 
-            // Unknown character — skip
+            // Unknown character: keep it as plain text so the source is never altered
+            $tokens[] = new CSharpToken($char, CSharpTokenType::Text);
             ++$position;
         }
 
@@ -226,7 +208,7 @@ final class CSharpLexer
         $identifier = '';
         $length = strlen($code);
 
-        while ($position < $length && preg_match('/[a-zA-Z0-9_]/', $code[$position])) {
+        while ($position < $length && preg_match('/[a-zA-Z0-9_\x80-\xff]/', $code[$position])) {
             $identifier .= $code[$position++];
         }
 
@@ -234,137 +216,139 @@ final class CSharpLexer
     }
 
     /**
-     * Parse a string: "..." with escape sequences.
+     * Parse a string literal of any form at $position, or return null when none starts there.
+     *
+     * Handles the "@" (verbatim) and "$" (interpolated) prefixes in either order, and raw
+     * literals delimited by three or more quotes, optionally prefixed by one or more "$".
      * Pass by value: caller increments position.
+     *
+     * @return array{string, CSharpTokenType}|null
      */
-    private function parseString(string $code, int $position): string
+    private function parseStringLiteral(string $code, int $position): ?array
     {
-        $string = '"';
-        ++$position;
+        $start = $position;
+        $verbatim = false;
+        $dollars = 0;
+
+        if ('@' === ($code[$position] ?? '')) {
+            $verbatim = true;
+            ++$position;
+            if ('$' === ($code[$position] ?? '')) {
+                $dollars = 1;
+                ++$position;
+            }
+        } else {
+            $dollars = strspn($code, '$', $position);
+            $position += $dollars;
+            if (1 === $dollars && '@' === ($code[$position] ?? '')) {
+                $verbatim = true;
+                ++$position;
+            }
+        }
+
+        if ('"' !== ($code[$position] ?? '')) {
+            return null;
+        }
+
+        $quotes = strspn($code, '"', $position);
+        if (!$verbatim && $quotes >= 3) {
+            // Raw string: the first run of as many quotes closes it
+            $close = strpos($code, str_repeat('"', $quotes), $position + $quotes);
+            $end = false === $close ? strlen($code) : $close + $quotes;
+        } else {
+            $end = $this->findQuotedStringEnd($code, $position + 1, $verbatim, $dollars > 0);
+        }
+
+        $type = match (true) {
+            $dollars > 0 => CSharpTokenType::Interpolation,
+            $verbatim => CSharpTokenType::VerbatimString,
+            default => CSharpTokenType::String,
+        };
+
+        return [substr($code, $start, $end - $start), $type];
+    }
+
+    /**
+     * Return the offset after the closing quote of a quoted string whose content starts at
+     * $position, or the end of the code when the string is not closed.
+     *
+     * Verbatim strings double their quotes and have no escapes; regular strings use
+     * backslash escapes. In interpolated strings, "{{" and "}}" are literal braces and a
+     * single "{" opens a hole that may contain nested braces, strings, and characters.
+     */
+    private function findQuotedStringEnd(string $code, int $position, bool $verbatim, bool $interpolated): int
+    {
         $length = strlen($code);
-        $escaped = false;
 
         while ($position < $length) {
             $char = $code[$position];
-            $string .= $char;
 
-            if ($escaped) {
-                $escaped = false;
-                ++$position;
-                continue;
-            }
-
-            if ('\\' === $char) {
-                $escaped = true;
-                ++$position;
+            if ('\\' === $char && !$verbatim) {
+                $position += 2;
                 continue;
             }
 
             if ('"' === $char) {
-                ++$position;
-                break;
+                if ($verbatim && '"' === ($code[$position + 1] ?? '')) {
+                    $position += 2;
+                    continue;
+                }
+
+                return $position + 1;
+            }
+
+            if ($interpolated && ('{' === $char || '}' === $char)) {
+                if ($char === ($code[$position + 1] ?? '')) {
+                    $position += 2;
+                    continue;
+                }
+                if ('{' === $char) {
+                    $position = $this->skipInterpolationHole($code, $position + 1);
+                    continue;
+                }
             }
 
             ++$position;
         }
 
-        return $string;
+        return $length;
     }
 
     /**
-     * Parse verbatim string: @"..." (no escape, "" = literal quote).
-     * Pass by value: caller increments position.
+     * Return the offset after the "}" that closes an interpolation hole whose expression
+     * starts at $position, skipping nested braces, strings, and character literals.
      */
-    private function parseVerbatimString(string $code, int $position): string
+    private function skipInterpolationHole(string $code, int $position): int
     {
-        $string = '@"';
-        $position += 2;
         $length = strlen($code);
+        $depth = 1;
 
         while ($position < $length) {
             $char = $code[$position];
-            $string .= $char;
 
-            if ('"' === $char) {
-                ++$position;
-                if ($position < $length && '"' === $code[$position]) {
-                    // Escaped quote in verbatim string
-                    $string .= '"';
-                    ++$position;
-                } else {
-                    // End of string
-                    break;
+            if ('"' === $char || '@' === $char || '$' === $char) {
+                $literal = $this->parseStringLiteral($code, $position);
+                if (null !== $literal) {
+                    $position += strlen($literal[0]);
+                    continue;
                 }
-            } else {
-                ++$position;
-            }
-        }
-
-        return $string;
-    }
-
-    /**
-     * Parse interpolated string: $"..." (may contain {expr}).
-     * Pass by value: caller increments position.
-     */
-    private function parseInterpolatedString(string $code, int $position): string
-    {
-        $string = '$"';
-        $position += 2;
-        $length = strlen($code);
-        $escaped = false;
-        $braceDepth = 0;
-
-        while ($position < $length) {
-            $char = $code[$position];
-            $string .= $char;
-
-            if ($escaped) {
-                $escaped = false;
-                ++$position;
-                continue;
             }
 
-            if ('\\' === $char) {
-                $escaped = true;
-                ++$position;
+            if ("'" === $char) {
+                $position += strlen($this->parseCharLiteral($code, $position));
                 continue;
             }
 
             if ('{' === $char) {
-                if ($position + 1 < $length && '{' === $code[$position + 1]) {
-                    // Escaped brace
-                    $string .= '{';
-                    $position += 2;
-                    continue;
-                }
-                ++$braceDepth;
-                ++$position;
-                continue;
-            }
-
-            if ('}' === $char) {
-                if ($braceDepth > 0) {
-                    --$braceDepth;
-                } elseif ($position + 1 < $length && '}' === $code[$position + 1]) {
-                    // Escaped brace
-                    $string .= '}';
-                    $position += 2;
-                    continue;
-                }
-                ++$position;
-                continue;
-            }
-
-            if ('"' === $char && 0 === $braceDepth) {
-                ++$position;
-                break;
+                ++$depth;
+            } elseif ('}' === $char && 0 === --$depth) {
+                return $position + 1;
             }
 
             ++$position;
         }
 
-        return $string;
+        return $length;
     }
 
     /**

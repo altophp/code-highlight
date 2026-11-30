@@ -27,8 +27,8 @@
     <span class="alto-type">var</span> <span class="alto-variable">str</span> <span class="alto-operator">=</span> <span class="alto-string">&quot;Hello \&quot;world\&quot;&quot;</span><span class="alto-punctuation">;</span>
     <span class="alto-type">var</span> <span class="alto-variable">verbatim</span> <span class="alto-operator">=</span> <span class="alto-string">@&quot;C:\Path\To\File&quot;</span><span class="alto-punctuation">;</span>
     <span class="alto-type">var</span> <span class="alto-variable">interpolated</span> <span class="alto-operator">=</span> <span class="alto-string">$&quot;Value: {value}&quot;</span><span class="alto-punctuation">;</span>
-    <span class="alto-type">var</span> <span class="alto-variable">verbatimInterp</span> <span class="alto-operator">=</span> <span class="alto-string">@$@&quot;ath: {path}&quot;</span><span class="alto-punctuation">;</span>
-    <span class="alto-type">var</span> <span class="alto-variable">altInterp</span> <span class="alto-operator">=</span> <span class="alto-string">$@@&quot;lt: {alt}&quot;</span><span class="alto-punctuation">;</span>
+    <span class="alto-type">var</span> <span class="alto-variable">verbatimInterp</span> <span class="alto-operator">=</span> <span class="alto-string">@$&quot;Path: {path}&quot;</span><span class="alto-punctuation">;</span>
+    <span class="alto-type">var</span> <span class="alto-variable">altInterp</span> <span class="alto-operator">=</span> <span class="alto-string">$@&quot;Alt: {alt}&quot;</span><span class="alto-punctuation">;</span>
 
     <span class="alto-comment">// Char literal</span>
     <span class="alto-type">var</span> <span class="alto-variable">ch</span> <span class="alto-operator">=</span> <span class="alto-string">&#039;A&#039;</span><span class="alto-punctuation">;</span>
@@ -89,9 +89,9 @@
 
             <span class="alto-keyword">switch</span> <span class="alto-punctuation">(</span><span class="alto-variable">value</span><span class="alto-punctuation">)</span>
             <span class="alto-punctuation">{</span>
-                <span class="alto-keyword">case</span> <span class="alto-number">1</span>
+                <span class="alto-keyword">case</span> <span class="alto-number">1</span><span class="alto-punctuation">:</span>
                     <span class="alto-keyword">break</span><span class="alto-punctuation">;</span>
-                <span class="alto-keyword">default</span>
+                <span class="alto-keyword">default</span><span class="alto-punctuation">:</span>
                     <span class="alto-keyword">continue</span><span class="alto-punctuation">;</span>
             <span class="alto-punctuation">}</span>
 
@@ -126,7 +126,7 @@
             <span class="alto-type">var</span> <span class="alto-variable">name</span> <span class="alto-operator">=</span> <span class="alto-keyword">nameof</span><span class="alto-punctuation">(</span><span class="alto-variable">variable</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
 
             <span class="alto-keyword">goto</span> <span class="alto-variable">Label</span><span class="alto-punctuation">;</span>
-            <span class="alto-variable">Label</span>
+            <span class="alto-variable">Label</span><span class="alto-punctuation">:</span>
 
             <span class="alto-keyword">class</span> <span class="alto-type">LocalClass</span> <span class="alto-punctuation">{</span><span class="alto-punctuation">}</span>
             <span class="alto-keyword">interface</span> <span class="alto-type">IInterface</span> <span class="alto-punctuation">{</span><span class="alto-punctuation">}</span>
