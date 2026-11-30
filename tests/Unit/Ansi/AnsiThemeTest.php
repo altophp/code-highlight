@@ -56,20 +56,20 @@ final class AnsiThemeTest extends TestCase
 
         $comment = $theme->getStyle(Scope::Comment);
         self::assertNotNull($comment);
-        self::assertSame('#737b8a', $comment->color);
+        self::assertSame('#768997', $comment->color);
         self::assertTrue($comment->italic);
         // font-weight: 100 is thin, not bold.
         self::assertFalse($comment->bold);
 
-        self::assertSame('#c084fc', $theme->getStyle(Scope::Keyword)?->color);
-        self::assertSame('#f87171', $theme->getStyle(Scope::String)?->color);
+        self::assertSame('#96c0fe', $theme->getStyle(Scope::Keyword)?->color);
+        self::assertSame('#a3cc8a', $theme->getStyle(Scope::String)?->color);
     }
 
     public function testReadsColorsFromLightVariant(): void
     {
         $theme = AnsiTheme::fromTheme(new AltoTheme(dark: false));
 
-        self::assertSame('#9333ea', $theme->getStyle(Scope::Keyword)?->color);
+        self::assertSame('#3a69ad', $theme->getStyle(Scope::Keyword)?->color);
     }
 
     public function testReadsGroupedSelectorsAndBoldWeight(): void
