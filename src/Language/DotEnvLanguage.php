@@ -25,7 +25,9 @@ use Alto\Code\Highlight\Scope;
  * - export keyword declarations
  * - KEY=value pairs
  * - Variable references (${VAR} and $VAR)
- * - Quoted strings and boolean/null values
+ * - Quoted strings, including multi-line values and shell-style
+ *   concatenation such as 'can'\''t'
+ * - Boolean/null values
  *
  * @author Simon André <smn.andre@gmail.com>
  */
@@ -39,256 +41,251 @@ final class DotEnvLanguage implements LanguageInterface
     public function parse(string $code): ParsedStream
     {
         $tokens = [];
-        $lines = explode("\n", $code);
-
-        foreach ($lines as $lineIndex => $line) {
-            // Process the line
-            $lineTokens = $this->parseLine($line);
-            $tokens = array_merge($tokens, $lineTokens);
-
-            // Add newline after each line except the last one
-            if ($lineIndex < count($lines) - 1) {
-                $tokens[] = new ParsedToken("\n", Scope::Whitespace);
-            }
-        }
-
-        return new ParsedStream(array_values($tokens));
-    }
-
-    /**
-     * Parse a single line and return its tokens.
-     *
-     * @return array<ParsedToken>
-     */
-    private function parseLine(string $line): array
-    {
-        $tokens = [];
         $position = 0;
-        $length = strlen($line);
+        $length = strlen($code);
 
-        // Empty line
-        if (0 === $length) {
-            return [];
-        }
-
-        // Comment line
-        if ('#' === $line[0]) {
-            return [new ParsedToken($line, Scope::Comment)];
-        }
-
-        // Check for export keyword at start
-        if (str_starts_with($line, 'export ')) {
-            $tokens[] = new ParsedToken('export', Scope::KeywordDeclaration);
-            $tokens[] = new ParsedToken(' ', Scope::Whitespace);
-            $position = 7; // len('export ')
-        }
-
-        // Parse the rest: KEY=value or just whitespace
         while ($position < $length) {
-            $char = $line[$position];
-
-            // Skip leading whitespace
-            if (' ' === $char || "\t" === $char) {
-                $ws = '';
-                while ($position < $length && (' ' === $line[$position] || "\t" === $line[$position])) {
-                    $ws .= $line[$position];
-                    ++$position;
-                }
-                $tokens[] = new ParsedToken($ws, Scope::Whitespace);
+            if ("\n" === $code[$position]) {
+                $tokens[] = new ParsedToken("\n", Scope::Whitespace);
+                ++$position;
 
                 continue;
             }
 
-            // Parse key
+            $this->parseLine($code, $position, $tokens);
+        }
+
+        return new ParsedStream($tokens);
+    }
+
+    /**
+     * Parse one line, up to its line feed or the end of the input.
+     *
+     * A quoted value that is not closed on its line continues on the next ones.
+     *
+     * @param list<ParsedToken> $tokens
+     */
+    private function parseLine(string $code, int &$position, array &$tokens): void
+    {
+        $length = strlen($code);
+        $lineStart = true;
+
+        while ($position < $length && "\n" !== $code[$position]) {
+            $char = $code[$position];
+
+            if ($this->isBlank($char)) {
+                $this->addWhitespace($code, $position, $tokens);
+
+                continue;
+            }
+
+            // Comment line
+            if ($lineStart && '#' === $char) {
+                $tokens[] = new ParsedToken($this->readUntilLineEnd($code, $position), Scope::Comment);
+
+                continue;
+            }
+
+            // export keyword before an assignment
+            if ($lineStart && 'export' === substr($code, $position, 6) && $position + 6 < $length && $this->isBlank($code[$position + 6])) {
+                $tokens[] = new ParsedToken('export', Scope::KeywordDeclaration);
+                $position += 6;
+                $lineStart = false;
+
+                continue;
+            }
+
+            $lineStart = false;
+
+            // Key, then an optional "=" and its value
             if (ctype_alpha($char) || '_' === $char) {
-                $key = '';
-                while ($position < $length && (ctype_alnum($line[$position]) || '_' === $line[$position])) {
-                    $key .= $line[$position];
-                    ++$position;
-                }
-                $tokens[] = new ParsedToken($key, Scope::Constant);
+                $keyLength = strspn($code, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_', $position);
+                $tokens[] = new ParsedToken(substr($code, $position, $keyLength), Scope::Constant);
+                $position += $keyLength;
+                $this->addWhitespace($code, $position, $tokens);
 
-                // Skip optional whitespace before =
-                while ($position < $length && (' ' === $line[$position] || "\t" === $line[$position])) {
-                    ++$position;
-                }
-
-                // Expect = operator
-                if ($position < $length && '=' === $line[$position]) {
+                if ($position < $length && '=' === $code[$position]) {
                     $tokens[] = new ParsedToken('=', Scope::Operator);
                     ++$position;
-
-                    // Skip optional whitespace after =
-                    while ($position < $length && (' ' === $line[$position] || "\t" === $line[$position])) {
-                        ++$position;
-                    }
-
-                    // Parse value
-                    $valueTokens = $this->parseValue($line, $position);
-                    $tokens = array_merge($tokens, $valueTokens);
-                    $position = strlen($line); // Value consumes rest of line
-
-                    continue;
+                    $this->addWhitespace($code, $position, $tokens);
+                    $this->parseValue($code, $position, $tokens);
                 }
 
-                // No = found, treat as incomplete
                 continue;
             }
 
-            // Unknown character, skip
-            ++$position;
+            // Anything else is kept as plain text up to the next blank
+            $textLength = strcspn($code, " \t\r\n", $position);
+            $tokens[] = new ParsedToken(substr($code, $position, $textLength), Scope::MarkupText);
+            $position += $textLength;
         }
-
-        return $tokens;
     }
 
     /**
-     * Parse a value starting at position and return its tokens.
-     * Consumes until end of line.
+     * Parse a value up to the end of its line.
      *
-     * @return array<ParsedToken>
+     * Quoted parts may follow each other, joined by escaped characters, as in
+     * the shell: 'can'\''t'. Anything else goes to the unquoted value parser.
+     *
+     * @param list<ParsedToken> $tokens
      */
-    private function parseValue(string $line, int $position): array
+    private function parseValue(string $code, int &$position, array &$tokens): void
     {
-        $tokens = [];
-        $length = strlen($line);
+        $length = strlen($code);
+        $afterQuote = false;
 
-        // Check if value starts with a quote
-        if ($position < $length && ('"' === $line[$position] || "'" === $line[$position])) {
-            $quote = $line[$position];
-            $quoted = $quote;
-            ++$position;
+        while ($position < $length && "\n" !== $code[$position]) {
+            $char = $code[$position];
 
-            // Consume until closing quote
-            $escaped = false;
-            while ($position < $length) {
-                $char = $line[$position];
-                $quoted .= $char;
+            if ('"' === $char || "'" === $char) {
+                $tokens[] = new ParsedToken($this->readQuoted($code, $position), Scope::String);
+                $afterQuote = true;
 
-                if ($escaped) {
-                    $escaped = false;
-                    ++$position;
-
-                    continue;
-                }
-
-                if ('\\' === $char) {
-                    $escaped = true;
-                    ++$position;
-
-                    continue;
-                }
-
-                if ($quote === $char) {
-                    ++$position;
-                    break;
-                }
-
-                ++$position;
+                continue;
             }
 
-            $tokens[] = new ParsedToken($quoted, Scope::String);
-
-            return $tokens;
-        }
-
-        // Unquoted value: parse tokens until end of line
-        while ($position < $length) {
-            $char = $line[$position];
-
-            // Variable reference: ${VAR}
-            if ('$' === $char && $position + 1 < $length && '{' === $line[$position + 1]) {
-                $varStart = $position;
+            // Escaped character between two quoted parts
+            if ($afterQuote && '\\' === $char && $position + 1 < $length && "\n" !== $code[$position + 1]) {
+                $tokens[] = new ParsedToken(substr($code, $position, 2), Scope::String);
                 $position += 2;
 
-                // Find closing }
-                while ($position < $length && '}' !== $line[$position]) {
-                    ++$position;
+                continue;
+            }
+
+            $this->parseUnquotedValue($code, $position, $tokens);
+        }
+    }
+
+    /**
+     * Read a quoted string starting at its opening quote.
+     *
+     * Double quotes accept backslash escapes, single quotes keep every character
+     * literally. An unclosed string runs to the end of the input.
+     */
+    private function readQuoted(string $code, int &$position): string
+    {
+        $length = strlen($code);
+        $quote = $code[$position];
+        $start = $position;
+        ++$position;
+
+        while ($position < $length) {
+            $char = $code[$position];
+            ++$position;
+
+            if ('\\' === $char && '"' === $quote) {
+                ++$position;
+
+                continue;
+            }
+
+            if ($quote === $char) {
+                break;
+            }
+        }
+
+        $position = min($position, $length);
+
+        return substr($code, $start, $position - $start);
+    }
+
+    /**
+     * Parse an unquoted value up to the end of its line.
+     *
+     * @param list<ParsedToken> $tokens
+     */
+    private function parseUnquotedValue(string $code, int &$position, array &$tokens): void
+    {
+        $length = strlen($code);
+
+        while ($position < $length && "\n" !== $code[$position]) {
+            $char = $code[$position];
+
+            // Variable reference: ${VAR}
+            if ('$' === $char && $position + 1 < $length && '{' === $code[$position + 1]) {
+                $closing = strcspn($code, "}\n", $position + 2);
+                $end = $position + 2 + $closing;
+
+                if ($end < $length && '}' === $code[$end]) {
+                    ++$end;
                 }
 
-                if ($position < $length && '}' === $line[$position]) {
-                    ++$position;
-                }
-
-                $varText = substr($line, $varStart, $position - $varStart);
-                $tokens[] = new ParsedToken($varText, Scope::Variable);
+                $tokens[] = new ParsedToken(substr($code, $position, $end - $position), Scope::Variable);
+                $position = $end;
 
                 continue;
             }
 
             // Variable reference: $VAR (no braces)
-            if ('$' === $char && $position + 1 < $length && (ctype_alpha($line[$position + 1]) || '_' === $line[$position + 1])) {
-                $varStart = $position;
-                ++$position;
+            if ('$' === $char && $position + 1 < $length && (ctype_alpha($code[$position + 1]) || '_' === $code[$position + 1])) {
+                $nameLength = strspn($code, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_', $position + 1);
+                $tokens[] = new ParsedToken(substr($code, $position, $nameLength + 1), Scope::Variable);
+                $position += $nameLength + 1;
 
-                while ($position < $length && (ctype_alnum($line[$position]) || '_' === $line[$position])) {
-                    ++$position;
+                continue;
+            }
+
+            // Boolean and null keywords
+            foreach (['true' => Scope::Boolean, 'false' => Scope::Boolean, 'null' => Scope::Null] as $word => $scope) {
+                $end = $position + strlen($word);
+
+                if ($word === substr($code, $position, strlen($word)) && ($end >= $length || !ctype_alnum($code[$end]))) {
+                    $tokens[] = new ParsedToken($word, $scope);
+                    $position = $end;
+
+                    continue 2;
+                }
+            }
+
+            // Number (integer or float)
+            if (ctype_digit($char) || ('.' === $char && $position + 1 < $length && ctype_digit($code[$position + 1]))) {
+                $end = $position + strspn($code, '0123456789', $position);
+
+                if ($end + 1 < $length && '.' === $code[$end] && ctype_digit($code[$end + 1])) {
+                    $end += 1 + strspn($code, '0123456789', $end + 1);
                 }
 
-                $varText = substr($line, $varStart, $position - $varStart);
-                $tokens[] = new ParsedToken($varText, Scope::Variable);
+                $tokens[] = new ParsedToken(substr($code, $position, $end - $position), Scope::Number);
+                $position = $end;
 
                 continue;
             }
 
-            // Check for boolean keywords
-            if ('t' === $char && 'true' === substr($line, $position, 4) && ($position + 4 >= $length || !ctype_alnum($line[$position + 4]))) {
-                $tokens[] = new ParsedToken('true', Scope::Boolean);
-                $position += 4;
-
-                continue;
-            }
-
-            if ('f' === $char && 'false' === substr($line, $position, 5) && ($position + 5 >= $length || !ctype_alnum($line[$position + 5]))) {
-                $tokens[] = new ParsedToken('false', Scope::Boolean);
-                $position += 5;
-
-                continue;
-            }
-
-            // Check for null keyword
-            if ('n' === $char && 'null' === substr($line, $position, 4) && ($position + 4 >= $length || !ctype_alnum($line[$position + 4]))) {
-                $tokens[] = new ParsedToken('null', Scope::Null);
-                $position += 4;
-
-                continue;
-            }
-
-            // Check for number (integer or float)
-            if (ctype_digit($char) || ('.' === $char && $position + 1 < $length && ctype_digit($line[$position + 1]))) {
-                $numStart = $position;
-
-                // Handle leading digits
-                while ($position < $length && ctype_digit($line[$position])) {
-                    ++$position;
-                }
-
-                // Handle decimal point
-                if ($position < $length && '.' === $line[$position] && $position + 1 < $length && ctype_digit($line[$position + 1])) {
-                    ++$position;
-                    while ($position < $length && ctype_digit($line[$position])) {
-                        ++$position;
-                    }
-                }
-
-                $numText = substr($line, $numStart, $position - $numStart);
-                $tokens[] = new ParsedToken($numText, Scope::Number);
-
-                continue;
-            }
-
-            // Plain text (string value)
-            $strStart = $position;
-            while ($position < $length && '$' !== $line[$position]) {
-                ++$position;
-            }
-
-            if ($position > $strStart) {
-                $strText = substr($line, $strStart, $position - $strStart);
-                $tokens[] = new ParsedToken($strText, Scope::String);
-            }
+            // Plain text up to the next "$", always at least one character
+            $end = $position + 1 + strcspn($code, "\$\n", $position + 1);
+            $tokens[] = new ParsedToken(substr($code, $position, $end - $position), Scope::String);
+            $position = $end;
         }
+    }
 
-        return $tokens;
+    /**
+     * Read the rest of the line, without its line feed.
+     */
+    private function readUntilLineEnd(string $code, int &$position): string
+    {
+        $text = substr($code, $position, strcspn($code, "\n", $position));
+        $position += strlen($text);
+
+        return $text;
+    }
+
+    /**
+     * Add the spaces, tabs and carriage returns at the position as one token.
+     *
+     * @param list<ParsedToken> $tokens
+     */
+    private function addWhitespace(string $code, int &$position, array &$tokens): void
+    {
+        $blankLength = strspn($code, " \t\r", $position);
+
+        if ($blankLength > 0) {
+            $tokens[] = new ParsedToken(substr($code, $position, $blankLength), Scope::Whitespace);
+            $position += $blankLength;
+        }
+    }
+
+    private function isBlank(string $char): bool
+    {
+        return ' ' === $char || "\t" === $char || "\r" === $char;
     }
 }
