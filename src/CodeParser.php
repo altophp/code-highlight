@@ -21,6 +21,7 @@ use Alto\Code\Highlight\Language\EmbeddedLanguageContext;
 use Alto\Code\Highlight\Language\LanguageInterface;
 use Alto\Code\Highlight\Language\Languages;
 use Alto\Code\Highlight\Parser\ParsedStream;
+use Alto\Code\Highlight\Parser\TokenPositions;
 
 /**
  * Parses source code into a stream of semantically scoped tokens.
@@ -118,7 +119,21 @@ final class CodeParser
         }
     }
 
+    /**
+     * Parse source code and give every token its position in that source.
+     */
     private function parseWithLanguage(LanguageInterface $language, string $code): ParsedStream
+    {
+        return TokenPositions::assign($this->parseFragment($language, $code), $code);
+    }
+
+    /**
+     * Parse source code, or a fragment of it delegated by an embedding host.
+     *
+     * Token positions are assigned once, by parseWithLanguage(), relative to
+     * the complete source.
+     */
+    private function parseFragment(LanguageInterface $language, string $code): ParsedStream
     {
         if ($language instanceof EmbeddedLanguageCapable) {
             $plan = $this->embeddedRegistry->getPlan($language->getIdentifier());
@@ -136,7 +151,7 @@ final class CodeParser
             $context = EmbeddedLanguageContext::fromResolver(function (string $identifier, string $embeddedCode): ParsedStream {
                 $embeddedLanguage = $this->getLanguage($identifier);
 
-                return $this->parseWithLanguage($embeddedLanguage, $embeddedCode);
+                return $this->parseFragment($embeddedLanguage, $embeddedCode);
             }, $plan);
 
             return $language->parseWithEmbedding($code, $context);

@@ -59,7 +59,7 @@ final readonly class ParsedToken
     }
 
     /**
-     * Get the byte offset where this token starts.
+     * Get the zero-based byte offset where this token starts in the source.
      */
     public function getOffset(): int
     {
@@ -67,7 +67,7 @@ final readonly class ParsedToken
     }
 
     /**
-     * Get the line number where this token appears.
+     * Get the one-based line number where this token starts.
      */
     public function getLine(): int
     {
@@ -75,7 +75,7 @@ final readonly class ParsedToken
     }
 
     /**
-     * Get the column number where this token starts.
+     * Get the zero-based byte offset of this token from the start of its line.
      */
     public function getColumn(): int
     {
