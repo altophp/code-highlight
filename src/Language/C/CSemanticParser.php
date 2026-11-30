@@ -1316,7 +1316,7 @@ final class CSemanticParser
         switch ($token->text) {
             case 'namespace':
                 $this->inNamespaceName = true;
-                $this->setPendingBlock(CBlockKind::Namespace);
+                $this->setPendingBlock(CBlockKind::NamespaceBlock);
                 break;
             case 'struct':
             case 'union':
@@ -1403,7 +1403,7 @@ final class CSemanticParser
     {
         if ('=' === $token->text) {
             // Namespace alias: `namespace fs = std::filesystem;`
-            $this->inNamespaceName = CBlockKind::Namespace === $this->pendingBlock;
+            $this->inNamespaceName = CBlockKind::NamespaceBlock === $this->pendingBlock;
             $this->clearPendingBlock();
         } elseif (':' === $token->text && CBlockKind::Record === $this->pendingBlock && null !== $this->pendingName) {
             $this->inBaseClause = true;
@@ -1416,7 +1416,7 @@ final class CSemanticParser
     private function updateStringState(int $index): void
     {
         if ($this->isKeyword($this->sibling($index, -1), 'extern')) {
-            $this->setPendingBlock(CBlockKind::Namespace);
+            $this->setPendingBlock(CBlockKind::NamespaceBlock);
         }
     }
 
