@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Alto\Code\Highlight\Tests\Unit;
 
 use Alto\Code\Highlight\Adapter\HighlightJsThemeAdapter;
+use Alto\Code\Highlight\Ansi\AnsiColorMode;
 use Alto\Code\Highlight\Embedded\EmbeddedLanguageRegistry;
 use Alto\Code\Highlight\Embedded\EmbeddedTrigger;
 use Alto\Code\Highlight\Exception\LanguageNotFoundException;
@@ -24,8 +25,10 @@ use Alto\Code\Highlight\Parser\ParsedToken;
 use Alto\Code\Highlight\Scope;
 use Alto\Code\Highlight\Tests\TestCase;
 use Alto\Code\Highlight\Theme\AltoTheme;
+use Alto\Code\Highlight\Theme\GitHubTheme;
 use Alto\Code\Highlight\Theme\NoctisTheme;
 use Alto\Code\Highlight\Theme\SolarTheme;
+use Alto\Code\Highlight\ThemeInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 #[CoversClass(Highlighter::class)]
@@ -667,6 +670,113 @@ MD;
         self::assertStringContainsString('&lt;?php', $html);
         // Should have PHP syntax highlighting
         self::assertStringContainsString('alto-keyword', $html);
+    }
+
+    public function testHighlightAnsiUsesThemeColors(): void
+    {
+        $highlighter = new Highlighter(new AltoTheme());
+
+        $output = $highlighter->highlightAnsi('<?php echo "hi";', 'php');
+
+        self::assertStringContainsString("\e[38;2;192;132;252mecho\e[0m", $output);
+        self::assertStringContainsString("\e[38;2;248;113;113m\"hi\"\e[0m", $output);
+        self::assertSame('<?php echo "hi";', $this->stripAnsi($output));
+        self::assertStringNotContainsString('<span', $output);
+    }
+
+    public function testHighlightAnsiSupportsXterm256Colors(): void
+    {
+        $highlighter = new Highlighter(new AltoTheme());
+
+        $output = $highlighter->highlightAnsi('echo 1;', 'php', colorMode: AnsiColorMode::Xterm256);
+
+        self::assertStringContainsString("\e[38;5;141mecho\e[0m", $output);
+        self::assertStringNotContainsString('38;2;', $output);
+    }
+
+    public function testHighlightAnsiResolvesLanguageLikeHighlight(): void
+    {
+        $highlighter = new Highlighter(new AltoTheme());
+
+        self::assertSame(
+            $highlighter->highlightAnsi('$x = 1;', 'php'),
+            $highlighter->highlightAnsi('$x = 1;', '  PHP-Snippet '),
+        );
+    }
+
+    public function testHighlightAnsiAppliesLanguageRulesOfTheTheme(): void
+    {
+        $theme = new class implements ThemeInterface {
+            public function getCssClasses(): array
+            {
+                return [Scope::String->value => 's'];
+            }
+
+            public function getStylesheet(): string
+            {
+                return '.s { color: #111111; } .language-json .s { color: #222222; }';
+            }
+
+            public function getName(): string
+            {
+                return 'test';
+            }
+
+            public function isDark(): bool
+            {
+                return true;
+            }
+        };
+        $highlighter = new Highlighter($theme);
+
+        self::assertStringContainsString("\e[38;2;34;34;34m", $highlighter->highlightAnsi('"a"', 'json'));
+        self::assertStringContainsString("\e[38;2;17;17;17m", $highlighter->highlightAnsi('"a"', 'javascript'));
+    }
+
+    public function testHighlightAnsiRendersLineNumbers(): void
+    {
+        $highlighter = new Highlighter(new AltoTheme());
+
+        $output = $highlighter->highlightAnsi("\$a = 1;\n\$b = 2;", 'php', lineNumbers: true, highlightLines: [2]);
+
+        self::assertStringStartsWith("\e[2m   1\e[0m ", $output);
+        self::assertStringContainsString("\n\e[1m   2\e[0m ", $output);
+        self::assertSame("   1 \$a = 1;\n   2 \$b = 2;", $this->stripAnsi($output));
+    }
+
+    public function testHighlightAnsiRemovesEscapeSequencesFromSource(): void
+    {
+        $highlighter = new Highlighter(new AltoTheme());
+
+        $output = $highlighter->highlightAnsi("<?php // \e[2J\e]0;pwned\x07", 'php');
+
+        self::assertSame('<?php // [2J]0;pwned', $this->stripAnsi($output));
+        self::assertStringNotContainsString("\e[2J", $output);
+        self::assertStringNotContainsString("\x07", $output);
+    }
+
+    public function testHighlightAnsiUsesRegisteredLanguages(): void
+    {
+        $highlighter = new Highlighter(new AltoTheme(), languages: []);
+
+        $this->expectException(LanguageNotFoundException::class);
+
+        $highlighter->highlightAnsi('echo 1;', 'php');
+    }
+
+    public function testHighlightAnsiReusesDerivedThemeAcrossCalls(): void
+    {
+        $highlighter = new Highlighter(new GitHubTheme());
+
+        self::assertSame(
+            $highlighter->highlightAnsi('const a = 1;', 'javascript'),
+            $highlighter->highlightAnsi('const a = 1;', 'javascript'),
+        );
+    }
+
+    private function stripAnsi(string $output): string
+    {
+        return (string) preg_replace('/\e\[[0-9;]*m/', '', $output);
     }
 
     private function extractCodeText(string $html): string
