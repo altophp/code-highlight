@@ -6,10 +6,10 @@ declare(strict_types=1);
 use Alto\Code\Highlight\Highlighter;
 use Alto\Code\Highlight\Language\Languages;
 use Alto\Code\Highlight\Theme\AltoTheme;
+use Alto\Code\Highlight\Theme\CardulaTheme;
 use Alto\Code\Highlight\Theme\CupertinoTheme;
-use Alto\Code\Highlight\Theme\DraculaTheme;
 use Alto\Code\Highlight\Theme\GitHubTheme;
-use Alto\Code\Highlight\Theme\NoctisTheme;
+use Alto\Code\Highlight\Theme\MidnightTheme;
 use Alto\Code\Highlight\Theme\PolarTheme;
 use Alto\Code\Highlight\Theme\SolarTheme;
 use Alto\Code\Highlight\ThemeInterface;
@@ -265,15 +265,15 @@ function themeCatalog(): array
             'name' => 'GitHub Light',
             'factory' => static fn (): ThemeInterface => new GitHubTheme(dark: false),
         ],
-        'noctis-dark' => [
-            'id' => 'noctis-dark',
-            'name' => 'Noctis Dark',
-            'factory' => static fn (): ThemeInterface => new NoctisTheme(),
+        'midnight-dark' => [
+            'id' => 'midnight-dark',
+            'name' => 'Midnight Dark',
+            'factory' => static fn (): ThemeInterface => new MidnightTheme(),
         ],
-        'noctis-light' => [
-            'id' => 'noctis-light',
-            'name' => 'Noctis Light',
-            'factory' => static fn (): ThemeInterface => new NoctisTheme(dark: false),
+        'midnight-light' => [
+            'id' => 'midnight-light',
+            'name' => 'Midnight Light',
+            'factory' => static fn (): ThemeInterface => new MidnightTheme(dark: false),
         ],
         'solar-light' => [
             'id' => 'solar-light',
@@ -285,10 +285,15 @@ function themeCatalog(): array
             'name' => 'Solar Dark',
             'factory' => static fn (): ThemeInterface => new SolarTheme(dark: true),
         ],
-        'dracula' => [
-            'id' => 'dracula',
-            'name' => 'Dracula',
-            'factory' => static fn (): ThemeInterface => new DraculaTheme(),
+        'cardula-dark' => [
+            'id' => 'cardula-dark',
+            'name' => 'Cardula Dark',
+            'factory' => static fn (): ThemeInterface => new CardulaTheme(),
+        ],
+        'cardula-light' => [
+            'id' => 'cardula-light',
+            'name' => 'Cardula Light',
+            'factory' => static fn (): ThemeInterface => new CardulaTheme(dark: false),
         ],
         'polar' => [
             'id' => 'polar',

@@ -6,15 +6,75 @@ third-party works. The following notices apply to the bundled themes.
 
 -------------------------------------------------------------------------------
 
-Dracula Theme
--------------
-Color palette inspired by the Dracula Theme, created by Zeno Rocha.
+Cafein Theme (dark and light variants)
+--------------------------------------
+Color palette inspired by Catppuccin (Mocha and Latte flavors), created by the
+Catppuccin organization.
 
-  Original work: https://draculatheme.com
-  Copyright (c) 2013 Zeno Rocha
+  Original work: https://github.com/catppuccin/palette
+  Copyright (c) 2021 Catppuccin
   License: MIT
 
-The MIT License applies to the original Dracula color palette. The
+The MIT License applies to the original Catppuccin color palette. The
+implementation in this file is an original work by Simon André.
+
+-------------------------------------------------------------------------------
+
+Cardula Theme (dark and light variants)
+---------------------------------------
+Cardula Dark: color palette inspired by the Dracula Theme, created by Zeno
+Rocha. Cardula Light: color palette inspired by Alucard, the official light
+variant of the Dracula Theme. The deprecated DraculaTheme class renders
+Cardula Dark under its former name.
+
+  Original work: https://draculatheme.com
+  Alucard palette: https://draculatheme.com/spec
+  Copyright (c) 2013 Zeno Rocha
+  Copyright (c) 2023 Dracula Theme
+  License: MIT
+
+The MIT License applies to the original Dracula and Alucard color palettes.
+The implementation in this file is an original work by Simon André.
+
+-------------------------------------------------------------------------------
+
+Dusk Theme (dark, mirage and light variants)
+--------------------------------------------
+Color palette inspired by Ayu (dark, mirage and light), created by
+Konstantin Pschera.
+
+  Original work: https://github.com/ayu-theme/ayu-colors
+  Copyright (c) Konstantin Pschera
+  License: MIT
+
+The MIT License applies to the original Ayu color palette. The
+implementation in this file is an original work by Simon André.
+
+-------------------------------------------------------------------------------
+
+Eboo Theme (dark and light variants)
+------------------------------------
+Color palette inspired by Night Owl and Light Owl, created by Sarah Drasner.
+
+  Original work: https://github.com/sdras/night-owl-vscode-theme
+  Copyright (c) 2018 Sarah Drasner
+  License: MIT
+
+The MIT License applies to the original Night Owl color palettes. The
+implementation in this file is an original work by Simon André.
+
+-------------------------------------------------------------------------------
+
+Edo Theme (night and day variants)
+----------------------------------
+Color palettes inspired by the Tokyo Night theme (Night and Light variants),
+created by Enkia.
+
+  Original work: https://github.com/enkia/tokyo-night-vscode-theme
+  Copyright (c) 2018-present Enkia
+  License: MIT
+
+The MIT License applies to the original Tokyo Night color palettes. The
 implementation in this file is an original work by Simon André.
 
 -------------------------------------------------------------------------------
@@ -32,16 +92,33 @@ implementation in this file is an original work by Simon André.
 
 -------------------------------------------------------------------------------
 
-Noctis Theme
-------------
-Color palette inspired by the Noctis theme, created by Liviu Schera.
+Midnight Theme (dark and light variants)
+----------------------------------------
+Color palettes inspired by the Noctis theme (dark variant) and the Noctis Lux
+theme (light variant), created by Liviu Schera. The deprecated NoctisTheme
+class keeps the palettes Midnight had before, under its former name.
 
   Original work: https://github.com/liviuschera/noctis
-  Copyright (c) Liviu Schera
+  Copyright (c) 2018 Liviu Schera
   License: MIT
 
-The MIT License applies to the original Noctis color palette. The
-implementation in this file is an original work by Simon André.
+The MIT License applies to the original Noctis and Noctis Lux color palettes.
+The implementation in this file is an original work by Simon André.
+
+-------------------------------------------------------------------------------
+
+Neo Theme (dark and light variants)
+-----------------------------------
+Color palettes inspired by the One Dark and One Light syntax themes of the
+Atom editor, published by GitHub.
+
+  Original work: https://github.com/atom/atom/tree/master/packages/one-dark-syntax
+                 https://github.com/atom/atom/tree/master/packages/one-light-syntax
+  Copyright (c) 2016 GitHub Inc.
+  License: MIT
+
+The MIT License applies to the original One Dark and One Light color
+palettes. The implementation in this file is an original work by Simon André.
 
 -------------------------------------------------------------------------------
 
@@ -67,6 +144,20 @@ Color palette inspired by Solarized, created by Ethan Schoonover.
   License: MIT
 
 The MIT License applies to the original Solarized color palette. The
+implementation in this file is an original work by Simon André.
+
+-------------------------------------------------------------------------------
+
+Versus Theme (dark and light variants)
+--------------------------------------
+Color palettes inspired by the Dark Modern and Light Modern default themes
+of Visual Studio Code, published by Microsoft Corporation.
+
+  Original work: https://github.com/microsoft/vscode/tree/main/extensions/theme-defaults
+  Copyright (c) 2015 - present Microsoft Corporation
+  License: MIT
+
+The MIT License applies to the original theme color definitions. The
 implementation in this file is an original work by Simon André.
 
 -------------------------------------------------------------------------------

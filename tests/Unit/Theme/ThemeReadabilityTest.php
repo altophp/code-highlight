@@ -14,12 +14,20 @@ declare(strict_types=1);
 namespace Alto\Code\Highlight\Tests\Unit\Theme;
 
 use Alto\Code\Highlight\Theme\AltoTheme;
+use Alto\Code\Highlight\Theme\CafeinTheme;
+use Alto\Code\Highlight\Theme\CardulaTheme;
 use Alto\Code\Highlight\Theme\CupertinoTheme;
 use Alto\Code\Highlight\Theme\DraculaTheme;
+use Alto\Code\Highlight\Theme\DuskTheme;
+use Alto\Code\Highlight\Theme\EbooTheme;
+use Alto\Code\Highlight\Theme\EdoTheme;
 use Alto\Code\Highlight\Theme\GitHubTheme;
+use Alto\Code\Highlight\Theme\MidnightTheme;
+use Alto\Code\Highlight\Theme\NeoTheme;
 use Alto\Code\Highlight\Theme\NoctisTheme;
 use Alto\Code\Highlight\Theme\PolarTheme;
 use Alto\Code\Highlight\Theme\SolarTheme;
+use Alto\Code\Highlight\Theme\VersusTheme;
 use Alto\Code\Highlight\ThemeInterface;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -39,7 +47,7 @@ final class ThemeReadabilityTest extends TestCase
      */
     public static function themeProvider(): iterable
     {
-        foreach ([AltoTheme::class, CupertinoTheme::class, GitHubTheme::class, NoctisTheme::class, SolarTheme::class] as $class) {
+        foreach ([AltoTheme::class, CafeinTheme::class, CardulaTheme::class, CupertinoTheme::class, DuskTheme::class, EbooTheme::class, EdoTheme::class, GitHubTheme::class, MidnightTheme::class, NeoTheme::class, NoctisTheme::class, SolarTheme::class, VersusTheme::class] as $class) {
             foreach ([true, false] as $dark) {
                 $theme = new $class($dark);
                 yield $theme->getName() => [$theme];
@@ -48,6 +56,7 @@ final class ThemeReadabilityTest extends TestCase
 
         yield 'Dracula' => [new DraculaTheme()];
         yield 'Polar' => [new PolarTheme()];
+        yield 'Dusk Mirage' => [new DuskTheme(mirage: true)];
     }
 
     #[DataProvider('themeProvider')]

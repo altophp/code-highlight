@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 /*
  * This theme's color palette is inspired by the Noctis theme.
- * Original color scheme © Liviu Schera — MIT License
+ * Original color scheme © Liviu Schera, MIT License
  * https://github.com/liviuschera/noctis
  */
 
@@ -23,11 +23,15 @@ use Alto\Code\Highlight\Scope;
 use Alto\Code\Highlight\ThemeInterface;
 
 /**
- * Noctis — color palette inspired by the Noctis theme.
+ * Former name of the Midnight theme, frozen with the palettes it had before Midnight followed Noctis.
  *
- * Original Noctis color scheme © Liviu Schera — MIT License
+ * Keeps its names, `noctis-dark-` / `noctis-light-` CSS classes and colours exactly as they were,
+ * so pages that rely on them keep working. The current palettes live in {@see MidnightTheme}.
+ *
+ * Original Noctis color scheme © Liviu Schera, MIT License
  *
  * @see https://github.com/liviuschera/noctis
+ * @deprecated since 1.2, use MidnightTheme
  *
  * @author Simon André <smn.andre@gmail.com>
  */

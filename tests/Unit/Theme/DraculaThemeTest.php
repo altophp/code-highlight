@@ -13,22 +13,28 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight\Tests\Unit\Theme;
 
+use Alto\Code\Highlight\Theme\CardulaTheme;
 use Alto\Code\Highlight\Theme\DraculaTheme;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+/**
+ * DraculaTheme is the deprecated former name of Cardula Dark: same name, classes and colours as before.
+ */
 #[CoversClass(DraculaTheme::class)]
 final class DraculaThemeTest extends ThemeTestCase
 {
     public static function themeExpectations(): iterable
     {
-        yield 'dracula' => [new DraculaTheme(), 'Dracula', true, self::expectedCssClasses()];
+        yield 'dracula' => [new DraculaTheme(), 'Dracula', true, self::prefixedExpectedClasses('dracula-')];
     }
 
-    /**
-     * @return array<string, string>
-     */
-    private static function expectedCssClasses(): array
+    public function testRendersTheCardulaDarkPalette(): void
     {
-        return self::prefixedExpectedClasses('dracula-');
+        $expected = str_replace('cardula-dark-', 'dracula-', (new CardulaTheme())->getStylesheet());
+
+        self::assertSame(
+            str_replace('/* Cardula Dark Theme */', '/* Dracula Theme */', $expected),
+            (new DraculaTheme())->getStylesheet(),
+        );
     }
 }
