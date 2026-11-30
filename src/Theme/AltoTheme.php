@@ -17,10 +17,10 @@ use Alto\Code\Highlight\Scope;
 use Alto\Code\Highlight\ThemeInterface;
 
 /**
- * Alto Theme - A vibrant, high-contrast theme with Dark and Light modes.
+ * Alto Theme - the ALTO palette, with Dark and Light modes.
  *
- * Designed with Apple-like aesthetics using OKLCH color space logic for
- * consistent perceptual lightness and chroma across hues.
+ * Surfaces are the ALTO brand constants (Plane and Paper). Token colours are
+ * OKLCH hues kept constant across modes, with the lightness set for WCAG AA.
  *
  * @author Simon André <smn.andre@gmail.com>
  */
@@ -131,35 +131,34 @@ final class AltoTheme implements ThemeInterface
 
     public function getStylesheet(): string
     {
-        // Palette Definitions (OKLCH derived)
+        // Brand surfaces (Ink, Plane, Paper) and OKLCH hues. Each colour keeps its hue and chroma
+        // in both modes; its lightness is set so that it reads at 4.5:1 or more on the background.
         if ($this->dark) {
-            // Dark Mode (White-ish on Black)
-            $bg = '#0a0a0a'; // Very dark gray/black
-            $fg = '#f5f5f5'; // White-ish
-            $comment = '#737b8a'; // Muted Gray, 4.6:1 on the background
-            $keyword = '#c084fc'; // Purple (Hue 270)
-            $function = '#60a5fa'; // Blue (Hue 250)
-            $type = '#818cf8'; // Indigo (Hue 230) - 3rd Blue
-            $variable = '#22d3ee'; // Cyan (Hue 190)
-            $string = '#f87171'; // Coral (Hue 20)
-            $number = '#d1d5db'; // Light Gray
-            $constant = '#d1d5db'; // Light Gray
-            $operator = '#c084fc'; // Purple
-            $punctuation = '#a3a3a3'; // Dimmed Gray
+            $bg = '#0b0b0b'; // Plane
+            $fg = '#f7f5f0'; // Paper
+            $comment = '#768997'; // Slate blue, H 240
+            $keyword = '#96c0fe'; // Blue, H 258
+            $function = '#e7d7a7'; // Pale gold, H 92
+            $type = '#bab3ff'; // Violet, H 288
+            $variable = '#e2afac'; // Dusty rose, H 22
+            $string = '#a3cc8a'; // Pale green, H 134
+            $number = '#fe9daf'; // Rose, H 8
+            $constant = '#d5adde'; // Mauve, H 320
+            $operator = '#a2c0eb'; // Muted blue, H 258
+            $punctuation = '#a4a4a4'; // Neutral gray
         } else {
-            // Light Mode (Black-ish on White)
-            $bg = '#ffffff'; // White
-            $fg = '#1a1a1a'; // Black-ish
-            $comment = '#6c7586'; // Gray, 4.6:1 on the background
-            $keyword = '#9333ea'; // Purple
-            $function = '#2563eb'; // Blue
-            $type = '#4f46e5'; // Indigo
-            $variable = '#077f9c'; // Cyan, 4.6:1 on the background
-            $string = '#dc2626'; // Coral
-            $number = '#4b5563'; // Dark Gray
-            $constant = '#4b5563'; // Dark Gray
-            $operator = '#9333ea'; // Purple
-            $punctuation = '#737373'; // Gray
+            $bg = '#f7f5f0'; // Paper
+            $fg = '#0b0b0b'; // Plane
+            $comment = '#5f717e'; // Slate blue, H 240
+            $keyword = '#3a69ad'; // Blue, H 258
+            $function = '#7e643c'; // Amber brown, H 78
+            $type = '#665da4'; // Violet, H 288
+            $variable = '#885b59'; // Dusty rose, H 22
+            $string = '#507537'; // Pale green, H 134
+            $number = '#a1475c'; // Rose, H 8
+            $constant = '#7d5986'; // Mauve, H 320
+            $operator = '#4f6a91'; // Muted blue, H 258
+            $punctuation = '#696969'; // Neutral gray
         }
 
         return <<<CSS

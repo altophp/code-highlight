@@ -699,8 +699,8 @@ MD;
 
         $output = $highlighter->highlightAnsi('<?php echo "hi";', 'php');
 
-        self::assertStringContainsString("\e[38;2;192;132;252mecho\e[0m", $output);
-        self::assertStringContainsString("\e[38;2;248;113;113m\"hi\"\e[0m", $output);
+        self::assertStringContainsString("\e[38;2;150;192;254mecho\e[0m", $output);
+        self::assertStringContainsString("\e[38;2;163;204;138m\"hi\"\e[0m", $output);
         self::assertSame('<?php echo "hi";', $this->stripAnsi($output));
         self::assertStringNotContainsString('<span', $output);
     }
@@ -711,7 +711,7 @@ MD;
 
         $output = $highlighter->highlightAnsi('echo 1;', 'php', colorMode: AnsiColorMode::Xterm256);
 
-        self::assertStringContainsString("\e[38;5;141mecho\e[0m", $output);
+        self::assertStringContainsString("\e[38;5;111mecho\e[0m", $output);
         self::assertStringNotContainsString('38;2;', $output);
     }
 
