@@ -13,187 +13,351 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight\Language;
 
-use Alto\Code\Highlight\Parser\ParsedStream;
-use Alto\Code\Highlight\Parser\ParsedToken;
 use Alto\Code\Highlight\Scope;
 
 /**
  * SCSS language parser.
  *
- * Extends CSS with SCSS-specific features like variables, nesting, mixins, etc.
+ * Runs the CSS scanner and adds the SCSS syntax through scanExtension(): variables, the
+ * parent selector, Sass at-rules, placeholders, interpolation, maps, flags, line comments and
+ * module functions. Plain CSS gets the same tokens as with CssLanguage.
  *
  * @author Simon André <smn.andre@gmail.com>
  */
 final class ScssLanguage extends CssLanguage
 {
+    /**
+     * Sass at-rules, mapped to the words that act as keywords in their prelude.
+     *
+     * Other at-rules (@media, @import, @function, ...) follow the CSS rules.
+     */
+    private const array AT_RULES = [
+        '@at-root' => [],
+        '@content' => ['using'],
+        '@debug' => [],
+        '@each' => ['in'],
+        '@else' => ['if'],
+        '@error' => [],
+        '@extend' => [],
+        '@for' => ['from', 'through', 'to'],
+        '@forward' => ['as', 'show', 'hide', 'with'],
+        '@if' => [],
+        '@include' => ['using'],
+        '@mixin' => [],
+        '@return' => [],
+        '@use' => ['as', 'with'],
+        '@warn' => [],
+        '@while' => [],
+    ];
+
+    private const array DECLARATION_AT_RULES = ['@mixin', '@include', '@return'];
+
+    /**
+     * At-rules whose prelude is a selector.
+     */
+    private const array SELECTOR_AT_RULES = ['@extend', '@at-root'];
+
+    private const array FLAGS = ['!default', '!global', '!optional'];
+
+    private const string NAME = '-*[a-zA-Z_][\w-]*+';
+
+    protected const string STATEMENT_BYTES = "\"'/\\#{};(";
+
+    /**
+     * Keywords of the Sass expression being read (an at-rule prelude or a variable value), or
+     * null outside a Sass expression.
+     *
+     * @var list<string>|null
+     */
+    private ?array $keywords = null;
+
+    /**
+     * The at-rule (@mixin or @include) whose name is the next token, or an empty string.
+     */
+    private string $pendingCallable = '';
+
+    /**
+     * Word read by the previous token, for the alias after "as".
+     */
+    private string $previousWord = '';
+
+    /**
+     * Whether the previous token is a module name, such as the "math" of math.div().
+     */
+    private bool $afterNamespace = false;
+
     public function getIdentifier(): string
     {
         return 'scss';
     }
 
-    public function parse(string $code): ParsedStream
+    /**
+     * @return array{int, Scope}|null
+     */
+    protected function scanExtension(string $code, int $position, int $length): ?array
     {
-        $tokens = [];
-        $position = 0;
-        $length = strlen($code);
+        $mode = $this->getMode();
+        if (self::MODE_STATEMENT === $mode) {
+            $this->keywords = null;
+            $this->pendingCallable = '';
+        }
+        $previousWord = $this->previousWord;
+        $this->previousWord = '';
 
-        while ($position < $length) {
-            $char = $code[$position];
+        $char = $code[$position];
+        $next = $code[$position + 1] ?? '';
+        $context = $this->getContext();
 
-            // Skip whitespace
-            if (preg_match('/\s/', $char)) {
-                $ws = '';
-                while ($position < $length && preg_match('/\s/', $code[$position])) {
-                    $ws .= $code[$position];
-                    ++$position;
-                }
-                $tokens[] = new ParsedToken($ws, Scope::Whitespace);
-
-                continue;
-            }
-
-            // Comments (both // and /* */)
-            if ('/' === $char) {
-                if ($position + 1 < $length && '/' === $code[$position + 1]) {
-                    // Single-line comment
-                    $comment = '';
-                    while ($position < $length && "\n" !== $code[$position]) {
-                        $comment .= $code[$position];
-                        ++$position;
-                    }
-                    $tokens[] = new ParsedToken($comment, Scope::Comment);
-
-                    continue;
-                } elseif ($position + 1 < $length && '*' === $code[$position + 1]) {
-                    $comment = $this->parseComment($code, $position);
-                    $tokens[] = new ParsedToken($comment, Scope::Comment);
-                    $position += strlen($comment);
-
-                    continue;
-                }
-            }
-
-            // Variables: $variable-name
-            if ('$' === $char) {
-                $variable = $this->parseScssVariable($code, $position);
-                $tokens[] = new ParsedToken($variable, Scope::Variable);
-                $position += strlen($variable);
-
-                continue;
-            }
-
-            // Interpolation: #{$variable}
-            if ($position + 1 < $length && '#' === $char && '{' === $code[$position + 1]) {
-                $interpolation = $this->parseInterpolation($code, $position);
-                $tokens[] = new ParsedToken($interpolation, Scope::StringTemplateExpression);
-                $position += strlen($interpolation);
-
-                continue;
-            }
-
-            // Placeholder: %placeholder
-            if ('%' === $char) {
-                $placeholder = $this->parsePlaceholder($code, $position);
-                $tokens[] = new ParsedToken($placeholder, Scope::TagName);
-                $position += strlen($placeholder);
-
-                continue;
-            }
-
-            // Nesting indicator: &
-            if ('&' === $char) {
-                $tokens[] = new ParsedToken($char, Scope::Operator);
-                ++$position;
-
-                continue;
-            }
-
-            // @mixin, @include, @extend, @function, etc.
-            if ('@' === $char) {
-                $atRule = $this->parseScssAtRule($code, $position);
-                $scope = $this->determineScssAtRuleScope($atRule);
-                $tokens[] = new ParsedToken($atRule, $scope);
-                $position += strlen($atRule);
-
-                continue;
-            }
-
-            // Fallback to regular CSS parsing
-            $tokens[] = new ParsedToken($char, Scope::Punctuation);
-            ++$position;
+        // Line comment, except in url(//cdn.example/a.png).
+        if ('/' === $char && '/' === $next && self::CONTEXT_URL !== $context) {
+            return [strcspn($code, "\n", $position), Scope::Comment];
         }
 
-        return new ParsedStream($tokens);
+        if ('#' === $char && '{' === $next) {
+            if (self::MODE_STATEMENT === $mode) {
+                $this->setMode($this->startsRule($code, $position, $length) ? self::MODE_SELECTOR : self::MODE_PROPERTY);
+            }
+
+            return [$this->interpolationLength($code, $position, $length), Scope::StringTemplateExpression];
+        }
+
+        if (self::CONTEXT_URL === $context || self::CONTEXT_ATTRIBUTE === $context) {
+            return null;
+        }
+
+        return match ($mode) {
+            self::MODE_STATEMENT => $this->scanStatementStart($code, $position, $char),
+            self::MODE_SELECTOR => $this->scanSelectorExtension($code, $position, $char),
+            self::MODE_PROPERTY => $this->scanPropertyExtension($code, $position),
+            default => $this->scanExpression($code, $position, $char, $previousWord),
+        };
     }
 
-    private function parseScssVariable(string $code, int $position): string
+    /**
+     * Skips line comments and interpolation too, so that "{", "}" and ";" inside them do not
+     * end the statement.
+     */
+    protected function opaqueLength(string $code, int $index): int
     {
-        $variable = '$';
-        ++$position;
-        $length = strlen($code);
+        $char = $code[$index];
+        $next = $code[$index + 1] ?? '';
 
-        while ($position < $length && preg_match('/[a-zA-Z0-9_-]/', $code[$position])) {
-            $variable .= $code[$position];
-            ++$position;
+        if ('/' === $char && '/' === $next) {
+            return strcspn($code, "\n", $index);
         }
 
-        return $variable;
+        if ('#' === $char && '{' === $next) {
+            return $this->interpolationLength($code, $index, strlen($code));
+        }
+
+        return parent::opaqueLength($code, $index);
     }
 
-    private function parseInterpolation(string $code, int $position): string
+    /**
+     * @return array{int, Scope}|null
+     */
+    private function scanStatementStart(string $code, int $position, string $char): ?array
     {
-        $interpolation = '#{';
-        $position += 2;
-        $length = strlen($code);
+        // Variable declaration: $name: value;
+        if ('$' === $char) {
+            $variable = $this->match('/\G\$[\w-]*+/', $code, $position);
+            $colon = $position + strlen($variable);
+            if (':' === ($code[$colon + strspn($code, " \t\n\r\f\v", $colon)] ?? '')) {
+                $this->setMode(self::MODE_PROPERTY);
+                $this->keywords = [];
+            }
 
-        while ($position < $length && '}' !== $code[$position]) {
-            $interpolation .= $code[$position];
-            ++$position;
+            return [strlen($variable), Scope::Variable];
         }
 
-        if ($position < $length) {
-            $interpolation .= '}';
+        if ('%' === $char) {
+            $this->setMode(self::MODE_SELECTOR);
+
+            return $this->scanSelectorExtension($code, $position, $char);
         }
 
-        return $interpolation;
+        if ('@' !== $char) {
+            return null;
+        }
+
+        $atRule = $this->parseAtRule($code, $position);
+        $name = strtolower($atRule);
+        if (!array_key_exists($name, self::AT_RULES)) {
+            return null;
+        }
+
+        $this->keywords = self::AT_RULES[$name];
+        $this->pendingCallable = '@mixin' === $name || '@include' === $name ? $name : '';
+        $this->setMode(in_array($name, self::SELECTOR_AT_RULES, true) ? self::MODE_SELECTOR : self::MODE_VALUE);
+
+        return [strlen($atRule), in_array($name, self::DECLARATION_AT_RULES, true) ? Scope::KeywordDeclaration : Scope::Keyword];
     }
 
-    private function parsePlaceholder(string $code, int $position): string
+    /**
+     * Placeholder selectors and the flags of @extend.
+     *
+     * @return array{int, Scope}|null
+     */
+    private function scanSelectorExtension(string $code, int $position, string $char): ?array
     {
-        $placeholder = '%';
-        ++$position;
-        $length = strlen($code);
-
-        while ($position < $length && preg_match('/[a-zA-Z0-9_-]/', $code[$position])) {
-            $placeholder .= $code[$position];
-            ++$position;
+        if ('%' === $char && '' !== ($placeholder = $this->match('/\G%[\w-]++/', $code, $position))) {
+            return [strlen($placeholder), $this->determineSelectorScope($placeholder)];
         }
 
-        return $placeholder;
+        return $this->scanFlag($code, $position, $char);
     }
 
-    private function parseScssAtRule(string $code, int $position): string
+    /**
+     * The name fragment before an interpolation, such as the "-" of #{$property}-#{$side}.
+     *
+     * @return array{int, Scope}|null
+     */
+    private function scanPropertyExtension(string $code, int $position): ?array
     {
-        $atRule = '@';
-        ++$position;
-        $length = strlen($code);
+        $fragment = $this->match('/\G[\w-]++/', $code, $position);
+        $end = $position + strlen($fragment);
 
-        while ($position < $length && preg_match('/[a-zA-Z-]/', $code[$position])) {
-            $atRule .= $code[$position];
-            ++$position;
-        }
-
-        return $atRule;
+        return '' !== $fragment && '#' === ($code[$end] ?? '') && '{' === ($code[$end + 1] ?? '')
+            ? [strlen($fragment), Scope::AttributeName]
+            : null;
     }
 
-    private function determineScssAtRuleScope(string $atRule): Scope
+    /**
+     * Declaration values, at-rule preludes and variable values.
+     *
+     * @return array{int, Scope}|null
+     */
+    private function scanExpression(string $code, int $position, string $char, string $previousWord): ?array
     {
-        $rule = strtolower($atRule);
+        $afterNamespace = $this->afterNamespace;
+        $this->afterNamespace = false;
 
-        if (in_array($rule, ['@mixin', '@include', '@function', '@return'], true)) {
-            return Scope::KeywordDeclaration;
+        if ($afterNamespace && '.' === $char) {
+            return [1, Scope::Punctuation];
         }
 
-        return Scope::Keyword;
+        if ('$' === $char) {
+            return [strlen($this->match('/\G\$[\w-]*+/', $code, $position)), Scope::Variable];
+        }
+
+        $namespace = $this->moduleNameLength($code, $position, $char);
+        if ($namespace > 0) {
+            $this->afterNamespace = true;
+
+            return [$namespace, Scope::Namespace];
+        }
+
+        if ('' !== $this->pendingCallable) {
+            $callable = $this->match('/\G' . self::NAME . '/', $code, $position);
+            $definition = '@mixin' === $this->pendingCallable;
+            $this->pendingCallable = '';
+            if ('' !== $callable) {
+                return [strlen($callable), $definition ? Scope::FunctionDefinition : Scope::FunctionCall];
+            }
+        }
+
+        if ('' !== ($operator = $this->match('/\G(?:\.\.\.|[=!]=)/', $code, $position))) {
+            return [strlen($operator), Scope::Operator];
+        }
+
+        if ('%' === $char) {
+            return [1, Scope::Operator];
+        }
+
+        $flag = $this->scanFlag($code, $position, $char);
+        if (null !== $flag || null === $this->keywords) {
+            return $flag;
+        }
+
+        // Words of a Sass expression; a word before "(" is a function call, read by CSS.
+        if (1 !== preg_match('/\G' . self::NAME . '(?![\w(.-])/', $code, $match, 0, $position)) {
+            return null;
+        }
+
+        $word = $match[0];
+        $this->previousWord = $word;
+        $scope = match (true) {
+            in_array($word, $this->keywords, true) => Scope::Keyword,
+            'as' === $previousWord && in_array('as', $this->keywords, true) => Scope::Namespace,
+            in_array($word, ['and', 'or', 'not'], true) => Scope::KeywordOperator,
+            'true' === $word || 'false' === $word => Scope::Boolean,
+            'null' === $word => Scope::Null,
+            default => null,
+        };
+
+        return null === $scope ? null : [strlen($word), $scope];
+    }
+
+    /**
+     * Length of the module name of a module member, such as the "math" of math.$pi and
+     * math.div(), or of the mixin name after @include; 0 when no module member starts here.
+     *
+     * The parts are matched one by one: a pattern with a literal after a repeated part, such
+     * as "\.", makes PCRE look for that literal in the rest of the input on every call.
+     */
+    private function moduleNameLength(string $code, int $position, string $char): int
+    {
+        if ('_' !== $char && !ctype_alpha($char)) {
+            return 0;
+        }
+
+        $length = strlen($this->match('/\G[\w-]++/', $code, $position));
+        $dot = $position + $length;
+        if ('.' !== ($code[$dot] ?? '')) {
+            return 0;
+        }
+
+        if ('$' === ($code[$dot + 1] ?? '')) {
+            return $length;
+        }
+
+        $member = $this->match('/\G[a-zA-Z_][\w-]*+/', $code, $dot + 1);
+        $next = $code[$dot + 1 + strlen($member)] ?? '';
+        $callable = '' !== $this->pendingCallable && '.' !== $next;
+
+        return '' !== $member && ('(' === $next || $callable) ? $length : 0;
+    }
+
+    /**
+     * @return array{int, Scope}|null
+     */
+    private function scanFlag(string $code, int $position, string $char): ?array
+    {
+        if ('!' !== $char) {
+            return null;
+        }
+
+        $flag = $this->match('/\G![a-z]++/', $code, $position);
+
+        return in_array($flag, self::FLAGS, true) ? [strlen($flag), Scope::Keyword] : null;
+    }
+
+    /**
+     * Length of the interpolation starting at the position, up to its closing brace outside
+     * strings.
+     */
+    private function interpolationLength(string $code, int $position, int $length): int
+    {
+        $end = $position + 2;
+
+        while ($end < $length) {
+            $end += strcspn($code, "\"'}", $end);
+            if ($end >= $length) {
+                break;
+            }
+
+            if ('}' === $code[$end]) {
+                return $end + 1 - $position;
+            }
+
+            $end += max(1, strlen($this->parseQuotedString($code, $end)));
+        }
+
+        return $length - $position;
+    }
+
+    private function match(string $pattern, string $code, int $position): string
+    {
+        return 1 === preg_match($pattern, $code, $match, 0, $position) ? $match[0] : '';
     }
 }

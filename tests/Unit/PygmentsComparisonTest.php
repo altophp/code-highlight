@@ -222,6 +222,17 @@ x=42',
     font-size: 14px;
 }
 /* comment */',
+            'scss' => '@use "sass:math";
+$gap: 16px !default;
+@mixin pad($size: $gap) {
+    padding: $size;
+}
+.card {
+    color: red;
+    @include pad(math.div($gap, 2));
+    &:hover { color: blue; }
+}
+// comment',
             'json' => '{"name": "John", "age": 30, "active": true}',
             'yaml' => "name: John\nage: 30\nactive: true\n# comment",
             'typescript' => 'function greet(name: string): string {

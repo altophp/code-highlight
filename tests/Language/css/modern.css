@@ -1,0 +1,27 @@
+@layer reset, base, components;
+@property --hue { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@function --fluid(--min, --max) { result: clamp(var(--min), 2vw + 1rem, var(--max)); }
+@layer components {
+  @scope (.card) to (.content) {
+    :scope { --accent: oklch(70% 0.15 var(--hue)); color: rgb(from var(--accent) r g b / 50%); }
+    & .title { font-size: --fluid(1rem, 2rem); &:hover { color: color-mix(in oklch, red, blue); } }
+    .btn:has(> svg) { padding-inline: if(style(--size: big): 2rem; else: 1rem); }
+  }
+}
+@container card (width > 40rem) { .grid { grid-template-columns: subgrid; } }
+@starting-style { dialog[open] { opacity: 0; } }
+@import url("theme.css") layer(theme) supports(display: grid) screen and (orientation: landscape);
+@namespace svg url(http://www.w3.org/2000/svg);
+@media (400px <= width <= 700px) and (aspect-ratio: 16 / 9) { .wide { inline-size: 100%; } }
+@keyframes pulse { from { scale: 1; } 50% { scale: 1.05; } to { scale: 1; } }
+.card {
+  color: var(--accent, oklch(60% 0.2 250));
+  @media (prefers-reduced-motion: no-preference) {
+    transition: scale 0.2s ease-out, opacity 0.2s;
+    &:is(:hover, :focus-visible) { scale: 1.02; }
+  }
+  a[href^="https" i]::after { content: "external"; }
+  > .footer:not(:empty) { margin-block-start: auto; }
+  li:nth-child(odd of .item) { background: light-dark(#fff, #111); }
+}
+@page :first { margin: 2cm; }
