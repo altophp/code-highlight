@@ -1,8 +1,8 @@
 # Themes
 
-Alto Code Highlight includes seven theme families and twelve selectable
-variants. A theme maps semantic scopes to CSS classes and provides the
-stylesheet for those classes.
+Alto Code Highlight includes 13 theme families and 26 selectable variants. A
+theme maps semantic scopes to CSS classes and provides the stylesheet for those
+classes.
 
 Continue with:
 
@@ -15,19 +15,68 @@ Continue with:
 |---|---|---|---|
 | Alto | Alto Dark | Dark | `new AltoTheme()` |
 | Alto | Alto Light | Light | `new AltoTheme(dark: false)` |
+| Cafein | Cafein Dark | Dark | `new CafeinTheme()` |
+| Cafein | Cafein Light | Light | `new CafeinTheme(dark: false)` |
+| Cardula | Cardula Dark | Dark | `new CardulaTheme()` |
+| Cardula | Cardula Light | Light | `new CardulaTheme(dark: false)` |
 | Cupertino | Cupertino Dark | Dark | `new CupertinoTheme()` |
 | Cupertino | Cupertino Light | Light | `new CupertinoTheme(dark: false)` |
+| Dusk | Dusk Dark | Dark | `new DuskTheme()` |
+| Dusk | Dusk Mirage | Dark | `new DuskTheme(mirage: true)` |
+| Dusk | Dusk Light | Light | `new DuskTheme(dark: false)` |
+| Eboo | Eboo Dark | Dark | `new EbooTheme()` |
+| Eboo | Eboo Light | Light | `new EbooTheme(dark: false)` |
+| Edo | Edo Night | Dark | `new EdoTheme()` |
+| Edo | Edo Day | Light | `new EdoTheme(dark: false)` |
 | GitHub | GitHub Dark | Dark | `new GitHubTheme()` |
 | GitHub | GitHub Light | Light | `new GitHubTheme(dark: false)` |
-| Noctis | Noctis Dark | Dark | `new NoctisTheme()` |
-| Noctis | Noctis Light | Light | `new NoctisTheme(dark: false)` |
+| Midnight | Midnight Dark | Dark | `new MidnightTheme()` |
+| Midnight | Midnight Light | Light | `new MidnightTheme(dark: false)` |
+| Neo | Neo Dark | Dark | `new NeoTheme()` |
+| Neo | Neo Light | Light | `new NeoTheme(dark: false)` |
+| Polar | Polar | Dark | `new PolarTheme()` |
 | Solar | Solar Dark | Dark | `new SolarTheme(dark: true)` |
 | Solar | Solar Light | Light | `new SolarTheme()` |
-| Dracula | Dracula | Dark | `new DraculaTheme()` |
-| Polar | Polar | Dark | `new PolarTheme()` |
+| Versus | Versus Dark | Dark | `new VersusTheme()` |
+| Versus | Versus Light | Light | `new VersusTheme(dark: false)` |
 
-Solar is the only dual-mode family whose constructor defaults to its light
-variant. `ThemeInterface::isDark()` reports the selected mode.
+All classes live in the `Alto\Code\Highlight\Theme` namespace. Solar is the
+only dual-mode family whose constructor defaults to its light variant. Dusk
+Mirage is a softer dark variant; combining `mirage: true` with `dark: false`
+throws an `InvalidArgumentException`. `ThemeInterface::isDark()` reports the
+selected mode.
+
+## Credits
+
+| Family | Inspired by |
+|---|---|
+| Alto | Original palette on the ALTO brand surfaces |
+| Cafein | Catppuccin Mocha and Latte |
+| Cardula | Dracula Theme, and Alucard for the light variant |
+| Cupertino | Original palette in the style of macOS code editors |
+| Dusk | Ayu dark, mirage and light |
+| Eboo | Night Owl and Light Owl |
+| Edo | Tokyo Night and Tokyo Night Light |
+| GitHub | GitHub Primer color system |
+| Midnight | Noctis and Noctis Lux |
+| Neo | Atom One Dark and One Light |
+| Polar | Nord |
+| Solar | Solarized |
+| Versus | Visual Studio Code Dark Modern and Light Modern |
+
+[NOTICE](../NOTICE) lists the authors, sources and licenses of the original
+color schemes.
+
+## Deprecated classes
+
+`DraculaTheme` and `NoctisTheme` are deprecated since 1.2 and are not counted
+above. `DraculaTheme` renders Cardula Dark under its former name and
+`dracula-` CSS classes. `NoctisTheme` keeps its former palettes, names, and
+`noctis-dark-` and `noctis-light-` classes; `MidnightTheme` uses updated
+palettes. Existing stylesheets keep working.
+Switch to `CardulaTheme` and `MidnightTheme` before 2.0, and regenerate the
+stylesheet: the new classes use the `cardula-dark-`, `cardula-light-`,
+`midnight-dark-` and `midnight-light-` prefixes.
 
 ## Select and render a theme
 
@@ -80,7 +129,7 @@ The full PHP, Twig, HTML, JavaScript, and CSS matrix is available in
 The highlighter emits structural `alto-line-number` and `alto-highlighted`
 classes when those options are enabled. Built-in theme stylesheets do not
 define their layout. Add application CSS for those classes as shown in
-[Getting started](getting-started.md#line-numbers-and-selected-lines).
+[Getting started](getting-started.md#highlighterhighlight).
 
 ## Other theme sources
 

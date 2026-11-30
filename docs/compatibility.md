@@ -25,6 +25,9 @@ The compatibility promise covers:
 - documented public signatures;
 - the language and theme extension contracts.
 
+Built-in theme colors may change in a minor release. Their CSS class names do
+not.
+
 The following details are implementation details:
 
 - concrete lexer, parser, state, and token classes inside a built-in language;
