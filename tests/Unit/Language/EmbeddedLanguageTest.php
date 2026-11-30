@@ -14,6 +14,9 @@ declare(strict_types=1);
 namespace Alto\Code\Highlight\Tests\Unit\Language;
 
 use Alto\Code\Highlight\Embedded\EmbeddedLanguageRegistry;
+use Alto\Code\Highlight\Language\AbstractCssLanguage;
+use Alto\Code\Highlight\Language\AbstractHtmlLanguage;
+use Alto\Code\Highlight\Language\AbstractJavaScriptLanguage;
 use Alto\Code\Highlight\Language\CssLanguage;
 use Alto\Code\Highlight\Language\EmbeddedLanguageContext;
 use Alto\Code\Highlight\Language\HtmlLanguage;
@@ -25,9 +28,12 @@ use Alto\Code\Highlight\Tests\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 #[CoversClass(HtmlLanguage::class)]
+#[CoversClass(AbstractHtmlLanguage::class)]
 #[CoversClass(SvgLanguage::class)]
 #[CoversClass(CssLanguage::class)]
+#[CoversClass(AbstractCssLanguage::class)]
 #[CoversClass(JavaScriptLanguage::class)]
+#[CoversClass(AbstractJavaScriptLanguage::class)]
 #[CoversClass(EmbeddedLanguageRegistry::class)]
 final class EmbeddedLanguageTest extends TestCase
 {

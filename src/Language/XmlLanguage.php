@@ -18,7 +18,7 @@ namespace Alto\Code\Highlight\Language;
  *
  * @author Simon André <smn.andre@gmail.com>
  */
-final class XmlLanguage extends HtmlLanguage
+final class XmlLanguage extends AbstractHtmlLanguage
 {
     public function getIdentifier(): string
     {

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight\Tests\Unit\Language;
 
+use Alto\Code\Highlight\Language\AbstractCssLanguage;
 use Alto\Code\Highlight\Language\CssLanguage;
 use Alto\Code\Highlight\Language\LanguageInterface;
 use Alto\Code\Highlight\Language\ScssLanguage;
@@ -23,6 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 #[CoversClass(ScssLanguage::class)]
 #[CoversClass(CssLanguage::class)]
+#[CoversClass(AbstractCssLanguage::class)]
 final class ScssLanguageSemanticTest extends SemanticLanguageTestCase
 {
     protected function createLanguage(): LanguageInterface

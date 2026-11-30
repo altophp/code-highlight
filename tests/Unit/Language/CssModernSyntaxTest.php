@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight\Tests\Unit\Language;
 
+use Alto\Code\Highlight\Language\AbstractCssLanguage;
 use Alto\Code\Highlight\Language\CssLanguage;
 use Alto\Code\Highlight\Language\LanguageInterface;
 use Alto\Code\Highlight\Parser\ParsedToken;
@@ -26,6 +27,7 @@ use PHPUnit\Framework\Attributes\DependsExternal;
  * numbers, if() and custom properties.
  */
 #[CoversClass(CssLanguage::class)]
+#[CoversClass(AbstractCssLanguage::class)]
 final class CssModernSyntaxTest extends SemanticLanguageTestCase
 {
     protected function createLanguage(): LanguageInterface
@@ -642,7 +644,7 @@ final class CssModernSyntaxTest extends SemanticLanguageTestCase
 
     public function testSubclassSelectorScopeHookIsHonored(): void
     {
-        $language = new class extends CssLanguage {
+        $language = new class extends AbstractCssLanguage {
             protected function determineSelectorScope(string $selector): Scope
             {
                 return str_starts_with($selector, ':') ? Scope::AttributeName : Scope::TagName;
@@ -728,7 +730,7 @@ final class CssModernSyntaxTest extends SemanticLanguageTestCase
     #[DependsExternal(CssLanguageTerminationTest::class, 'testNestingPreludesAndAttributeSelectorsTerminate')]
     public function testNewLoopsAdvanceWhenAHelperDoesNotAdvance(): void
     {
-        $language = new class extends CssLanguage {
+        $language = new class extends AbstractCssLanguage {
             protected function parseQuotedString(string $code, int $position): string
             {
                 return '';

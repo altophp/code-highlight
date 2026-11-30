@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Alto\Code\Highlight\Tests\Unit\Language;
 
 use Alto\Code\Highlight\CodeParser;
+use Alto\Code\Highlight\Language\AbstractHtmlLanguage;
 use Alto\Code\Highlight\Language\HtmlLanguage;
 use Alto\Code\Highlight\Parser\ParsedToken;
 use Alto\Code\Highlight\Scope;
@@ -25,6 +26,7 @@ use PHPUnit\Framework\TestCase;
  * End of the raw text of <script> and <style> elements, as in the HTML tokenizer.
  */
 #[CoversClass(HtmlLanguage::class)]
+#[CoversClass(AbstractHtmlLanguage::class)]
 final class HtmlRawTextTest extends TestCase
 {
     private const array CLOSING = [

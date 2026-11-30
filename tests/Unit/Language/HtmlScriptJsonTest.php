@@ -15,6 +15,7 @@ namespace Alto\Code\Highlight\Tests\Unit\Language;
 
 use Alto\Code\Highlight\CodeParser;
 use Alto\Code\Highlight\Embedded\EmbeddedLanguageRegistry;
+use Alto\Code\Highlight\Language\AbstractHtmlLanguage;
 use Alto\Code\Highlight\Language\HtmlLanguage;
 use Alto\Code\Highlight\Language\JsonLanguage;
 use Alto\Code\Highlight\Parser\ParsedToken;
@@ -29,6 +30,7 @@ use PHPUnit\Framework\TestCase;
  */
 #[CoversClass(EmbeddedLanguageRegistry::class)]
 #[CoversClass(HtmlLanguage::class)]
+#[CoversClass(AbstractHtmlLanguage::class)]
 #[CoversClass(JsonLanguage::class)]
 final class HtmlScriptJsonTest extends TestCase
 {

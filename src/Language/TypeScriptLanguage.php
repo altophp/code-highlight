@@ -26,7 +26,7 @@ use Alto\Code\Highlight\Scope;
  *
  * @author Simon André <smn.andre@gmail.com>
  */
-final class TypeScriptLanguage extends JavaScriptLanguage
+final class TypeScriptLanguage extends AbstractJavaScriptLanguage
 {
     private const TS_KEYWORDS = [
         'interface', 'type', 'enum', 'namespace', 'module', 'declare',
