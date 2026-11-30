@@ -26,13 +26,21 @@ final class SqlLanguage implements LanguageInterface
 {
     private const KEYWORDS = [
         'select', 'from', 'where', 'insert', 'update', 'delete', 'create', 'drop', 'alter',
-        'table', 'into', 'values', 'and', 'or', 'not', 'null', 'as', 'join', 'on',
-        'group', 'by', 'order', 'limit', 'offset', 'primary', 'key', 'foreign', 'references',
-        'default', 'constraint', 'index', 'unique', 'check', 'view', 'union', 'all',
-        'distinct', 'like', 'in', 'is', 'case', 'when', 'then', 'else', 'end', 'having',
+        'table', 'into', 'values', 'set', 'returning', 'and', 'or', 'not', 'as', 'join', 'on',
+        'using', 'natural', 'lateral', 'with', 'recursive',
+        'group', 'by', 'order', 'limit', 'offset', 'fetch', 'first', 'next', 'last', 'only',
+        'nulls', 'primary', 'key', 'foreign', 'references', 'cascade', 'restrict',
+        'default', 'constraint', 'index', 'unique', 'check', 'view', 'schema', 'function',
+        'procedure', 'trigger', 'add', 'column', 'if', 'to',
+        'union', 'intersect', 'except', 'all', 'any', 'some',
+        'distinct', 'like', 'ilike', 'escape', 'in', 'is', 'case', 'when', 'then', 'else', 'end',
+        'having', 'filter', 'over', 'partition', 'window', 'rows', 'range', 'preceding',
+        'following', 'unbounded', 'current', 'row',
         'truncate', 'begin', 'transaction', 'commit', 'rollback', 'grant', 'revoke',
         'left', 'right', 'inner', 'outer', 'full', 'cross', 'exists', 'between', 'asc', 'desc',
     ];
+
+    private const BOOLEANS = ['true', 'false', 'unknown'];
 
     private const FUNCTIONS = [
         'count', 'sum', 'avg', 'min', 'max', 'upper', 'lower', 'length', 'concat',
@@ -196,6 +204,10 @@ final class SqlLanguage implements LanguageInterface
                 $lower = strtolower($word);
                 if (in_array($lower, self::KEYWORDS, true)) {
                     $stream->add($word, Scope::Keyword);
+                } elseif (in_array($lower, self::BOOLEANS, true)) {
+                    $stream->add($word, Scope::Boolean);
+                } elseif ('null' === $lower) {
+                    $stream->add($word, Scope::Null);
                 } elseif (in_array($lower, self::FUNCTIONS, true)) {
                     $stream->add($word, Scope::FunctionCall);
                 } else {
