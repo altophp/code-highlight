@@ -128,7 +128,7 @@ final class SolarTheme implements ThemeInterface
 /* Solar Light Theme (Solarized Light) */
 .alto-highlight {
     background-color: #fdf6e3;
-    color: #657b83;
+    color: #5e737a;
     padding: 1em;
     border-radius: 4px;
     overflow-x: auto;
@@ -136,98 +136,98 @@ final class SolarTheme implements ThemeInterface
 
 .solar-light-comment,
 .solar-light-comment-doc {
-    color: #93a1a1;
+    color: #637272;
     font-style: italic;
 }
 
 .solar-light-punctuation {
-    color: #657b83;
+    color: #5e737a;
 }
 
 .solar-light-keyword,
 .solar-light-keyword-declaration,
 .solar-light-keyword-control {
-    color: #859900;
-    font-weight: bold;
+    color: #667500;
+    font-weight: 500;
 }
 
 .solar-light-keyword-operator {
-    color: #268bd2;
+    color: #2074af;
 }
 
 .solar-light-operator {
-    color: #657b83;
+    color: #5e737a;
 }
 
 .solar-light-string,
 .solar-light-string-interpolated {
-    color: #2aa198;
+    color: #207b74;
 }
 
 .solar-light-number {
-    color: #d33682;
+    color: #cb2c79;
 }
 
 .solar-light-boolean,
 .solar-light-null {
-    color: #268bd2;
+    color: #2074af;
 }
 
 .solar-light-variable,
 .solar-light-variable-parameter,
 .solar-light-variable-property {
-    color: #268bd2;
+    color: #2074af;
 }
 
 .solar-light-variable-this {
-    color: #6c71c4;
-    font-weight: bold;
+    color: #6166c0;
+    font-weight: 500;
 }
 
 .solar-light-function-definition {
-    color: #b58900;
-    font-weight: bold;
+    color: #8c6a00;
+    font-weight: 500;
 }
 
 .solar-light-function-call {
-    color: #b58900;
+    color: #8c6a00;
 }
 
 .solar-light-class-definition {
-    color: #cb4b16;
-    font-weight: bold;
+    color: #c24815;
+    font-weight: 500;
 }
 
 .solar-light-class-name {
-    color: #cb4b16;
+    color: #c24815;
 }
 
 .solar-light-enum-case {
-    color: #6c71c4;
+    color: #6166c0;
 }
 
 .solar-light-constant {
-    color: #6c71c4;
+    color: #6166c0;
 }
 
 .solar-light-constant-magic {
-    color: #d33682;
+    color: #cb2c79;
 }
 
 .solar-light-constant-class {
-    color: #6c71c4;
+    color: #6166c0;
 }
 
 .solar-light-attribute {
-    color: #d33682;
+    color: #cb2c79;
 }
 
 .solar-light-typehint {
-    color: #cb4b16;
+    color: #c24815;
 }
 
 .solar-light-type {
-    color: #cb4b16;
+    color: #c24815;
 }
 CSS;
     }
@@ -246,7 +246,7 @@ CSS;
 
 .solar-dark-comment,
 .solar-dark-comment-doc {
-    color: #586e75;
+    color: #7a939b;
     font-style: italic;
 }
 
@@ -258,11 +258,11 @@ CSS;
 .solar-dark-keyword-declaration,
 .solar-dark-keyword-control {
     color: #859900;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .solar-dark-keyword-operator {
-    color: #268bd2;
+    color: #3295da;
 }
 
 .solar-dark-operator {
@@ -275,28 +275,28 @@ CSS;
 }
 
 .solar-dark-number {
-    color: #d33682;
+    color: #de66a0;
 }
 
 .solar-dark-boolean,
 .solar-dark-null {
-    color: #268bd2;
+    color: #3295da;
 }
 
 .solar-dark-variable,
 .solar-dark-variable-parameter,
 .solar-dark-variable-property {
-    color: #268bd2;
+    color: #3295da;
 }
 
 .solar-dark-variable-this {
-    color: #6c71c4;
-    font-weight: bold;
+    color: #858ace;
+    font-weight: 500;
 }
 
 .solar-dark-function-definition {
     color: #b58900;
-    font-weight: bold;
+    font-weight: 500;
 }
 
 .solar-dark-function-call {
@@ -304,40 +304,40 @@ CSS;
 }
 
 .solar-dark-class-definition {
-    color: #cb4b16;
-    font-weight: bold;
+    color: #e96833;
+    font-weight: 500;
 }
 
 .solar-dark-class-name {
-    color: #cb4b16;
+    color: #e96833;
 }
 
 .solar-dark-enum-case {
-    color: #6c71c4;
+    color: #858ace;
 }
 
 .solar-dark-constant {
-    color: #6c71c4;
+    color: #858ace;
 }
 
 .solar-dark-constant-magic {
-    color: #d33682;
+    color: #de66a0;
 }
 
 .solar-dark-constant-class {
-    color: #6c71c4;
+    color: #858ace;
 }
 
 .solar-dark-attribute {
-    color: #d33682;
+    color: #de66a0;
 }
 
 .solar-dark-typehint {
-    color: #cb4b16;
+    color: #e96833;
 }
 
 .solar-dark-type {
-    color: #cb4b16;
+    color: #e96833;
 }
 CSS;
     }
