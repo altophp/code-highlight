@@ -7,10 +7,10 @@
 
 <span class="alto-comment"># Double-quoted strings with all edge cases</span>
 <span class="alto-string">&quot;simple string&quot;</span>
-<span class="alto-string">&quot;string with $VAR&quot;</span>
-<span class="alto-string">&quot;string with ${VAR}&quot;</span>
-<span class="alto-string">&quot;string with $(command)&quot;</span>
-<span class="alto-string">&quot;string with $((1+2))&quot;</span>
+<span class="alto-string">&quot;string with </span><span class="alto-variable">$VAR</span><span class="alto-string">&quot;</span>
+<span class="alto-string">&quot;string with </span><span class="alto-variable">${VAR}</span><span class="alto-string">&quot;</span>
+<span class="alto-string">&quot;string with </span><span class="alto-punctuation">$(</span><span class="alto-function">command</span><span class="alto-punctuation">)</span><span class="alto-string">&quot;</span>
+<span class="alto-string">&quot;string with </span><span class="alto-punctuation">$((</span><span class="alto-number">1</span><span class="alto-operator">+</span><span class="alto-number">2</span><span class="alto-punctuation">))</span><span class="alto-string">&quot;</span>
 <span class="alto-string">&quot;string with \&quot; escaped quotes&quot;</span>
 <span class="alto-string">&quot;string with \\ backslash&quot;</span>
 <span class="alto-string">&quot;multi</span>
@@ -21,155 +21,155 @@
 <span class="alto-comment"># Single-quoted strings</span>
 <span class="alto-string">&#039;simple&#039;</span>
 <span class="alto-string">&#039;with $VAR no expansion&#039;</span>
-<span class="alto-string">&#039;can&#039;</span><span class="alto-punctuation">\</span><span class="alto-string">&#039;&#039;</span><span class="alto-constant">t</span><span class="alto-string">&#039;</span>
-<span class="alto-string">&#039;</span><span class="alto-string">&#039;</span>
+<span class="alto-string">&#039;can&#039;</span><span class="alto-string">\&#039;</span><span class="alto-string">&#039;t&#039;</span>
+<span class="alto-string">&#039;&#039;</span>
 
-<span class="alto-string"># Heredoc variants - CRITICAL for coverage</span>
-<span class="alto-string">cat &lt;&lt;EOF</span>
+<span class="alto-comment"># Heredoc variants - CRITICAL for coverage</span>
+<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;</span><span class="alto-keyword">EOF</span>
 <span class="alto-string">basic heredoc</span>
-<span class="alto-string">EOF</span>
+<span class="alto-keyword">EOF</span>
 
-<span class="alto-string">cat &lt;&lt;-EOF</span>
+<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;-</span><span class="alto-keyword">EOF</span>
 <span class="alto-string">	indented heredoc with dash</span>
-<span class="alto-string">EOF</span>
+<span class="alto-keyword">EOF</span>
 
-<span class="alto-string">cat &lt;&lt; EOF</span>
+<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;</span> <span class="alto-keyword">EOF</span>
 <span class="alto-string">heredoc with space before delimiter</span>
-<span class="alto-string">EOF</span>
+<span class="alto-keyword">EOF</span>
 
-<span class="alto-string">cat &lt;&lt;DELIMITER</span>
+<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;</span><span class="alto-keyword">DELIMITER</span>
 <span class="alto-string">custom delimiter name</span>
-<span class="alto-string">DELIMITER</span>
+<span class="alto-keyword">DELIMITER</span>
 
-<span class="alto-string">cat &lt;&lt;&quot;EOF&quot;</span>
+<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;</span><span class="alto-string">&quot;</span><span class="alto-keyword">EOF</span><span class="alto-string">&quot;</span>
 <span class="alto-string">quoted delimiter</span>
-<span class="alto-string">EOF</span>
+<span class="alto-keyword">EOF</span>
 
-<span class="alto-string">cat &lt;&lt;&#039;</span><span class="alto-constant">EOF</span><span class="alto-string">&#039;</span>
+<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;</span><span class="alto-string">&#039;</span><span class="alto-keyword">EOF</span><span class="alto-string">&#039;</span>
 <span class="alto-string">single quoted delimiter</span>
-<span class="alto-string">EOF</span>
+<span class="alto-keyword">EOF</span>
 
-<span class="alto-string">cat &lt;&lt;`EOF`</span>
+<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;</span><span class="alto-keyword">`EOF`</span>
 <span class="alto-string">backtick delimiter</span>
-<span class="alto-string">EOF</span>
+<span class="alto-keyword">`EOF`</span>
 
-<span class="alto-string"># Heredoc with whitespace before delimiter name</span>
-<span class="alto-string">cat &lt;&lt;   SPACED</span>
+<span class="alto-comment"># Heredoc with whitespace before delimiter name</span>
+<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;</span>   <span class="alto-keyword">SPACED</span>
 <span class="alto-string">content</span>
-<span class="alto-string">SPACED</span>
+<span class="alto-keyword">SPACED</span>
 
-<span class="alto-string"># Variables - all forms</span>
-<span class="alto-string">$var</span>
-<span class="alto-string">${var}</span>
-<span class="alto-string">${var:-default}</span>
-<span class="alto-string">${var:=default}</span>
-<span class="alto-string">${var:?error}</span>
-<span class="alto-string">${var:+alternate}</span>
-<span class="alto-string">${var#pattern}</span>
-<span class="alto-string">${var##pattern}</span>
-<span class="alto-string">${var%pattern}</span>
-<span class="alto-string">${var%%pattern}</span>
-<span class="alto-string">${var/pattern/replacement}</span>
-<span class="alto-string">${var//pattern/replacement}</span>
-<span class="alto-string">${!var}</span>
-<span class="alto-string">$1 $2 $@ $* $# $? $$ $! $_</span>
+<span class="alto-comment"># Variables - all forms</span>
+<span class="alto-variable">$var</span>
+<span class="alto-variable">${var}</span>
+<span class="alto-variable">${var:-default}</span>
+<span class="alto-variable">${var:=default}</span>
+<span class="alto-variable">${var:?error}</span>
+<span class="alto-variable">${var:+alternate}</span>
+<span class="alto-variable">${var#pattern}</span>
+<span class="alto-variable">${var##pattern}</span>
+<span class="alto-variable">${var%pattern}</span>
+<span class="alto-variable">${var%%pattern}</span>
+<span class="alto-variable">${var/pattern/replacement}</span>
+<span class="alto-variable">${var//pattern/replacement}</span>
+<span class="alto-variable">${!var}</span>
+<span class="alto-variable">$1</span> <span class="alto-variable">$2</span> <span class="alto-variable">$@</span> <span class="alto-variable">$*</span> <span class="alto-variable">$#</span> <span class="alto-variable">$?</span> <span class="alto-variable">$$</span> <span class="alto-variable">$!</span> <span class="alto-variable">$_</span>
 
-<span class="alto-string"># Arithmetic expansion</span>
-<span class="alto-string">$((1 + 2))</span>
-<span class="alto-string">$(( 10 * 20 ))</span>
-<span class="alto-string">$((x++))</span>
-<span class="alto-string">$((y--))</span>
+<span class="alto-comment"># Arithmetic expansion</span>
+<span class="alto-punctuation">$((</span><span class="alto-number">1</span> <span class="alto-operator">+</span> <span class="alto-number">2</span><span class="alto-punctuation">))</span>
+<span class="alto-punctuation">$((</span> <span class="alto-number">10</span> <span class="alto-operator">*</span> <span class="alto-number">20</span> <span class="alto-punctuation">))</span>
+<span class="alto-punctuation">$((</span><span class="alto-variable">x</span><span class="alto-operator">+</span><span class="alto-operator">+</span><span class="alto-punctuation">))</span>
+<span class="alto-punctuation">$((</span><span class="alto-variable">y</span><span class="alto-operator">-</span><span class="alto-operator">-</span><span class="alto-punctuation">))</span>
 
-<span class="alto-string"># Command substitution</span>
-<span class="alto-string">$(ls)</span>
-<span class="alto-string">$(echo &quot;nested&quot;)</span>
-<span class="alto-string">`backtick command`</span>
-<span class="alto-string">`echo test`</span>
+<span class="alto-comment"># Command substitution</span>
+<span class="alto-punctuation">$(</span><span class="alto-punctuation">ls</span><span class="alto-punctuation">)</span>
+<span class="alto-punctuation">$(</span><span class="alto-function">echo</span> <span class="alto-string">&quot;nested&quot;</span><span class="alto-punctuation">)</span>
+<span class="alto-punctuation">`</span><span class="alto-punctuation">backtick</span> <span class="alto-function">command</span><span class="alto-punctuation">`</span>
+<span class="alto-punctuation">`</span><span class="alto-function">echo</span> <span class="alto-function">test</span><span class="alto-punctuation">`</span>
 
-<span class="alto-string"># Keywords and builtins</span>
-<span class="alto-string">if true; then</span>
-<span class="alto-string">    echo &quot;if&quot;</span>
-<span class="alto-string">elif false; then</span>
-<span class="alto-string">    echo &quot;elif&quot;</span>
-<span class="alto-string">else</span>
-<span class="alto-string">    echo &quot;else&quot;</span>
-<span class="alto-string">fi</span>
+<span class="alto-comment"># Keywords and builtins</span>
+<span class="alto-keyword">if</span> <span class="alto-function">true</span><span class="alto-operator">;</span> <span class="alto-keyword">then</span>
+    <span class="alto-function">echo</span> <span class="alto-string">&quot;if&quot;</span>
+<span class="alto-keyword">elif</span> <span class="alto-function">false</span><span class="alto-operator">;</span> <span class="alto-keyword">then</span>
+    <span class="alto-function">echo</span> <span class="alto-string">&quot;elif&quot;</span>
+<span class="alto-keyword">else</span>
+    <span class="alto-function">echo</span> <span class="alto-string">&quot;else&quot;</span>
+<span class="alto-keyword">fi</span>
 
-<span class="alto-string">for i in 1 2 3; do</span>
-<span class="alto-string">    echo $i</span>
-<span class="alto-string">done</span>
+<span class="alto-keyword">for</span> <span class="alto-punctuation">i</span> <span class="alto-keyword">in</span> <span class="alto-number">1</span> <span class="alto-number">2</span> <span class="alto-number">3</span><span class="alto-operator">;</span> <span class="alto-keyword">do</span>
+    <span class="alto-function">echo</span> <span class="alto-variable">$i</span>
+<span class="alto-keyword">done</span>
 
-<span class="alto-string">while true; do</span>
-<span class="alto-string">    break</span>
-<span class="alto-string">done</span>
+<span class="alto-keyword">while</span> <span class="alto-function">true</span><span class="alto-operator">;</span> <span class="alto-keyword">do</span>
+    <span class="alto-keyword">break</span>
+<span class="alto-keyword">done</span>
 
-<span class="alto-string">case $var in</span>
-<span class="alto-string">    pattern1)</span>
-<span class="alto-string">        echo &quot;1&quot;</span>
-<span class="alto-string">        ;;</span>
-<span class="alto-string">    pattern2)</span>
-<span class="alto-string">        echo &quot;2&quot;</span>
-<span class="alto-string">        ;;</span>
-<span class="alto-string">esac</span>
+<span class="alto-keyword">case</span> <span class="alto-variable">$var</span> <span class="alto-keyword">in</span>
+    <span class="alto-punctuation">pattern1</span><span class="alto-punctuation">)</span>
+        <span class="alto-function">echo</span> <span class="alto-string">&quot;1&quot;</span>
+        <span class="alto-operator">;</span><span class="alto-operator">;</span>
+    <span class="alto-punctuation">pattern2</span><span class="alto-punctuation">)</span>
+        <span class="alto-function">echo</span> <span class="alto-string">&quot;2&quot;</span>
+        <span class="alto-operator">;</span><span class="alto-operator">;</span>
+<span class="alto-keyword">esac</span>
 
-<span class="alto-string">function func_name {</span>
-<span class="alto-string">    echo &quot;function&quot;</span>
-<span class="alto-string">}</span>
+<span class="alto-keyword">function</span> <span class="alto-function">func_name</span> <span class="alto-punctuation">{</span>
+    <span class="alto-function">echo</span> <span class="alto-string">&quot;function&quot;</span>
+<span class="alto-punctuation">}</span>
 
-<span class="alto-string">export VAR=value</span>
-<span class="alto-string">local local_var=value</span>
-<span class="alto-string">declare -i int_var=5</span>
-<span class="alto-string">readonly CONST=value</span>
-<span class="alto-string">typeset var</span>
-<span class="alto-string">unset variable</span>
-<span class="alto-string">alias ll=&#039;</span><span class="alto-function">ls</span> <span class="alto-operator">-</span><span class="alto-constant">la</span><span class="alto-string">&#039;</span>
-<span class="alto-string">unalias ll</span>
+<span class="alto-keyword">export</span> <span class="alto-variable">VAR</span><span class="alto-operator">=</span><span class="alto-punctuation">value</span>
+<span class="alto-keyword">local</span> <span class="alto-variable">local_var</span><span class="alto-operator">=</span><span class="alto-punctuation">value</span>
+<span class="alto-keyword">declare</span> <span class="alto-punctuation">-i</span> <span class="alto-variable">int_var</span><span class="alto-operator">=</span><span class="alto-number">5</span>
+<span class="alto-keyword">readonly</span> <span class="alto-variable">CONST</span><span class="alto-operator">=</span><span class="alto-punctuation">value</span>
+<span class="alto-keyword">typeset</span> <span class="alto-punctuation">var</span>
+<span class="alto-function">unset</span> <span class="alto-punctuation">variable</span>
+<span class="alto-function">alias</span> <span class="alto-variable">ll</span><span class="alto-operator">=</span><span class="alto-string">&#039;ls -la&#039;</span>
+<span class="alto-function">unalias</span> <span class="alto-punctuation">ll</span>
 
-<span class="alto-string">echo &quot;builtin echo&quot;</span>
-<span class="alto-string">printf &quot;%s\n&quot; &quot;printf&quot;</span>
-<span class="alto-string">read input</span>
-<span class="alto-string">cd /path</span>
-<span class="alto-string">pwd</span>
-<span class="alto-string">ls</span>
-<span class="alto-string">rm file</span>
-<span class="alto-string">cp src dst</span>
-<span class="alto-string">mv old new</span>
-<span class="alto-string">mkdir dir</span>
-<span class="alto-string">rmdir dir</span>
-<span class="alto-string">touch file</span>
-<span class="alto-string">cat file</span>
-<span class="alto-string">grep pattern file</span>
-<span class="alto-string">sed &#039;</span><span class="alto-constant">s</span><span class="alto-operator">/</span><span class="alto-constant">old</span><span class="alto-operator">/</span><span class="alto-constant">new</span><span class="alto-operator">/</span><span class="alto-string">&#039; file</span>
-<span class="alto-string">awk &#039;</span><span class="alto-punctuation">{</span><span class="alto-constant">print</span><span class="alto-punctuation">}</span><span class="alto-string">&#039; file</span>
-<span class="alto-string">test -f file</span>
-<span class="alto-string">true</span>
-<span class="alto-string">false</span>
-<span class="alto-string">exit 0</span>
-<span class="alto-string">return 1</span>
-<span class="alto-string">set -e</span>
-<span class="alto-string">shopt -s nullglob</span>
+<span class="alto-function">echo</span> <span class="alto-string">&quot;builtin echo&quot;</span>
+<span class="alto-function">printf</span> <span class="alto-string">&quot;%s\n&quot;</span> <span class="alto-string">&quot;printf&quot;</span>
+<span class="alto-function">read</span> <span class="alto-punctuation">input</span>
+<span class="alto-function">cd</span> <span class="alto-punctuation">/path</span>
+<span class="alto-function">pwd</span>
+<span class="alto-punctuation">ls</span>
+<span class="alto-punctuation">rm</span> <span class="alto-punctuation">file</span>
+<span class="alto-punctuation">cp</span> <span class="alto-punctuation">src</span> <span class="alto-punctuation">dst</span>
+<span class="alto-punctuation">mv</span> <span class="alto-punctuation">old</span> <span class="alto-punctuation">new</span>
+<span class="alto-punctuation">mkdir</span> <span class="alto-punctuation">dir</span>
+<span class="alto-punctuation">rmdir</span> <span class="alto-punctuation">dir</span>
+<span class="alto-punctuation">touch</span> <span class="alto-punctuation">file</span>
+<span class="alto-punctuation">cat</span> <span class="alto-punctuation">file</span>
+<span class="alto-punctuation">grep</span> <span class="alto-punctuation">pattern</span> <span class="alto-punctuation">file</span>
+<span class="alto-punctuation">sed</span> <span class="alto-string">&#039;s/old/new/&#039;</span> <span class="alto-punctuation">file</span>
+<span class="alto-punctuation">awk</span> <span class="alto-string">&#039;{print}&#039;</span> <span class="alto-punctuation">file</span>
+<span class="alto-function">test</span> <span class="alto-punctuation">-f</span> <span class="alto-punctuation">file</span>
+<span class="alto-function">true</span>
+<span class="alto-function">false</span>
+<span class="alto-function">exit</span> <span class="alto-number">0</span>
+<span class="alto-keyword">return</span> <span class="alto-number">1</span>
+<span class="alto-function">set</span> <span class="alto-punctuation">-e</span>
+<span class="alto-function">shopt</span> <span class="alto-punctuation">-s</span> <span class="alto-punctuation">nullglob</span>
 
-<span class="alto-string"># Whitespace edge cases</span>
-<span class="alto-string">   echo &quot;leading spaces&quot;</span>
-<span class="alto-string">	echo &quot;leading tab&quot;</span>
-<span class="alto-string">echo    &quot;multiple    spaces&quot;</span>
+<span class="alto-comment"># Whitespace edge cases</span>
+   <span class="alto-function">echo</span> <span class="alto-string">&quot;leading spaces&quot;</span>
+	<span class="alto-function">echo</span> <span class="alto-string">&quot;leading tab&quot;</span>
+<span class="alto-function">echo</span>    <span class="alto-string">&quot;multiple    spaces&quot;</span>
 
-<span class="alto-string"># Empty lines and newlines</span>
+<span class="alto-comment"># Empty lines and newlines</span>
 
 
-<span class="alto-string"># Complex combinations</span>
-<span class="alto-string">&quot;string with $(command `nested`) and ${var}&quot;</span>
-<span class="alto-string">$(echo &quot;command with $VAR and `backtick`&quot;)</span>
-<span class="alto-string">$((1 + $(echo 2) + $var))</span>
+<span class="alto-comment"># Complex combinations</span>
+<span class="alto-string">&quot;string with </span><span class="alto-punctuation">$(</span><span class="alto-function">command</span> <span class="alto-punctuation">`</span><span class="alto-punctuation">nested</span><span class="alto-punctuation">`</span><span class="alto-punctuation">)</span><span class="alto-string"> and </span><span class="alto-variable">${var}</span><span class="alto-string">&quot;</span>
+<span class="alto-punctuation">$(</span><span class="alto-function">echo</span> <span class="alto-string">&quot;command with </span><span class="alto-variable">$VAR</span><span class="alto-string"> and </span><span class="alto-punctuation">`</span><span class="alto-punctuation">backtick</span><span class="alto-punctuation">`</span><span class="alto-string">&quot;</span><span class="alto-punctuation">)</span>
+<span class="alto-punctuation">$((</span><span class="alto-number">1</span> <span class="alto-operator">+</span> <span class="alto-punctuation">$(</span><span class="alto-function">echo</span> <span class="alto-number">2</span><span class="alto-punctuation">)</span> <span class="alto-operator">+</span> <span class="alto-variable">$var</span><span class="alto-punctuation">))</span>
 
-<span class="alto-string"># Special characters</span>
-<span class="alto-string">echo $&#039;</span><span class="alto-constant">special</span><span class="alto-punctuation">\</span><span class="alto-constant">nchars</span><span class="alto-punctuation">\</span><span class="alto-constant">twith</span><span class="alto-punctuation">\</span><span class="alto-constant">rescapes</span><span class="alto-string">&#039;</span>
-<span class="alto-string">echo &quot;pipe | test&quot;</span>
-<span class="alto-string">echo &quot;redirect &gt; test&quot;</span>
-<span class="alto-string">echo &quot;ampersand &amp; test&quot;</span>
+<span class="alto-comment"># Special characters</span>
+<span class="alto-function">echo</span> <span class="alto-string">$&#039;special\nchars\twith\rescapes&#039;</span>
+<span class="alto-function">echo</span> <span class="alto-string">&quot;pipe | test&quot;</span>
+<span class="alto-function">echo</span> <span class="alto-string">&quot;redirect &gt; test&quot;</span>
+<span class="alto-function">echo</span> <span class="alto-string">&quot;ampersand &amp; test&quot;</span>
 
-<span class="alto-string"># Variable at different positions</span>
-<span class="alto-string">VAR=&quot;start&quot;</span>
-<span class="alto-string">echo $VAR &quot;middle&quot; $VAR</span>
-<span class="alto-string">$VAR=&quot;end&quot;</span>
+<span class="alto-comment"># Variable at different positions</span>
+<span class="alto-variable">VAR</span><span class="alto-operator">=</span><span class="alto-string">&quot;start&quot;</span>
+<span class="alto-function">echo</span> <span class="alto-variable">$VAR</span> <span class="alto-string">&quot;middle&quot;</span> <span class="alto-variable">$VAR</span>
+<span class="alto-variable">$VAR</span><span class="alto-operator">=</span><span class="alto-string">&quot;end&quot;</span>
 </code></pre>

@@ -51,7 +51,7 @@ EOF
 
 cat <<`EOF`
 backtick delimiter
-EOF
+`EOF`
 
 # Heredoc with whitespace before delimiter name
 cat <<   SPACED
