@@ -101,7 +101,7 @@ final class GitHubTheme implements ThemeInterface
             [Scope::TagName, 'tag'],
             [Scope::TagAttributeName, 'attribute'],
             [Scope::TagAttributeValue, 'string'],
-            [Scope::MarkupText, 'punctuation'],
+            [Scope::MarkupText, ''],
             [Scope::SectionName, 'type'],
             [Scope::DiffAdded, 'diff-added'],
             [Scope::DiffRemoved, 'diff-removed'],

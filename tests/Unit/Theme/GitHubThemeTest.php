@@ -59,7 +59,7 @@ final class GitHubThemeTest extends ThemeTestCase
             'tag-name' => 'tag',
             'tag-attribute-name' => 'attribute',
             'tag-attribute-value' => 'string',
-            'markup-text' => 'punctuation',
+            'markup-text' => '',
             'section-name' => 'type',
             'diff-added' => 'diff-added',
             'diff-removed' => 'diff-removed',

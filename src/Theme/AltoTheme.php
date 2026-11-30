@@ -92,7 +92,7 @@ final class AltoTheme implements ThemeInterface
             [Scope::TagName, 'keyword'],
             [Scope::TagAttributeName, 'variable'],
             [Scope::TagAttributeValue, 'string'],
-            [Scope::MarkupText, 'punctuation'],
+            [Scope::MarkupText, ''],
             [Scope::SectionName, 'type'],
 
             // Diff / meta / diagnostics

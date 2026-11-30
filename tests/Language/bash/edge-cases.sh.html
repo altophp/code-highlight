@@ -15,11 +15,11 @@
 <span class="alto-comment"># Variable assignments</span>
 <span class="alto-variable">VAR</span><span class="alto-operator">=</span><span class="alto-string">&quot;value&quot;</span>
 <span class="alto-variable">VAR</span><span class="alto-operator">=</span><span class="alto-string">&#039;single quotes&#039;</span>
-<span class="alto-variable">VAR</span><span class="alto-operator">=</span><span class="alto-punctuation">`</span><span class="alto-function">command</span> <span class="alto-punctuation">substitution</span><span class="alto-punctuation">`</span>
-<span class="alto-variable">VAR</span><span class="alto-operator">=</span><span class="alto-punctuation">$(</span><span class="alto-function">command</span> <span class="alto-punctuation">substitution</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">VAR</span><span class="alto-operator">=</span><span class="alto-punctuation">`</span><span class="alto-function">command</span> substitution<span class="alto-punctuation">`</span>
+<span class="alto-variable">VAR</span><span class="alto-operator">=</span><span class="alto-punctuation">$(</span><span class="alto-function">command</span> substitution<span class="alto-punctuation">)</span>
 <span class="alto-variable">VAR</span><span class="alto-operator">=</span><span class="alto-punctuation">$((</span><span class="alto-variable">arithmetic</span><span class="alto-punctuation">))</span>
-<span class="alto-variable">ARRAY</span><span class="alto-operator">=</span><span class="alto-punctuation">(</span><span class="alto-punctuation">one</span> <span class="alto-punctuation">two</span> <span class="alto-punctuation">three</span><span class="alto-punctuation">)</span>
-<span class="alto-variable">ASSOC_ARRAY</span><span class="alto-operator">=</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span><span class="alto-punctuation">key</span><span class="alto-punctuation">]</span><span class="alto-operator">=</span><span class="alto-punctuation">value</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">ARRAY</span><span class="alto-operator">=</span><span class="alto-punctuation">(</span>one two three<span class="alto-punctuation">)</span>
+<span class="alto-variable">ASSOC_ARRAY</span><span class="alto-operator">=</span><span class="alto-punctuation">(</span><span class="alto-punctuation">[</span>key<span class="alto-punctuation">]</span><span class="alto-operator">=</span>value<span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># Variable expansions</span>
 <span class="alto-variable">${VAR}</span>
@@ -48,7 +48,7 @@
 <span class="alto-variable">STRING</span><span class="alto-operator">=</span><span class="alto-string">&quot;escaped \&quot;quotes\&quot; and \$dollar&quot;</span>
 
 <span class="alto-comment"># Command substitution</span>
-<span class="alto-variable">OUTPUT</span><span class="alto-operator">=</span><span class="alto-punctuation">$(</span><span class="alto-punctuation">ls</span> <span class="alto-punctuation">-la</span><span class="alto-punctuation">)</span>
+<span class="alto-variable">OUTPUT</span><span class="alto-operator">=</span><span class="alto-punctuation">$(</span>ls -la<span class="alto-punctuation">)</span>
 <span class="alto-variable">OUTPUT</span><span class="alto-operator">=</span><span class="alto-punctuation">`</span><span class="alto-function">pwd</span><span class="alto-punctuation">`</span>
 
 <span class="alto-comment"># Arithmetic</span>
@@ -59,27 +59,27 @@
 <span class="alto-variable">result</span><span class="alto-operator">=</span><span class="alto-variable">$</span><span class="alto-punctuation">[</span><span class="alto-number">10</span> <span class="alto-operator">+</span> <span class="alto-number">20</span><span class="alto-punctuation">]</span>
 
 <span class="alto-comment"># Conditionals</span>
-<span class="alto-keyword">if</span> <span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-f</span> <span class="alto-punctuation">file</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span><span class="alto-operator">;</span> <span class="alto-keyword">then</span>
+<span class="alto-keyword">if</span> <span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-f</span> file <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span><span class="alto-operator">;</span> <span class="alto-keyword">then</span>
     <span class="alto-function">echo</span> <span class="alto-string">&quot;file exists&quot;</span>
-<span class="alto-keyword">elif</span> <span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-d</span> <span class="alto-punctuation">dir</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span><span class="alto-operator">;</span> <span class="alto-keyword">then</span>
+<span class="alto-keyword">elif</span> <span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-d</span> dir <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span><span class="alto-operator">;</span> <span class="alto-keyword">then</span>
     <span class="alto-function">echo</span> <span class="alto-string">&quot;directory exists&quot;</span>
 <span class="alto-keyword">else</span>
     <span class="alto-function">echo</span> <span class="alto-string">&quot;nothing&quot;</span>
 <span class="alto-keyword">fi</span>
 
-<span class="alto-punctuation">[</span> <span class="alto-keyword">-e</span> <span class="alto-punctuation">file</span> <span class="alto-punctuation">]</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;exists&quot;</span>
+<span class="alto-punctuation">[</span> <span class="alto-keyword">-e</span> file <span class="alto-punctuation">]</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;exists&quot;</span>
 <span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-variable">$VAR</span> <span class="alto-operator">=</span><span class="alto-operator">=</span> <span class="alto-string">&quot;value&quot;</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span> <span class="alto-operator">|</span><span class="alto-operator">|</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;not equal&quot;</span>
-<span class="alto-function">test</span> <span class="alto-punctuation">-n</span> <span class="alto-string">&quot;</span><span class="alto-variable">$VAR</span><span class="alto-string">&quot;</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;not empty&quot;</span>
+<span class="alto-function">test</span> -n <span class="alto-string">&quot;</span><span class="alto-variable">$VAR</span><span class="alto-string">&quot;</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;not empty&quot;</span>
 
 <span class="alto-comment"># Case statements</span>
 <span class="alto-keyword">case</span> <span class="alto-variable">$VAR</span> <span class="alto-keyword">in</span>
-    <span class="alto-punctuation">pattern1</span><span class="alto-punctuation">)</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;match1&quot;</span> <span class="alto-operator">;</span><span class="alto-operator">;</span>
-    <span class="alto-punctuation">pattern2</span><span class="alto-operator">|</span><span class="alto-punctuation">pattern3</span><span class="alto-punctuation">)</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;match2or3&quot;</span> <span class="alto-operator">;</span><span class="alto-operator">;</span>
+    pattern1<span class="alto-punctuation">)</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;match1&quot;</span> <span class="alto-operator">;</span><span class="alto-operator">;</span>
+    pattern2<span class="alto-operator">|</span>pattern3<span class="alto-punctuation">)</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;match2or3&quot;</span> <span class="alto-operator">;</span><span class="alto-operator">;</span>
     <span class="alto-operator">*</span><span class="alto-punctuation">)</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;default&quot;</span> <span class="alto-operator">;</span><span class="alto-operator">;</span>
 <span class="alto-keyword">esac</span>
 
 <span class="alto-comment"># Loops</span>
-<span class="alto-keyword">for</span> <span class="alto-punctuation">i</span> <span class="alto-keyword">in</span> <span class="alto-number">1</span> <span class="alto-number">2</span> <span class="alto-number">3</span><span class="alto-operator">;</span> <span class="alto-keyword">do</span>
+<span class="alto-keyword">for</span> i <span class="alto-keyword">in</span> <span class="alto-number">1</span> <span class="alto-number">2</span> <span class="alto-number">3</span><span class="alto-operator">;</span> <span class="alto-keyword">do</span>
     <span class="alto-function">echo</span> <span class="alto-variable">$i</span>
 <span class="alto-keyword">done</span>
 
@@ -87,9 +87,9 @@
     <span class="alto-function">echo</span> <span class="alto-variable">$i</span>
 <span class="alto-keyword">done</span>
 
-<span class="alto-keyword">while</span> <span class="alto-function">read</span> <span class="alto-punctuation">line</span><span class="alto-operator">;</span> <span class="alto-keyword">do</span>
+<span class="alto-keyword">while</span> <span class="alto-function">read</span> line<span class="alto-operator">;</span> <span class="alto-keyword">do</span>
     <span class="alto-function">echo</span> <span class="alto-string">&quot;</span><span class="alto-variable">$line</span><span class="alto-string">&quot;</span>
-<span class="alto-keyword">done</span> <span class="alto-operator">&lt;</span> <span class="alto-punctuation">file</span>
+<span class="alto-keyword">done</span> <span class="alto-operator">&lt;</span> file
 
 <span class="alto-keyword">until</span> <span class="alto-punctuation">[</span> <span class="alto-variable">$i</span> <span class="alto-keyword">-eq</span> <span class="alto-number">10</span> <span class="alto-punctuation">]</span><span class="alto-operator">;</span> <span class="alto-keyword">do</span>
     <span class="alto-punctuation">((</span><span class="alto-variable">i</span><span class="alto-operator">+</span><span class="alto-operator">+</span><span class="alto-punctuation">))</span>
@@ -107,77 +107,77 @@
 <span class="alto-punctuation">}</span>
 
 <span class="alto-comment"># Redirections</span>
-<span class="alto-function">echo</span> <span class="alto-string">&quot;text&quot;</span> <span class="alto-operator">&gt;</span> <span class="alto-punctuation">file</span>
-<span class="alto-function">echo</span> <span class="alto-string">&quot;text&quot;</span> <span class="alto-operator">&gt;</span><span class="alto-operator">&gt;</span> <span class="alto-punctuation">file</span>
-<span class="alto-function">echo</span> <span class="alto-string">&quot;text&quot;</span> <span class="alto-number">2</span><span class="alto-operator">&gt;</span> <span class="alto-punctuation">errors</span>
-<span class="alto-function">echo</span> <span class="alto-string">&quot;text&quot;</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&gt;</span> <span class="alto-punctuation">all</span>
-<span class="alto-function">command</span> <span class="alto-operator">&lt;</span> <span class="alto-punctuation">input</span>
+<span class="alto-function">echo</span> <span class="alto-string">&quot;text&quot;</span> <span class="alto-operator">&gt;</span> file
+<span class="alto-function">echo</span> <span class="alto-string">&quot;text&quot;</span> <span class="alto-operator">&gt;</span><span class="alto-operator">&gt;</span> file
+<span class="alto-function">echo</span> <span class="alto-string">&quot;text&quot;</span> <span class="alto-number">2</span><span class="alto-operator">&gt;</span> errors
+<span class="alto-function">echo</span> <span class="alto-string">&quot;text&quot;</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&gt;</span> all
+<span class="alto-function">command</span> <span class="alto-operator">&lt;</span> input
 <span class="alto-function">command</span> <span class="alto-number">2</span><span class="alto-operator">&gt;</span><span class="alto-operator">&amp;</span><span class="alto-number">1</span>
-<span class="alto-function">command</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&gt;</span> <span class="alto-punctuation">/dev/null</span>
-<span class="alto-function">exec</span> <span class="alto-number">3</span><span class="alto-operator">&lt;</span> <span class="alto-punctuation">file</span>
-<span class="alto-function">exec</span> <span class="alto-number">4</span><span class="alto-operator">&gt;</span> <span class="alto-punctuation">file</span>
+<span class="alto-function">command</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&gt;</span> /dev/null
+<span class="alto-function">exec</span> <span class="alto-number">3</span><span class="alto-operator">&lt;</span> file
+<span class="alto-function">exec</span> <span class="alto-number">4</span><span class="alto-operator">&gt;</span> file
 <span class="alto-function">echo</span> <span class="alto-string">&quot;text&quot;</span> <span class="alto-operator">&gt;</span><span class="alto-operator">&amp;</span><span class="alto-number">3</span>
 
 <span class="alto-comment"># Pipes</span>
-<span class="alto-punctuation">command1</span> <span class="alto-operator">|</span> <span class="alto-punctuation">command2</span> <span class="alto-operator">|</span> <span class="alto-punctuation">command3</span>
-<span class="alto-punctuation">command1</span> <span class="alto-operator">|</span><span class="alto-operator">&amp;</span> <span class="alto-punctuation">command2</span>
+command1 <span class="alto-operator">|</span> command2 <span class="alto-operator">|</span> command3
+command1 <span class="alto-operator">|</span><span class="alto-operator">&amp;</span> command2
 
 <span class="alto-comment"># Background and job control</span>
 <span class="alto-function">command</span> <span class="alto-operator">&amp;</span>
-<span class="alto-punctuation">command1</span> <span class="alto-operator">&amp;</span> <span class="alto-punctuation">command2</span>
+command1 <span class="alto-operator">&amp;</span> command2
 <span class="alto-function">wait</span> <span class="alto-variable">$!</span>
 
 <span class="alto-comment"># Process substitution</span>
-<span class="alto-punctuation">diff</span> <span class="alto-operator">&lt;</span><span class="alto-punctuation">(</span><span class="alto-punctuation">ls</span> <span class="alto-punctuation">dir1</span><span class="alto-punctuation">)</span> <span class="alto-operator">&lt;</span><span class="alto-punctuation">(</span><span class="alto-punctuation">ls</span> <span class="alto-punctuation">dir2</span><span class="alto-punctuation">)</span>
-<span class="alto-function">command</span> <span class="alto-operator">&gt;</span><span class="alto-punctuation">(</span><span class="alto-punctuation">tee</span> <span class="alto-punctuation">file</span><span class="alto-punctuation">)</span>
+diff <span class="alto-operator">&lt;</span><span class="alto-punctuation">(</span>ls dir1<span class="alto-punctuation">)</span> <span class="alto-operator">&lt;</span><span class="alto-punctuation">(</span>ls dir2<span class="alto-punctuation">)</span>
+<span class="alto-function">command</span> <span class="alto-operator">&gt;</span><span class="alto-punctuation">(</span>tee file<span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># Subshells and command grouping</span>
-<span class="alto-punctuation">(</span><span class="alto-function">cd</span> <span class="alto-punctuation">/tmp</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> <span class="alto-function">pwd</span><span class="alto-punctuation">)</span>
+<span class="alto-punctuation">(</span><span class="alto-function">cd</span> /tmp <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> <span class="alto-function">pwd</span><span class="alto-punctuation">)</span>
 <span class="alto-punctuation">{</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;group&quot;</span><span class="alto-operator">;</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;commands&quot;</span><span class="alto-operator">;</span> <span class="alto-punctuation">}</span>
 
 <span class="alto-comment"># Here documents</span>
-<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;</span> <span class="alto-keyword">EOF</span>
+cat <span class="alto-operator">&lt;&lt;</span> <span class="alto-keyword">EOF</span>
 <span class="alto-string">This is a heredoc</span>
 <span class="alto-string">With $VAR expansion</span>
 <span class="alto-keyword">EOF</span>
 
-<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;</span> <span class="alto-string">&#039;</span><span class="alto-keyword">EOF</span><span class="alto-string">&#039;</span>
+cat <span class="alto-operator">&lt;&lt;</span> <span class="alto-string">&#039;</span><span class="alto-keyword">EOF</span><span class="alto-string">&#039;</span>
 <span class="alto-string">This is a heredoc</span>
 <span class="alto-string">Without $VAR expansion</span>
 <span class="alto-keyword">EOF</span>
 
-<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;-</span><span class="alto-keyword">EOF</span>
+cat <span class="alto-operator">&lt;&lt;-</span><span class="alto-keyword">EOF</span>
 <span class="alto-string">	Indented heredoc</span>
 <span class="alto-string">	tabs removed</span>
 <span class="alto-keyword">EOF</span>
 
 <span class="alto-comment"># Here strings</span>
-<span class="alto-punctuation">cat</span> <span class="alto-operator">&lt;&lt;&lt;</span> <span class="alto-string">&quot;here string with </span><span class="alto-variable">$VAR</span><span class="alto-string">&quot;</span>
+cat <span class="alto-operator">&lt;&lt;&lt;</span> <span class="alto-string">&quot;here string with </span><span class="alto-variable">$VAR</span><span class="alto-string">&quot;</span>
 
 <span class="alto-comment"># Brace expansion</span>
-<span class="alto-function">echo</span> <span class="alto-punctuation">{</span><span class="alto-punctuation">1..10</span><span class="alto-punctuation">}</span>
-<span class="alto-function">echo</span> <span class="alto-punctuation">{</span><span class="alto-punctuation">a..z</span><span class="alto-punctuation">}</span>
-<span class="alto-function">echo</span> <span class="alto-punctuation">{</span><span class="alto-punctuation">1..10..2</span><span class="alto-punctuation">}</span>
-<span class="alto-function">echo</span> <span class="alto-punctuation">file</span><span class="alto-punctuation">{</span><span class="alto-punctuation">.txt,.log,.bak</span><span class="alto-punctuation">}</span>
+<span class="alto-function">echo</span> <span class="alto-punctuation">{</span>1..10<span class="alto-punctuation">}</span>
+<span class="alto-function">echo</span> <span class="alto-punctuation">{</span>a..z<span class="alto-punctuation">}</span>
+<span class="alto-function">echo</span> <span class="alto-punctuation">{</span>1..10..2<span class="alto-punctuation">}</span>
+<span class="alto-function">echo</span> file<span class="alto-punctuation">{</span>.txt,.log,.bak<span class="alto-punctuation">}</span>
 
 <span class="alto-comment"># Globbing and pathname expansion</span>
-<span class="alto-operator">*</span><span class="alto-punctuation">.txt</span>
-<span class="alto-operator">*</span><span class="alto-operator">*</span><span class="alto-operator">/</span><span class="alto-operator">*</span><span class="alto-punctuation">.sh</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">abc</span><span class="alto-punctuation">]</span><span class="alto-operator">*</span>
-<span class="alto-punctuation">[</span><span class="alto-operator">!</span><span class="alto-punctuation">abc</span><span class="alto-punctuation">]</span><span class="alto-operator">*</span>
-<span class="alto-operator">?</span><span class="alto-punctuation">(</span><span class="alto-punctuation">pattern</span><span class="alto-punctuation">)</span>
-<span class="alto-operator">*</span><span class="alto-punctuation">(</span><span class="alto-punctuation">pattern</span><span class="alto-punctuation">)</span>
-<span class="alto-operator">+</span><span class="alto-punctuation">(</span><span class="alto-punctuation">pattern</span><span class="alto-punctuation">)</span>
-<span class="alto-punctuation">@</span><span class="alto-punctuation">(</span><span class="alto-punctuation">pattern</span><span class="alto-punctuation">)</span>
-<span class="alto-operator">!</span><span class="alto-punctuation">(</span><span class="alto-punctuation">pattern</span><span class="alto-punctuation">)</span>
+<span class="alto-operator">*</span>.txt
+<span class="alto-operator">*</span><span class="alto-operator">*</span><span class="alto-operator">/</span><span class="alto-operator">*</span>.sh
+<span class="alto-punctuation">[</span>abc<span class="alto-punctuation">]</span><span class="alto-operator">*</span>
+<span class="alto-punctuation">[</span><span class="alto-operator">!</span>abc<span class="alto-punctuation">]</span><span class="alto-operator">*</span>
+<span class="alto-operator">?</span><span class="alto-punctuation">(</span>pattern<span class="alto-punctuation">)</span>
+<span class="alto-operator">*</span><span class="alto-punctuation">(</span>pattern<span class="alto-punctuation">)</span>
+<span class="alto-operator">+</span><span class="alto-punctuation">(</span>pattern<span class="alto-punctuation">)</span>
+<span class="alto-punctuation">@</span><span class="alto-punctuation">(</span>pattern<span class="alto-punctuation">)</span>
+<span class="alto-operator">!</span><span class="alto-punctuation">(</span>pattern<span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># Quoting and escaping</span>
 <span class="alto-string">&quot;double quotes&quot;</span>
 <span class="alto-string">&#039;single quotes&#039;</span>
-<span class="alto-punctuation">`</span><span class="alto-punctuation">backticks</span><span class="alto-punctuation">`</span>
+<span class="alto-punctuation">`</span>backticks<span class="alto-punctuation">`</span>
 <span class="alto-punctuation">$(</span><span class="alto-function">command</span><span class="alto-punctuation">)</span>
 <span class="alto-punctuation">$((</span><span class="alto-variable">math</span><span class="alto-punctuation">))</span>
-<span class="alto-string">\$</span><span class="alto-punctuation">escaped</span>
+<span class="alto-string">\$</span>escaped
 
 <span class="alto-comment"># Special parameters</span>
 <span class="alto-variable">$0</span> <span class="alto-variable">$1</span> <span class="alto-variable">$2</span> <span class="alto-variable">$@</span> <span class="alto-variable">$*</span> <span class="alto-variable">$#</span> <span class="alto-variable">$?</span> <span class="alto-variable">$$</span> <span class="alto-variable">$!</span> <span class="alto-variable">$-</span> <span class="alto-variable">$_</span>
@@ -185,103 +185,103 @@
 <span class="alto-comment"># Builtin commands</span>
 <span class="alto-function">echo</span> <span class="alto-string">&quot;text&quot;</span>
 <span class="alto-function">printf</span> <span class="alto-string">&quot;%s\n&quot;</span> <span class="alto-string">&quot;text&quot;</span>
-<span class="alto-function">read</span> <span class="alto-punctuation">var</span>
-<span class="alto-function">cd</span> <span class="alto-punctuation">/path</span>
+<span class="alto-function">read</span> var
+<span class="alto-function">cd</span> /path
 <span class="alto-function">pwd</span>
 <span class="alto-function">exit</span> <span class="alto-number">0</span>
 <span class="alto-keyword">return</span> <span class="alto-number">1</span>
-<span class="alto-function">source</span> <span class="alto-punctuation">file</span>
-<span class="alto-punctuation">.</span> <span class="alto-punctuation">file</span>
+<span class="alto-function">source</span> file
+<span class="alto-punctuation">.</span> file
 <span class="alto-function">eval</span> <span class="alto-string">&quot;command&quot;</span>
 <span class="alto-function">exec</span> <span class="alto-function">command</span>
-<span class="alto-keyword">export</span> <span class="alto-variable">VAR</span><span class="alto-operator">=</span><span class="alto-punctuation">value</span>
-<span class="alto-keyword">declare</span> <span class="alto-punctuation">-i</span> <span class="alto-variable">INT</span><span class="alto-operator">=</span><span class="alto-number">5</span>
-<span class="alto-keyword">local</span> <span class="alto-variable">var</span><span class="alto-operator">=</span><span class="alto-punctuation">value</span>
-<span class="alto-keyword">readonly</span> <span class="alto-variable">CONST</span><span class="alto-operator">=</span><span class="alto-punctuation">value</span>
-<span class="alto-function">unset</span> <span class="alto-punctuation">VAR</span>
+<span class="alto-keyword">export</span> <span class="alto-variable">VAR</span><span class="alto-operator">=</span>value
+<span class="alto-keyword">declare</span> -i <span class="alto-variable">INT</span><span class="alto-operator">=</span><span class="alto-number">5</span>
+<span class="alto-keyword">local</span> <span class="alto-variable">var</span><span class="alto-operator">=</span>value
+<span class="alto-keyword">readonly</span> <span class="alto-variable">CONST</span><span class="alto-operator">=</span>value
+<span class="alto-function">unset</span> VAR
 <span class="alto-function">shift</span>
-<span class="alto-function">set</span> <span class="alto-operator">-</span><span class="alto-operator">-</span> <span class="alto-punctuation">arg1</span> <span class="alto-punctuation">arg2</span>
-<span class="alto-function">trap</span> <span class="alto-string">&quot;command&quot;</span> <span class="alto-punctuation">SIGINT</span>
-<span class="alto-function">ulimit</span> <span class="alto-punctuation">-n</span> <span class="alto-number">1024</span>
+<span class="alto-function">set</span> <span class="alto-operator">-</span><span class="alto-operator">-</span> arg1 arg2
+<span class="alto-function">trap</span> <span class="alto-string">&quot;command&quot;</span> SIGINT
+<span class="alto-function">ulimit</span> -n <span class="alto-number">1024</span>
 <span class="alto-function">umask</span> <span class="alto-number">022</span>
 <span class="alto-function">alias</span> <span class="alto-variable">ll</span><span class="alto-operator">=</span><span class="alto-string">&#039;ls -la&#039;</span>
-<span class="alto-function">unalias</span> <span class="alto-punctuation">ll</span>
+<span class="alto-function">unalias</span> ll
 <span class="alto-function">type</span> <span class="alto-function">command</span>
-<span class="alto-function">command</span> <span class="alto-punctuation">-v</span> <span class="alto-punctuation">cmd</span>
+<span class="alto-function">command</span> -v cmd
 <span class="alto-function">builtin</span> <span class="alto-function">cd</span>
-<span class="alto-function">enable</span> <span class="alto-punctuation">-n</span> <span class="alto-function">cd</span>
+<span class="alto-function">enable</span> -n <span class="alto-function">cd</span>
 <span class="alto-function">help</span> <span class="alto-function">command</span>
 <span class="alto-function">let</span> <span class="alto-string">&quot;i++&quot;</span>
-<span class="alto-function">mapfile</span> <span class="alto-punctuation">-t</span> <span class="alto-punctuation">ARRAY</span> <span class="alto-operator">&lt;</span> <span class="alto-punctuation">file</span>
-<span class="alto-function">readarray</span> <span class="alto-punctuation">-t</span> <span class="alto-punctuation">ARRAY</span> <span class="alto-operator">&lt;</span> <span class="alto-punctuation">file</span>
-<span class="alto-function">complete</span> <span class="alto-punctuation">-F</span> <span class="alto-punctuation">func</span> <span class="alto-punctuation">cmd</span>
+<span class="alto-function">mapfile</span> -t ARRAY <span class="alto-operator">&lt;</span> file
+<span class="alto-function">readarray</span> -t ARRAY <span class="alto-operator">&lt;</span> file
+<span class="alto-function">complete</span> -F func cmd
 
 <span class="alto-comment"># Test operators</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-e</span> <span class="alto-punctuation">file</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># exists</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-f</span> <span class="alto-punctuation">file</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># regular file</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-d</span> <span class="alto-punctuation">dir</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>   <span class="alto-comment"># directory</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-L</span> <span class="alto-punctuation">link</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># symlink</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-r</span> <span class="alto-punctuation">file</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># readable</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-w</span> <span class="alto-punctuation">file</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># writable</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-x</span> <span class="alto-punctuation">file</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># executable</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-s</span> <span class="alto-punctuation">file</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># non-empty</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-n</span> <span class="alto-punctuation">str</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>   <span class="alto-comment"># not empty string</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-z</span> <span class="alto-punctuation">str</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>   <span class="alto-comment"># empty string</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">str1</span> <span class="alto-operator">=</span><span class="alto-operator">=</span> <span class="alto-punctuation">str2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">str1</span> <span class="alto-operator">!</span><span class="alto-operator">=</span> <span class="alto-punctuation">str2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">str1</span> <span class="alto-operator">&lt;</span> <span class="alto-punctuation">str2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">str1</span> <span class="alto-operator">&gt;</span> <span class="alto-punctuation">str2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">num1</span> <span class="alto-keyword">-eq</span> <span class="alto-punctuation">num2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">num1</span> <span class="alto-keyword">-ne</span> <span class="alto-punctuation">num2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">num1</span> <span class="alto-keyword">-lt</span> <span class="alto-punctuation">num2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">num1</span> <span class="alto-keyword">-le</span> <span class="alto-punctuation">num2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">num1</span> <span class="alto-keyword">-gt</span> <span class="alto-punctuation">num2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">num1</span> <span class="alto-keyword">-ge</span> <span class="alto-punctuation">num2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">expr1</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> <span class="alto-punctuation">expr2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">expr1</span> <span class="alto-operator">|</span><span class="alto-operator">|</span> <span class="alto-punctuation">expr2</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-operator">!</span> <span class="alto-punctuation">expr</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
-<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-punctuation">str</span> <span class="alto-operator">=</span><span class="alto-punctuation">~</span> <span class="alto-punctuation">regex</span> <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-e</span> file <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># exists</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-f</span> file <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># regular file</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-d</span> dir <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>   <span class="alto-comment"># directory</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-L</span> link <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># symlink</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-r</span> file <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># readable</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-w</span> file <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># writable</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-x</span> file <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># executable</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-s</span> file <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>  <span class="alto-comment"># non-empty</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-n</span> str <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>   <span class="alto-comment"># not empty string</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-keyword">-z</span> str <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>   <span class="alto-comment"># empty string</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> str1 <span class="alto-operator">=</span><span class="alto-operator">=</span> str2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> str1 <span class="alto-operator">!</span><span class="alto-operator">=</span> str2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> str1 <span class="alto-operator">&lt;</span> str2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> str1 <span class="alto-operator">&gt;</span> str2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> num1 <span class="alto-keyword">-eq</span> num2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> num1 <span class="alto-keyword">-ne</span> num2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> num1 <span class="alto-keyword">-lt</span> num2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> num1 <span class="alto-keyword">-le</span> num2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> num1 <span class="alto-keyword">-gt</span> num2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> num1 <span class="alto-keyword">-ge</span> num2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> expr1 <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> expr2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> expr1 <span class="alto-operator">|</span><span class="alto-operator">|</span> expr2 <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> <span class="alto-operator">!</span> expr <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
+<span class="alto-punctuation">[</span><span class="alto-punctuation">[</span> str <span class="alto-operator">=</span><span class="alto-punctuation">~</span> regex <span class="alto-punctuation">]</span><span class="alto-punctuation">]</span>
 
 <span class="alto-comment"># Extended patterns</span>
-<span class="alto-function">shopt</span> <span class="alto-punctuation">-s</span> <span class="alto-punctuation">extglob</span>
-<span class="alto-operator">?</span><span class="alto-punctuation">(</span><span class="alto-punctuation">pattern</span><span class="alto-punctuation">)</span>
-<span class="alto-operator">*</span><span class="alto-punctuation">(</span><span class="alto-punctuation">pattern</span><span class="alto-punctuation">)</span>
-<span class="alto-operator">+</span><span class="alto-punctuation">(</span><span class="alto-punctuation">pattern</span><span class="alto-punctuation">)</span>
-<span class="alto-punctuation">@</span><span class="alto-punctuation">(</span><span class="alto-punctuation">pattern</span><span class="alto-punctuation">)</span>
-<span class="alto-operator">!</span><span class="alto-punctuation">(</span><span class="alto-punctuation">pattern</span><span class="alto-punctuation">)</span>
+<span class="alto-function">shopt</span> -s extglob
+<span class="alto-operator">?</span><span class="alto-punctuation">(</span>pattern<span class="alto-punctuation">)</span>
+<span class="alto-operator">*</span><span class="alto-punctuation">(</span>pattern<span class="alto-punctuation">)</span>
+<span class="alto-operator">+</span><span class="alto-punctuation">(</span>pattern<span class="alto-punctuation">)</span>
+<span class="alto-punctuation">@</span><span class="alto-punctuation">(</span>pattern<span class="alto-punctuation">)</span>
+<span class="alto-operator">!</span><span class="alto-punctuation">(</span>pattern<span class="alto-punctuation">)</span>
 
 <span class="alto-comment"># Arrays</span>
-<span class="alto-punctuation">ARRAY</span><span class="alto-punctuation">[</span><span class="alto-number">0</span><span class="alto-punctuation">]</span><span class="alto-operator">=</span><span class="alto-string">&quot;first&quot;</span>
-<span class="alto-punctuation">ARRAY</span><span class="alto-punctuation">[</span><span class="alto-number">1</span><span class="alto-punctuation">]</span><span class="alto-operator">=</span><span class="alto-string">&quot;second&quot;</span>
+ARRAY<span class="alto-punctuation">[</span><span class="alto-number">0</span><span class="alto-punctuation">]</span><span class="alto-operator">=</span><span class="alto-string">&quot;first&quot;</span>
+ARRAY<span class="alto-punctuation">[</span><span class="alto-number">1</span><span class="alto-punctuation">]</span><span class="alto-operator">=</span><span class="alto-string">&quot;second&quot;</span>
 <span class="alto-function">echo</span> <span class="alto-variable">${ARRAY[0]}</span>
 <span class="alto-function">echo</span> <span class="alto-variable">${ARRAY[@]}</span>
 <span class="alto-function">echo</span> <span class="alto-variable">${ARRAY[*]}</span>
 <span class="alto-function">echo</span> <span class="alto-variable">${#ARRAY[@]}</span>
 <span class="alto-function">echo</span> <span class="alto-variable">${!ARRAY[@]}</span>
-<span class="alto-function">unset</span> <span class="alto-punctuation">ARRAY</span><span class="alto-punctuation">[</span><span class="alto-number">1</span><span class="alto-punctuation">]</span>
+<span class="alto-function">unset</span> ARRAY<span class="alto-punctuation">[</span><span class="alto-number">1</span><span class="alto-punctuation">]</span>
 
 <span class="alto-comment"># Associative arrays</span>
-<span class="alto-keyword">declare</span> <span class="alto-punctuation">-A</span> <span class="alto-punctuation">ASSOC</span>
-<span class="alto-punctuation">ASSOC</span><span class="alto-punctuation">[</span><span class="alto-punctuation">key</span><span class="alto-punctuation">]</span><span class="alto-operator">=</span><span class="alto-string">&quot;value&quot;</span>
+<span class="alto-keyword">declare</span> -A ASSOC
+ASSOC<span class="alto-punctuation">[</span>key<span class="alto-punctuation">]</span><span class="alto-operator">=</span><span class="alto-string">&quot;value&quot;</span>
 <span class="alto-function">echo</span> <span class="alto-variable">${ASSOC[key]}</span>
 <span class="alto-function">echo</span> <span class="alto-variable">${!ASSOC[@]}</span>
 
 <span class="alto-comment"># Coprocesses</span>
-<span class="alto-keyword">coproc</span> <span class="alto-punctuation">COPROC</span> <span class="alto-punctuation">{</span> <span class="alto-function">command</span><span class="alto-operator">;</span> <span class="alto-punctuation">}</span>
+<span class="alto-keyword">coproc</span> COPROC <span class="alto-punctuation">{</span> <span class="alto-function">command</span><span class="alto-operator">;</span> <span class="alto-punctuation">}</span>
 <span class="alto-function">echo</span> <span class="alto-string">&quot;input&quot;</span> <span class="alto-operator">&gt;</span><span class="alto-operator">&amp;</span><span class="alto-variable">${COPROC[1]}</span>
-<span class="alto-function">read</span> <span class="alto-punctuation">output</span> <span class="alto-operator">&lt;</span><span class="alto-operator">&amp;</span><span class="alto-variable">${COPROC[0]}</span>
+<span class="alto-function">read</span> output <span class="alto-operator">&lt;</span><span class="alto-operator">&amp;</span><span class="alto-variable">${COPROC[0]}</span>
 
 <span class="alto-comment"># Select menu</span>
-<span class="alto-keyword">select</span> <span class="alto-punctuation">item</span> <span class="alto-keyword">in</span> <span class="alto-punctuation">opt1</span> <span class="alto-punctuation">opt2</span> <span class="alto-punctuation">opt3</span><span class="alto-operator">;</span> <span class="alto-keyword">do</span>
+<span class="alto-keyword">select</span> item <span class="alto-keyword">in</span> opt1 opt2 opt3<span class="alto-operator">;</span> <span class="alto-keyword">do</span>
     <span class="alto-function">echo</span> <span class="alto-string">&quot;Selected: </span><span class="alto-variable">$item</span><span class="alto-string">&quot;</span>
     <span class="alto-keyword">break</span>
 <span class="alto-keyword">done</span>
 
 <span class="alto-comment"># Error handling</span>
-<span class="alto-function">set</span> <span class="alto-punctuation">-e</span>  <span class="alto-comment"># exit on error</span>
-<span class="alto-function">set</span> <span class="alto-punctuation">-u</span>  <span class="alto-comment"># exit on undefined variable</span>
-<span class="alto-function">set</span> <span class="alto-punctuation">-o</span> <span class="alto-punctuation">pipefail</span>  <span class="alto-comment"># pipe fails if any command fails</span>
-<span class="alto-function">set</span> <span class="alto-punctuation">-x</span>  <span class="alto-comment"># print commands</span>
+<span class="alto-function">set</span> -e  <span class="alto-comment"># exit on error</span>
+<span class="alto-function">set</span> -u  <span class="alto-comment"># exit on undefined variable</span>
+<span class="alto-function">set</span> -o pipefail  <span class="alto-comment"># pipe fails if any command fails</span>
+<span class="alto-function">set</span> -x  <span class="alto-comment"># print commands</span>
 
 <span class="alto-comment"># Parameter expansion edge cases</span>
 <span class="alto-variable">${VAR:0:5}</span>  <span class="alto-comment"># substring</span>
@@ -292,8 +292,8 @@
 
 <span class="alto-comment"># Complex command substitution</span>
 <span class="alto-variable">result</span><span class="alto-operator">=</span><span class="alto-punctuation">$(</span>
-    <span class="alto-punctuation">multi</span>
-    <span class="alto-punctuation">line</span>
+    multi
+    line
     <span class="alto-function">command</span>
 <span class="alto-punctuation">)</span>
 
@@ -303,7 +303,7 @@
 <span class="alto-function">echo</span> <span class="alto-string">$&#039;ansi\nescapes\twork&#039;</span>
 
 <span class="alto-comment"># Exit codes and pipelines</span>
-<span class="alto-punctuation">command1</span> <span class="alto-operator">|</span><span class="alto-operator">|</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;failed&quot;</span>
-<span class="alto-punctuation">command1</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> <span class="alto-punctuation">command2</span> <span class="alto-operator">|</span><span class="alto-operator">|</span> <span class="alto-punctuation">command3</span>
-<span class="alto-punctuation">{</span> <span class="alto-punctuation">command1</span> <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> <span class="alto-punctuation">command2</span><span class="alto-operator">;</span> <span class="alto-punctuation">}</span> <span class="alto-operator">|</span><span class="alto-operator">|</span> <span class="alto-punctuation">command3</span>
+command1 <span class="alto-operator">|</span><span class="alto-operator">|</span> <span class="alto-function">echo</span> <span class="alto-string">&quot;failed&quot;</span>
+command1 <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> command2 <span class="alto-operator">|</span><span class="alto-operator">|</span> command3
+<span class="alto-punctuation">{</span> command1 <span class="alto-operator">&amp;</span><span class="alto-operator">&amp;</span> command2<span class="alto-operator">;</span> <span class="alto-punctuation">}</span> <span class="alto-operator">|</span><span class="alto-operator">|</span> command3
 </code></pre>

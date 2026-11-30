@@ -58,7 +58,7 @@ final class AltoThemeTest extends ThemeTestCase
             'tag-name' => 'keyword',
             'tag-attribute-name' => 'variable',
             'tag-attribute-value' => 'string',
-            'markup-text' => 'punctuation',
+            'markup-text' => '',
             'section-name' => 'type',
             'diff-added' => 'string',
             'diff-removed' => 'constant',

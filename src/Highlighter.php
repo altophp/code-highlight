@@ -200,8 +200,8 @@ final class Highlighter implements HighlighterInterface
                     $scopeValue = $token->getScope()->value;
                     $cssClass = $cssClasses[$scopeValue] ?? 'alto-default';
 
-                    // Skip whitespace scope wrapping to keep HTML cleaner
-                    if (Scope::Whitespace === $token->getScope()) {
+                    // Whitespace and scopes without a class stay unwrapped
+                    if ('' === $cssClass || Scope::Whitespace === $token->getScope()) {
                         $html .= $text;
                     } else {
                         $html .= sprintf('<span class="%s">%s</span>', $cssClass, $text);

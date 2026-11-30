@@ -101,7 +101,7 @@ final class SolarTheme implements ThemeInterface
             [Scope::TagName, 'keyword'],
             [Scope::TagAttributeName, 'variable'],
             [Scope::TagAttributeValue, 'string'],
-            [Scope::MarkupText, 'punctuation'],
+            [Scope::MarkupText, ''],
             [Scope::SectionName, 'type'],
             [Scope::DiffAdded, 'string'],
             [Scope::DiffRemoved, 'constant'],
