@@ -155,12 +155,10 @@ class HtmlLanguage implements EmbeddedLanguageCapable
                         continue;
                     }
 
-                    // Parse attribute name
-                    $attrName = '';
-                    while ($position < $length && preg_match('/[a-zA-Z0-9:_-]/', $code[$position])) {
-                        $attrName .= $code[$position];
-                        ++$position;
-                    }
+                    // Parse attribute name: any character but whitespace, quotes, "/", "=" and ">",
+                    // as in @click.prevent, :class, x-on:submit or v-bind.sync
+                    $attrName = 1 === preg_match('/\G[^\s"\'\/=>]+/', $code, $nameMatch, 0, $position) ? $nameMatch[0] : '';
+                    $position += strlen($attrName);
 
                     if ('' !== $attrName) {
                         $stream->add($attrName, Scope::TagAttributeName);
@@ -206,7 +204,19 @@ class HtmlLanguage implements EmbeddedLanguageCapable
                             if (null !== $currentAttribute) {
                                 $attributes[$currentAttribute] = trim($value, "'\"");
                             }
+                        } elseif (1 === preg_match('/\G[^\s"\'=<>`]+/', $code, $valueMatch, 0, $position)) {
+                            // Unquoted value: type=text
+                            $stream->add($valueMatch[0], Scope::TagAttributeValue);
+                            $position += strlen($valueMatch[0]);
+
+                            if (null !== $currentAttribute) {
+                                $attributes[$currentAttribute] = $valueMatch[0];
+                            }
                         }
+                    } elseif ('' === $attrName && $position < $length && '>' !== $code[$position]) {
+                        // A stray quote or "=": emit it so that the loop always advances.
+                        $stream->add($code[$position], Scope::Punctuation);
+                        ++$position;
                     }
                 }
 
@@ -274,48 +284,41 @@ class HtmlLanguage implements EmbeddedLanguageCapable
         return null;
     }
 
+    /**
+     * Returns the raw text of a <script> or <style> element up to its closing tag.
+     *
+     * As in the HTML tokenizer, the element ends at the first "</tag" followed by whitespace,
+     * "/" or ">", even inside a string or a comment of the embedded language. SVG and XML
+     * hosts skip CDATA sections, which protect that sequence there.
+     */
     private function extractEmbeddedContent(string $code, int &$position, string $tagName): string
     {
         $length = strlen($code);
         $closingSequence = '</' . $tagName;
+        $closingLength = strlen($closingSequence);
+        $skipCdata = 'html' !== $this->getIdentifier();
         $currentPos = $position;
 
-        while ($currentPos < $length) {
-            if (0 === strcasecmp(substr($code, $currentPos, strlen($closingSequence)), $closingSequence)) {
-                $isInsideString = false;
-                $quoteChar = null;
-                $tempPos = $position;
-                while ($tempPos < $currentPos) {
-                    $char = $code[$tempPos];
-                    if (!$isInsideString) {
-                        if ('"' === $char || "'" === $char) {
-                            $isInsideString = true;
-                            $quoteChar = $char;
-                        }
-                    } else {
-                        if ($char === $quoteChar) {
-                            $escaped = false;
-                            $checkPos = $tempPos - 1;
-                            while ($checkPos >= $position && '\\' === $code[$checkPos]) {
-                                $escaped = !$escaped;
-                                --$checkPos;
-                            }
-                            if (!$escaped) {
-                                $isInsideString = false;
-                                $quoteChar = null;
-                            }
-                        }
-                    }
-                    ++$tempPos;
+        while (false !== ($currentPos = strpos($code, '<', $currentPos))) {
+            if ($skipCdata && '<![CDATA[' === substr($code, $currentPos, 9)) {
+                $cdataEnd = strpos($code, ']]>', $currentPos + 9);
+                if (false === $cdataEnd) {
+                    break;
                 }
+                $currentPos = $cdataEnd + 3;
 
-                if (!$isInsideString) {
-                    $content = substr($code, $position, $currentPos - $position);
-                    $position = $currentPos;
-
-                    return $content;
-                }
+                continue;
             }
+
+            if (0 === substr_compare($code, $closingSequence, $currentPos, $closingLength, true)
+                && ($currentPos + $closingLength >= $length || false !== strpos(" \t\n\f\r/>", $code[$currentPos + $closingLength]))
+            ) {
+                $content = substr($code, $position, $currentPos - $position);
+                $position = $currentPos;
+
+                return $content;
+            }
+
             ++$currentPos;
         }
 

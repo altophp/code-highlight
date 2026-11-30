@@ -37,6 +37,48 @@ final class HtmlLanguageSemanticTest extends SemanticLanguageTestCase
         return $language->parseWithEmbedding($code, EmbeddedLanguageContext::disabled());
     }
 
+    public function testFrameworkAttributeNamesAndUnquotedValues(): void
+    {
+        $this->assertSemanticTokens('<button @click.prevent="go" :class="c" x-on:submit.prevent type=submit>', [
+            ['<', Scope::TagName],
+            ['button', Scope::TagName],
+            ['@click.prevent', Scope::TagAttributeName],
+            ['=', Scope::Punctuation],
+            ['"go"', Scope::TagAttributeValue],
+            [':class', Scope::TagAttributeName],
+            ['=', Scope::Punctuation],
+            ['"c"', Scope::TagAttributeValue],
+            ['x-on:submit.prevent', Scope::TagAttributeName],
+            ['type', Scope::TagAttributeName],
+            ['=', Scope::Punctuation],
+            ['submit', Scope::TagAttributeValue],
+            ['>', Scope::TagName],
+        ]);
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function unusualAttributeProvider(): iterable
+    {
+        yield 'ellipsis' => ['<input name="a" ...>'];
+        yield 'dot' => ['<a .>'];
+        yield 'stray quotes' => ['<a "b" \'c>'];
+        yield 'stray equals' => ['<a = =x>'];
+        yield 'unclosed' => ['<a b=c d'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('unusualAttributeProvider')]
+    public function testUnusualAttributeListsTerminateAndKeepTheSource(string $code): void
+    {
+        $text = '';
+        foreach ($this->parseCode($code)->getTokens() as $token) {
+            $text .= $token->getText();
+        }
+
+        self::assertSame($code, $text);
+    }
+
     public function testTagWithAttributesAndNestedElements(): void
     {
         $this->assertSemanticTokens(

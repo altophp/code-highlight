@@ -9,7 +9,9 @@ theme.
 | Host identifier | Embedded content | Target identifier |
 |---|---|---|
 | `html` | Content of `<style>` tags | `css` |
-| `html` | Content of `<script>` tags | `javascript` |
+| `html` | Content of `<script>` tags declared as JSON data | `json` |
+| `html` | Content of `<script>` tags declared as TypeScript | `typescript` |
+| `html` | Content of other `<script>` tags | `javascript` |
 | `svg` | Content of `<style>` tags | `css` |
 | `svg` | Content of `<script>` tags | `javascript` |
 | `markdown` | Content of a fenced block whose info string is an identifier | Dynamic |
@@ -41,7 +43,74 @@ $html = $highlighter->highlight($source, 'html');
 ```
 
 The tag and attributes use the host parser. Text up to the matching closing tag
-uses the `css` or `javascript` parser.
+uses the `css`, `json`, `typescript`, or `javascript` parser.
+
+As in browsers, the element ends at the first `</script` or `</style` followed by
+whitespace, `/` or `>`, even inside a string or a comment: `"</script>"` in a
+script closes the element. SVG skips `<![CDATA[ ... ]]>` sections while looking
+for that closing tag.
+
+### JSON scripts
+
+In HTML, a `<script>` element uses the `json` parser when its `type` attribute
+declares a JSON data block:
+
+| `type` value | Content |
+|---|---|
+| `application/json` | JSON data |
+| `application/ld+json` | JSON-LD structured data |
+| `importmap` | Import map |
+| `speculationrules` | Speculation rules |
+
+```php
+$source = <<<'HTML'
+<script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "SoftwareSourceCode"}
+</script>
+HTML;
+
+$html = $highlighter->highlight($source, 'html');
+```
+
+The attribute value must equal one of these values, compared
+case-insensitively. Media type parameters and other JSON media types do not
+count: `type="application/json; charset=utf-8"` and
+`type="application/manifest+json"` stay JavaScript. An unquoted value such as
+`type=importmap` is not read as an attribute value, so that script stays
+JavaScript too.
+
+The JSON trigger comes before the TypeScript triggers: `<script
+type="application/json" lang="ts">` uses the `json` parser.
+
+### TypeScript scripts
+
+In HTML, a `<script>` element uses the `typescript` parser when one of its
+attributes declares TypeScript:
+
+| Attribute | Accepted values |
+|---|---|
+| `type` | `text/typescript`, `application/typescript`, `application/x-typescript` |
+| `lang` | `ts`, `typescript` |
+
+```php
+$source = <<<'HTML'
+<script lang="ts">
+    interface User { name: string }
+</script>
+HTML;
+
+$html = $highlighter->highlight($source, 'html');
+```
+
+The attribute value must equal one of these values, compared
+case-insensitively. Partial matches do not count: `type="text/tsx"`,
+`lang="tsx"`, and `type="text/typescript; charset=utf-8"` stay JavaScript.
+
+Other `<script>` elements match neither the JSON nor the TypeScript triggers
+and reach the generic `<script>` trigger, which uses the `javascript` parser:
+a missing `type`, `type="module"`, JavaScript media types, and template types
+such as `text/template` or `text/x-handlebars`. SVG `<script>` elements always
+use the `javascript` parser.
 
 ## Markdown fences
 
@@ -97,19 +166,24 @@ one.
 ## Customize tag triggers
 
 Attribute constraints can route a tag to a different parser. Put a constrained
-trigger before a generic trigger for the same tag:
+trigger before a generic trigger for the same tag, because the first matching
+trigger wins:
 
 ```php
 $registry = new EmbeddedLanguageRegistry([
     EmbeddedLanguagePlan::forHost('html', [
         EmbeddedTrigger::tag('style', 'css'),
-        EmbeddedTrigger::tag('script', 'typescript', [
-            'type' => ['text/typescript', 'application/typescript'],
+        EmbeddedTrigger::tag('script', 'html', [
+            'type' => ['text/x-template'],
         ]),
         EmbeddedTrigger::tag('script', 'javascript'),
     ]),
 ]);
 ```
+
+This plan replaces the default HTML plan, including its JSON and TypeScript
+triggers. Add them back when those scripts must keep the `json` and
+`typescript` parsers.
 
 Constraint names and values are compared case-insensitively. A `null`
 constraint requires only that the attribute be present.
@@ -129,6 +203,13 @@ $parsedScript = $highlighter->highlight($source, 'html');
 The toggle is stored per highlighter instance and per normalized
 `host:target` pair. Disabling a pair keeps the embedded source visible, but the
 host parser treats it as markup text instead of delegating it.
+
+JSON scripts in HTML use the `html:json` pair. Disabling it hands them to the
+next matching trigger: the generic `<script>` trigger and its `javascript`
+parser, or a TypeScript trigger when the element also declares TypeScript.
+
+TypeScript scripts in HTML use the `html:typescript` pair, so disabling
+`html:javascript` leaves them parsed.
 
 Dynamic Markdown fences are not declarative triggers, so
 `setEmbeddingEnabled()` does not toggle them.
