@@ -40,7 +40,6 @@ final class SourceRoundTripTest extends TestCase
      */
     private const array KNOWN_FAILURES = [
         'tests/Language/csharp/comprehensive.cs' => 'csharp line 30, `@$"Path: {path}"` is emitted as `@$@"ath: {path}"`',
-        'tests/Language/http/response.http' => 'http line 2, header parameter loses the space after ";"',
         'tests/Language/ruby/comprehensive.rb' => 'ruby line 68, operator line loses the text after "/"',
         'tests/Language/ruby/more-edge-cases.rb' => 'ruby line 14, `/^anchors$/` loses the "$"',
         'tests/Language/rust/more-edge-cases.rs' => 'rust line 13, `br#"..."#` drops the "#" after "br"',
