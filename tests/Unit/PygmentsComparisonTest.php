@@ -197,6 +197,25 @@ x = 42',
     // comment
     int x = 42;
 }',
+            'kotlin' => 'package example
+
+// A user with a default age
+data class User(val name: String, var age: Int = 0)
+
+class Greeter(private val prefix: String) {
+    fun greet(user: User): String {
+        val label = if (user.age >= 18) "adult" else "minor"
+        return "$prefix, ${user.name} ($label)"
+    }
+}
+
+fun main() {
+    var total = 0
+    val users = listOf(User("Ada", 36), User("Linus", 12))
+    users.forEach { user -> total += user.age }
+    val ratio = total / 2.5
+    println(Greeter("Hello").greet(users.first()))
+}',
             'csharp' => 'public class Main {
     public static string Greet(string name) {
         return "Hello, " + name;
@@ -417,13 +436,20 @@ const x: number = 42;',
         $pygmentsTokens = self::getPygmentsTokens($language, $code);
 
         $pygmentsMap = [];
+        $pygmentsCategories = [];
         $significantCategories = ['keyword', 'string', 'comment', 'number', 'operator'];
         foreach ($pygmentsTokens as $token) {
+            $text = trim($token['text']);
+            if ('' === $text) {
+                continue;
+            }
+
+            // Tokens are matched by text, not position: the same text can carry several
+            // categories, such as "(" as punctuation in code and inside a string template.
+            $pygmentsCategories[$text][$token['category']] = true;
+
             if (in_array($token['category'], $significantCategories, true)) {
-                $text = trim($token['text']);
-                if ('' !== $text) {
-                    $pygmentsMap[$text] = $token['category'];
-                }
+                $pygmentsMap[$text] = $token['category'];
             }
         }
 
@@ -435,15 +461,19 @@ const x: number = 42;',
             }
 
             $altoCategory = $token['category'];
-            $pygmentsCategory = $pygmentsMap[$text];
+            $pygmentsCandidates = array_keys($pygmentsCategories[$text]);
+            $equivalent = array_filter(
+                $pygmentsCandidates,
+                static fn(string $category): bool => self::areCategoriesEquivalent($altoCategory, $category),
+            );
 
-            if (!self::areCategoriesEquivalent($altoCategory, $pygmentsCategory)) {
+            if ([] === $equivalent) {
                 $mismatches[] = sprintf(
                     '  Token "%s": Alto=%s (%s), Pygments=%s',
                     $text,
                     $altoCategory,
                     $token['scope'],
-                    $pygmentsCategory,
+                    implode('|', $pygmentsCandidates),
                 );
             }
         }

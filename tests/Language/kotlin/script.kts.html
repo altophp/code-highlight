@@ -1,0 +1,33 @@
+<pre class="alto-highlight language-kotlin"><code class="language-kotlin"><span class="alto-comment">#!/usr/bin/env kotlin</span>
+
+<span class="alto-variable">@file:DependsOn</span><span class="alto-punctuation">(</span><span class="alto-string">&quot;com.squareup.okhttp3:okhttp:4.12.0&quot;</span><span class="alto-punctuation">)</span>
+
+<span class="alto-keyword">import</span> <span class="alto-type">java</span><span class="alto-punctuation">.</span><span class="alto-type">io</span><span class="alto-punctuation">.</span><span class="alto-type">File</span>
+<span class="alto-keyword">import</span> <span class="alto-type">kotlin</span><span class="alto-punctuation">.</span><span class="alto-type">system</span><span class="alto-punctuation">.</span><span class="alto-type">exitProcess</span>
+
+<span class="alto-function">plugins</span> <span class="alto-punctuation">{</span>
+    <span class="alto-function">kotlin</span><span class="alto-punctuation">(</span><span class="alto-string">&quot;jvm&quot;</span><span class="alto-punctuation">)</span> <span class="alto-function">version</span> <span class="alto-string">&quot;2.1.0&quot;</span>
+    <span class="alto-function">id</span><span class="alto-punctuation">(</span><span class="alto-string">&quot;org.jetbrains.dokka&quot;</span><span class="alto-punctuation">)</span> <span class="alto-function">version</span> <span class="alto-string">&quot;1.9.20&quot;</span>
+    <span class="alto-variable">`java-library`</span>
+<span class="alto-punctuation">}</span>
+
+<span class="alto-function">dependencies</span> <span class="alto-punctuation">{</span>
+    <span class="alto-function">implementation</span><span class="alto-punctuation">(</span><span class="alto-function">kotlin</span><span class="alto-punctuation">(</span><span class="alto-string">&quot;stdlib&quot;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
+    <span class="alto-function">testImplementation</span><span class="alto-punctuation">(</span><span class="alto-string">&quot;org.junit.jupiter:junit-jupiter:5.11.0&quot;</span><span class="alto-punctuation">)</span>
+<span class="alto-punctuation">}</span>
+
+<span class="alto-variable">tasks</span><span class="alto-punctuation">.</span><span class="alto-function">test</span> <span class="alto-punctuation">{</span>
+    <span class="alto-function">useJUnitPlatform</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span>
+    <span class="alto-variable">maxParallelForks</span> <span class="alto-operator">=</span> <span class="alto-type">Runtime</span><span class="alto-punctuation">.</span><span class="alto-function">getRuntime</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">.</span><span class="alto-function">availableProcessors</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">/</span> <span class="alto-number">2</span>
+<span class="alto-punctuation">}</span>
+
+<span class="alto-keyword">val</span> <span class="alto-variable">dir</span> <span class="alto-operator">=</span> <span class="alto-function">File</span><span class="alto-punctuation">(</span><span class="alto-variable">args</span><span class="alto-punctuation">.</span><span class="alto-function">firstOrNull</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">?:</span> <span class="alto-string">&quot;.&quot;</span><span class="alto-punctuation">)</span>
+<span class="alto-keyword">if</span> <span class="alto-punctuation">(</span><span class="alto-operator">!</span><span class="alto-variable">dir</span><span class="alto-punctuation">.</span><span class="alto-variable">isDirectory</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+    <span class="alto-type">System</span><span class="alto-punctuation">.</span><span class="alto-variable">err</span><span class="alto-punctuation">.</span><span class="alto-function">println</span><span class="alto-punctuation">(</span><span class="alto-string">&quot;Not a directory: </span><span class="alto-string">${</span><span class="alto-variable">dir</span><span class="alto-punctuation">.</span><span class="alto-variable">path</span><span class="alto-string">}</span><span class="alto-string">&quot;</span><span class="alto-punctuation">)</span>
+    <span class="alto-function">exitProcess</span><span class="alto-punctuation">(</span><span class="alto-number">1</span><span class="alto-punctuation">)</span>
+<span class="alto-punctuation">}</span>
+
+<span class="alto-variable">dir</span><span class="alto-punctuation">.</span><span class="alto-function">walkTopDown</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span>
+    <span class="alto-punctuation">.</span><span class="alto-function">filter</span> <span class="alto-punctuation">{</span> <span class="alto-variable">it</span><span class="alto-punctuation">.</span><span class="alto-variable">extension</span> <span class="alto-operator">==</span> <span class="alto-string">&quot;kt&quot;</span> <span class="alto-punctuation">}</span>
+    <span class="alto-punctuation">.</span><span class="alto-function">forEach</span> <span class="alto-punctuation">{</span> <span class="alto-variable">file</span> <span class="alto-operator">-&gt;</span> <span class="alto-function">println</span><span class="alto-punctuation">(</span><span class="alto-string">&quot;</span><span class="alto-string">${</span><span class="alto-variable">file</span><span class="alto-punctuation">.</span><span class="alto-variable">name</span><span class="alto-string">}</span><span class="alto-string">: </span><span class="alto-string">${</span><span class="alto-variable">file</span><span class="alto-punctuation">.</span><span class="alto-function">readLines</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">.</span><span class="alto-variable">size</span><span class="alto-string">}</span><span class="alto-string"> lines&quot;</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">}</span>
+</code></pre>
