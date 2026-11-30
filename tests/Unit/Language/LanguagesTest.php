@@ -96,4 +96,13 @@ final class LanguagesTest extends TestCase
 
         $this->assertGreaterThanOrEqual(15, count($languages));
     }
+
+    public function testDefaultLanguagesAreFinal(): void
+    {
+        foreach (Languages::getDefaultLanguages() as $language) {
+            $class = new \ReflectionClass($language);
+
+            $this->assertTrue($class->isFinal(), sprintf('%s must be final.', $class->getName()));
+        }
+    }
 }

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight\Tests\Unit\Language;
 
+use Alto\Code\Highlight\Language\AbstractCssLanguage;
 use Alto\Code\Highlight\Language\CssLanguage;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -26,6 +27,7 @@ use Random\Randomizer;
  * advancing fails the test instead of freezing the suite.
  */
 #[CoversClass(CssLanguage::class)]
+#[CoversClass(AbstractCssLanguage::class)]
 final class CssLanguageTerminationTest extends TestCase
 {
     private const int TIME_LIMIT_SECONDS = 20;
@@ -231,7 +233,7 @@ final class CssLanguageTerminationTest extends TestCase
                 $stream = match ($language) {
                     'css' => (new Alto\Code\Highlight\Language\CssLanguage())->parse($code),
                     // A subclass whose string helper consumes nothing exercises the loop guards.
-                    'css-stalling' => (new class extends Alto\Code\Highlight\Language\CssLanguage {
+                    'css-stalling' => (new class extends Alto\Code\Highlight\Language\AbstractCssLanguage {
                         protected function parseQuotedString(string $code, int $position): string
                         {
                             return '';

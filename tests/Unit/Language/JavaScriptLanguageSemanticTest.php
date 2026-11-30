@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight\Tests\Unit\Language;
 
+use Alto\Code\Highlight\Language\AbstractJavaScriptLanguage;
 use Alto\Code\Highlight\Language\JavaScriptLanguage;
 use Alto\Code\Highlight\Language\LanguageInterface;
 use Alto\Code\Highlight\Parser\ParsedToken;
@@ -21,6 +22,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 #[CoversClass(JavaScriptLanguage::class)]
+#[CoversClass(AbstractJavaScriptLanguage::class)]
 final class JavaScriptLanguageSemanticTest extends SemanticLanguageTestCase
 {
     protected function createLanguage(): LanguageInterface

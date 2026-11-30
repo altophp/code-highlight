@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight\Tests\Unit\Language;
 
+use Alto\Code\Highlight\Language\AbstractCssLanguage;
 use Alto\Code\Highlight\Language\CssLanguage;
 use Alto\Code\Highlight\Language\LanguageInterface;
 use Alto\Code\Highlight\Parser\ParsedToken;
@@ -22,6 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\DependsExternal;
 
 #[CoversClass(CssLanguage::class)]
+#[CoversClass(AbstractCssLanguage::class)]
 final class CssLanguageSemanticTest extends SemanticLanguageTestCase
 {
     protected function createLanguage(): LanguageInterface
@@ -621,7 +623,7 @@ final class CssLanguageSemanticTest extends SemanticLanguageTestCase
 
     public function testExtensionPointSeesTheScannerState(): void
     {
-        $language = new class extends CssLanguage {
+        $language = new class extends AbstractCssLanguage {
             /**
              * @var list<string>
              */
@@ -669,7 +671,7 @@ final class CssLanguageSemanticTest extends SemanticLanguageTestCase
     #[DependsExternal(CssLanguageTerminationTest::class, 'testSubclassWithNonAdvancingHelpersTerminates')]
     public function testLoopFallbackEmitsTheCurrentByteWhenAHelperDoesNotAdvance(): void
     {
-        $language = new class extends CssLanguage {
+        $language = new class extends AbstractCssLanguage {
             protected function parseQuotedString(string $code, int $position): string
             {
                 return '';

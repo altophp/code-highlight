@@ -18,7 +18,7 @@ namespace Alto\Code\Highlight\Language;
  *
  * @author Simon André <smn.andre@gmail.com>
  */
-final class SvgLanguage extends HtmlLanguage
+final class SvgLanguage extends AbstractHtmlLanguage
 {
     public function getIdentifier(): string
     {

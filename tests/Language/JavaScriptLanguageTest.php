@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight\Tests\Language;
 
+use Alto\Code\Highlight\Language\AbstractJavaScriptLanguage;
 use Alto\Code\Highlight\Language\JavaScript\JavaScriptLexer;
 use Alto\Code\Highlight\Language\JavaScript\JavaScriptSemanticParser;
 use Alto\Code\Highlight\Language\JavaScript\JavaScriptToken;
@@ -30,6 +31,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
  *   - Expected HTML: *.js.html
  */
 #[CoversClass(JavaScriptLanguage::class)]
+#[CoversClass(AbstractJavaScriptLanguage::class)]
 #[CoversClass(JavaScriptLexer::class)]
 #[CoversClass(JavaScriptSemanticParser::class)]
 #[CoversClass(JavaScriptToken::class)]

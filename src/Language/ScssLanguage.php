@@ -24,7 +24,7 @@ use Alto\Code\Highlight\Scope;
  *
  * @author Simon André <smn.andre@gmail.com>
  */
-final class ScssLanguage extends CssLanguage
+final class ScssLanguage extends AbstractCssLanguage
 {
     /**
      * Sass at-rules, mapped to the words that act as keywords in their prelude.

@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Alto\Code\Highlight\Tests\Unit\Language;
 
 use Alto\Code\Highlight\Exception\ParseException;
+use Alto\Code\Highlight\Language\AbstractJavaScriptLanguage;
 use Alto\Code\Highlight\Language\JavaScript\JavaScriptLexer;
 use Alto\Code\Highlight\Language\JavaScript\JavaScriptSemanticParser;
 use Alto\Code\Highlight\Language\JavaScript\JavaScriptToken;
@@ -23,6 +24,7 @@ use Alto\Code\Highlight\Tests\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 #[CoversClass(JavaScriptLanguage::class)]
+#[CoversClass(AbstractJavaScriptLanguage::class)]
 final class JavaScriptLanguageTest extends TestCase
 {
     private function createThrowingLexer(): JavaScriptLexer

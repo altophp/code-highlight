@@ -31,6 +31,8 @@ The following details are implementation details:
 - exact whitespace inside generated HTML;
 - the grouping and order of escape sequences inside ANSI output;
 - private methods and undocumented types;
+- `@internal` base classes of built-in languages and their protected methods. Every
+  built-in language class is `final`: a custom language implements `LanguageInterface`;
 - test fixtures, documentation tooling, and generated showcase assets.
 
 Those details may change in a minor or patch release when documented behavior

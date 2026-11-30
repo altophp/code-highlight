@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight\Tests\Unit\Language;
 
+use Alto\Code\Highlight\Language\AbstractHtmlLanguage;
 use Alto\Code\Highlight\Language\EmbeddedLanguageCapable;
 use Alto\Code\Highlight\Language\EmbeddedLanguageContext;
 use Alto\Code\Highlight\Language\HtmlLanguage;
@@ -22,6 +23,7 @@ use Alto\Code\Highlight\Scope;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 #[CoversClass(HtmlLanguage::class)]
+#[CoversClass(AbstractHtmlLanguage::class)]
 final class HtmlLanguageSemanticTest extends SemanticLanguageTestCase
 {
     protected function createLanguage(): LanguageInterface

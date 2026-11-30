@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight\Tests\Language;
 
+use Alto\Code\Highlight\Language\AbstractCssLanguage;
 use Alto\Code\Highlight\Language\CssLanguage;
 use Alto\Code\Highlight\Tests\LanguageTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -26,6 +27,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
  *   - Expected HTML: *.css.html
  */
 #[CoversClass(CssLanguage::class)]
+#[CoversClass(AbstractCssLanguage::class)]
 class CssLanguageTest extends LanguageTestCase
 {
     protected string $language = 'css';

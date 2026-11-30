@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Alto\Code\Highlight\Tests\Language;
 
+use Alto\Code\Highlight\Language\AbstractHtmlLanguage;
 use Alto\Code\Highlight\Language\HtmlLanguage;
 use Alto\Code\Highlight\Tests\LanguageTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -28,6 +29,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
  *   - Embedded: html+css.html → html+css.html.html
  */
 #[CoversClass(HtmlLanguage::class)]
+#[CoversClass(AbstractHtmlLanguage::class)]
 class HtmlLanguageTest extends LanguageTestCase
 {
     protected string $language = 'html';
