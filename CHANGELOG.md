@@ -8,7 +8,7 @@
 - Versus, Neo, Edo, Cafein, Dusk and Eboo themes; a light variant for Cardula.
 - ANSI terminal output: `Highlighter::highlightAnsi()`.
 - Language aliases: `sh` and `zsh` for Bash, `kt` and `kts` for Kotlin, `h` for C, `c++`, `cc`,
-  `cxx`, `hpp` and `hxx` for C++, `rest` for reStructuredText.
+  `cxx`, `hpp` and `hxx` for C++, `rest` for HTTP.
 - JSON and TypeScript `<script>` blocks are highlighted as such.
 - PHP attributes and named arguments are highlighted.
 

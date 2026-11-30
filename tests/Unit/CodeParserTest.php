@@ -68,6 +68,7 @@ final class CodeParserTest extends TestCase
         yield 'cxx' => ['cxx', 'cpp'];
         yield 'hpp' => [' hpp ', 'cpp'];
         yield 'hxx' => ['hxx', 'cpp'];
+        yield 'rest' => ['rest', 'http'];
         yield 'php-snippet' => ['php-snippet', 'php'];
     }
 

@@ -143,7 +143,7 @@ $html = $highlighter->highlight(
 The returned text and token positions are relative to the caller's source. The
 legacy `php-snippet` identifier remains an alias for `php`; `sh` and `zsh` are
 aliases for `bash`, `kt` and `kts` are aliases for `kotlin`, and `rest` is an
-alias for `rst`.
+alias for `http`.
 
 ## Line numbers and highlighted lines
 

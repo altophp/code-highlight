@@ -81,7 +81,7 @@ final class Languages
             'cxx' => 'cpp',
             'hpp' => 'cpp',
             'hxx' => 'cpp',
-            'rest' => 'rst',
+            'rest' => 'http',
         ];
     }
 }

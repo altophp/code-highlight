@@ -62,7 +62,7 @@ See [Examples](examples.md) for generated previews.
 | `kt`, `kts` | `kotlin` |
 | `h` | `c` |
 | `c++`, `cc`, `cxx`, `hpp`, `hxx` | `cpp` |
-| `rest` | `rst` |
+| `rest` | `http` |
 
 The `zsh` alias highlights input with the Bash grammar, so zsh-only syntax,
 such as parameter flags like `${(f)var}` or glob qualifiers like `*(.)`, is not
