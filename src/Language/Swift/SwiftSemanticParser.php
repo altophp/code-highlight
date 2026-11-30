@@ -99,6 +99,7 @@ class SwiftSemanticParser
             SwiftTokenType::Directive => Scope::Keyword,
             SwiftTokenType::Keyword => $this->classifyKeyword($token->text),
             SwiftTokenType::Identifier => $this->classifyIdentifier($token, $tokens, $index),
+            SwiftTokenType::Text => Scope::MarkupText,
         };
     }
 

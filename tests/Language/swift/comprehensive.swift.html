@@ -50,7 +50,7 @@
 <span class="alto-variable">gg</span> <span class="alto-operator">=</span><span class="alto-operator">&gt;</span> <span class="alto-variable">hh</span>
 
 <span class="alto-comment">// Single-char operators</span>
-<span class="alto-operator">+</span> <span class="alto-operator">-</span> <span class="alto-operator">*</span> <span class="alto-operator">/</span> <span class="alto-operator">%</span> <span class="alto-operator">=</span> <span class="alto-operator">&lt;</span> <span class="alto-operator">&gt;</span> <span class="alto-operator">!</span> <span class="alto-operator">&amp;</span> <span class="alto-operator">|</span> <span class="alto-operator">^</span> <span class="alto-operator">~</span>  <span class="alto-punctuation">.</span> <span class="alto-operator">?</span>
+<span class="alto-operator">+</span> <span class="alto-operator">-</span> <span class="alto-operator">*</span> <span class="alto-operator">/</span> <span class="alto-operator">%</span> <span class="alto-operator">=</span> <span class="alto-operator">&lt;</span> <span class="alto-operator">&gt;</span> <span class="alto-operator">!</span> <span class="alto-operator">&amp;</span> <span class="alto-operator">|</span> <span class="alto-operator">^</span> <span class="alto-operator">~</span> <span class="alto-punctuation">@</span> <span class="alto-punctuation">.</span> <span class="alto-operator">?</span>
 
 <span class="alto-comment">// Punctuation</span>
 <span class="alto-keyword">func</span><span class="alto-punctuation">(</span><span class="alto-function">arg</span><span class="alto-punctuation">)</span>
@@ -147,7 +147,7 @@
         <span class="alto-keyword">return</span> <span class="alto-variable">x</span> <span class="alto-operator">+</span> <span class="alto-number">1</span>
     <span class="alto-punctuation">}</span>
 
-    <span class="alto-keyword">let</span> <span class="alto-variable">shortClosure</span> <span class="alto-operator">=</span> <span class="alto-punctuation">{</span> <span class="alto-number">0</span> <span class="alto-operator">+</span> <span class="alto-number">1</span> <span class="alto-punctuation">}</span>
+    <span class="alto-keyword">let</span> <span class="alto-variable">shortClosure</span> <span class="alto-operator">=</span> <span class="alto-punctuation">{</span> <span class="alto-variable">$0</span> <span class="alto-operator">+</span> <span class="alto-number">1</span> <span class="alto-punctuation">}</span>
 
     <span class="alto-keyword">var</span> <span class="alto-variable">computed</span><span class="alto-punctuation">:</span> <span class="alto-type">Int</span> <span class="alto-punctuation">{</span>
         <span class="alto-keyword">get</span> <span class="alto-punctuation">{</span> <span class="alto-keyword">return</span> <span class="alto-variable">value</span> <span class="alto-punctuation">}</span>
