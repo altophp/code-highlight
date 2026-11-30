@@ -34,5 +34,6 @@ enum RubyTokenType
     case Punctuation;
     case InstanceVariable; // @name
     case ClassVariable;    // @@name
-    case GlobalVariable;   // $name
+    case GlobalVariable;   // $name, $0, $!, $-w
+    case Text;             // characters the lexer does not recognize, kept as plain text
 }
