@@ -131,13 +131,13 @@ final class KotlinSemanticParserTest extends TestCase
         ]];
 
         yield 'qualified type after a colon' => ['val f: java.io.File', [
-            ['java', Scope::Namespace],
-            ['io', Scope::Namespace],
+            ['java', Scope::NamespaceName],
+            ['io', Scope::NamespaceName],
             ['File', Scope::TypeReference],
         ]];
 
         yield 'qualified supertype' => ['class A : java.io.Closeable', [
-            ['java', Scope::Namespace],
+            ['java', Scope::NamespaceName],
             ['Closeable', Scope::TypeReference],
         ]];
 
@@ -268,7 +268,7 @@ final class KotlinSemanticParserTest extends TestCase
         yield 'import as a name' => ['val n = import', [['import', Scope::Variable]]];
 
         yield 'import path ends at a semicolon' => ['import a.b; val c = 1', [
-            ['a', Scope::Namespace],
+            ['a', Scope::NamespaceName],
             ['c', Scope::Variable],
         ]];
 

@@ -399,7 +399,7 @@ final class CssModernSyntaxTest extends SemanticLanguageTestCase
         ]];
         yield '@namespace' => ['@namespace svg url(http://www.w3.org/2000/svg);', [
             ['@namespace', Scope::Keyword],
-            ['svg', Scope::Namespace],
+            ['svg', Scope::NamespaceName],
             ['url', Scope::FunctionCall], ['(', Scope::Punctuation],
             ['http://www.w3.org/2000/svg', Scope::String],
             [')', Scope::Punctuation],

@@ -419,7 +419,7 @@ class PhpSemanticParser
         }
 
         if (PhpState::ExpectingNamespaceName === $this->state) {
-            return Scope::Namespace;
+            return Scope::NamespaceName;
         }
 
         return match ($this->state) {

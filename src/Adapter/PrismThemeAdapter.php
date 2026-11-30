@@ -85,7 +85,7 @@ final class PrismThemeAdapter implements ThemeInterface
         Scope::VariableThis->value => 'token keyword',
 
         // Namespaces & types
-        Scope::Namespace->value => 'token namespace',
+        Scope::NamespaceName->value => 'token namespace',
         Scope::TypeDefinition->value => 'token class-name',
         Scope::TypeReference->value => 'token class-name',
         Scope::BuiltInType->value => 'token builtin',

@@ -752,7 +752,7 @@ final class CSemanticParser
         }
 
         if ($this->inNamespaceName) {
-            return Scope::Namespace;
+            return Scope::NamespaceName;
         }
 
         $previous = $this->sibling($index, -1);
@@ -764,7 +764,7 @@ final class CSemanticParser
                 return Scope::TypeReference;
             }
 
-            return Scope::Namespace;
+            return Scope::NamespaceName;
         }
 
         $qualifier = $this->isOperator($previous, '::') ? $this->sibling($index, -2) : null;
@@ -886,7 +886,7 @@ final class CSemanticParser
         }
 
         if (null !== $previous && $this->isWord($previous, 'import', 'module') && Scope::KeywordDeclaration === $this->scopeOfPrevious($index)) {
-            return Scope::Namespace;
+            return Scope::NamespaceName;
         }
 
         return null;
@@ -902,8 +902,8 @@ final class CSemanticParser
         }
 
         // Dotted module name: `export module geometry.shapes;`
-        if ('.' === $previous->text && Scope::Namespace === ($this->scopes[$this->siblingIndex($index, -2) ?? -1] ?? null)) {
-            return Scope::Namespace;
+        if ('.' === $previous->text && Scope::NamespaceName === ($this->scopes[$this->siblingIndex($index, -2) ?? -1] ?? null)) {
+            return Scope::NamespaceName;
         }
 
         $templateClose = $this->dialect->isCpp() && $this->isOperator($next, '<') ? $this->templateCloseAfter($index) : null;

@@ -803,7 +803,7 @@ final class TypeScriptLanguage extends AbstractJavaScriptLanguage
         if ($this->expectingNamespaceName) {
             $this->expectingNamespaceName = false;
 
-            return Scope::Namespace;
+            return Scope::NamespaceName;
         }
 
         if ($this->expectingFunctionName) {

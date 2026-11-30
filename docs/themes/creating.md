@@ -66,7 +66,7 @@ final class OceanTheme implements ThemeInterface
                 Scope::VariableProperty,
                 Scope::VariableThis => 'ocean-variable',
 
-                Scope::Namespace,
+                Scope::NamespaceName,
                 Scope::TypeDefinition,
                 Scope::TypeReference,
                 Scope::BuiltInType,

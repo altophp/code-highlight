@@ -88,7 +88,7 @@ abstract class ThemeTestCase extends TestCase
             [Scope::VariableParameter, 'variable-parameter', 'variable-parameter'],
             [Scope::VariableProperty, 'variable-property', 'variable-property'],
             [Scope::VariableThis, 'variable-this', 'variable-this'],
-            [Scope::Namespace, 'namespace', 'class-definition'],
+            [Scope::NamespaceName, 'namespace', 'class-definition'],
             [Scope::TypeDefinition, 'type-definition', 'class-definition'],
             [Scope::TypeReference, 'type-reference', 'class-name'],
             [Scope::BuiltInType, 'builtin-type', 'typehint'],

@@ -154,7 +154,7 @@ class RustSemanticParser
             RustState::ExpectingFunctionName => Scope::FunctionDefinition,
             RustState::ExpectingTypeName => Scope::TypeDefinition,
             RustState::ExpectingImplType => Scope::TypeReference,
-            RustState::ExpectingModuleName => Scope::Namespace,
+            RustState::ExpectingModuleName => Scope::NamespaceName,
             RustState::InAttribute => Scope::AttributeName,
             default => $this->classifyIdentifierDefault($token, $tokens, $index),
         };

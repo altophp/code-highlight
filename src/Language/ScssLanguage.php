@@ -244,7 +244,7 @@ final class ScssLanguage extends AbstractCssLanguage
         if ($namespace > 0) {
             $this->afterNamespace = true;
 
-            return [$namespace, Scope::Namespace];
+            return [$namespace, Scope::NamespaceName];
         }
 
         if ('' !== $this->pendingCallable) {
@@ -278,7 +278,7 @@ final class ScssLanguage extends AbstractCssLanguage
         $this->previousWord = $word;
         $scope = match (true) {
             in_array($word, $this->keywords, true) => Scope::Keyword,
-            'as' === $previousWord && in_array('as', $this->keywords, true) => Scope::Namespace,
+            'as' === $previousWord && in_array('as', $this->keywords, true) => Scope::NamespaceName,
             in_array($word, ['and', 'or', 'not'], true) => Scope::KeywordOperator,
             'true' === $word || 'false' === $word => Scope::Boolean,
             'null' === $word => Scope::Null,

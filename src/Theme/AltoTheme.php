@@ -76,7 +76,7 @@ final class AltoTheme implements ThemeInterface
             [Scope::VariableThis, 'variable-special'],
 
             // Namespaces & types
-            [Scope::Namespace, 'type'],
+            [Scope::NamespaceName, 'type'],
             [Scope::TypeDefinition, 'type'],
             [Scope::TypeReference, 'type'],
             [Scope::BuiltInType, 'type'],

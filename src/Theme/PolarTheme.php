@@ -70,7 +70,7 @@ final class PolarTheme implements ThemeInterface
             [Scope::VariableParameter, 'variable-parameter'],
             [Scope::VariableProperty, 'variable-property'],
             [Scope::VariableThis, 'variable-this'],
-            [Scope::Namespace, 'class-definition'],
+            [Scope::NamespaceName, 'class-definition'],
             [Scope::TypeDefinition, 'class-definition'],
             [Scope::TypeReference, 'class-name'],
             [Scope::BuiltInType, 'typehint'],
