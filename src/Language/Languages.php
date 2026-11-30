@@ -53,4 +53,21 @@ final class Languages
             new DotEnvLanguage(),
         ];
     }
+
+    /**
+     * Return the alternative identifiers accepted for built-in languages.
+     *
+     * An identifier registered as a language always takes precedence over an
+     * alias with the same name.
+     *
+     * @return array<string, string> Alias => language identifier
+     */
+    public static function getDefaultAliases(): array
+    {
+        return [
+            'php-snippet' => 'php',
+            'sh' => 'bash',
+            'zsh' => 'bash',
+        ];
+    }
 }

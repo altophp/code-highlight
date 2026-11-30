@@ -95,6 +95,18 @@ final class HighlighterTest extends TestCase
         $this->assertStringNotContainsString('&lt;?php', $html);
     }
 
+    public function testAliasesUseTheLanguageClassOfTheirTarget(): void
+    {
+        $highlighter = new Highlighter(new AltoTheme());
+
+        $sh = $highlighter->highlight('echo "$HOME"', 'sh');
+        $zsh = $highlighter->highlight('setopt extended_glob', 'ZSH');
+
+        $this->assertStringContainsString('<pre class="alto-highlight language-bash">', $sh);
+        $this->assertSame('echo "$HOME"', $this->extractCodeText($sh));
+        $this->assertStringContainsString('<pre class="alto-highlight language-bash">', $zsh);
+    }
+
     public function testPhpLanguageParsesOneLineWithoutSyntheticContext(): void
     {
         $highlighter = new Highlighter(new AltoTheme());

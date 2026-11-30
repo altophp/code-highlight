@@ -55,6 +55,22 @@ final class LanguagesTest extends TestCase
         $this->assertContains('typescript', $identifiers);
     }
 
+    public function testDefaultAliasesTargetDefaultLanguages(): void
+    {
+        $identifiers = array_map(fn($l) => $l->getIdentifier(), Languages::getDefaultLanguages());
+        $aliases = Languages::getDefaultAliases();
+
+        $this->assertSame('bash', $aliases['sh']);
+        $this->assertSame('bash', $aliases['zsh']);
+        $this->assertSame('php', $aliases['php-snippet']);
+
+        foreach ($aliases as $alias => $identifier) {
+            $this->assertContains($identifier, $identifiers);
+            $this->assertNotContains($alias, $identifiers);
+            $this->assertSame(strtolower($alias), $alias);
+        }
+    }
+
     public function testGetDefaultLanguagesReturnsAtLeast15Languages(): void
     {
         $languages = Languages::getDefaultLanguages();
