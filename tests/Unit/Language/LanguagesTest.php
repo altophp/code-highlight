@@ -62,6 +62,14 @@ final class LanguagesTest extends TestCase
         $this->assertContains('kotlin', $identifiers);
     }
 
+    public function testGetDefaultLanguagesContainsCAndCpp(): void
+    {
+        $identifiers = array_map(fn($l) => $l->getIdentifier(), Languages::getDefaultLanguages());
+
+        $this->assertContains('c', $identifiers);
+        $this->assertContains('cpp', $identifiers);
+    }
+
     public function testDefaultAliasesTargetDefaultLanguages(): void
     {
         $identifiers = array_map(fn($l) => $l->getIdentifier(), Languages::getDefaultLanguages());
@@ -71,6 +79,8 @@ final class LanguagesTest extends TestCase
         $this->assertSame('bash', $aliases['zsh']);
         $this->assertSame('kotlin', $aliases['kt']);
         $this->assertSame('kotlin', $aliases['kts']);
+        $this->assertSame('c', $aliases['h']);
+        $this->assertSame('cpp', $aliases['c++']);
         $this->assertSame('php', $aliases['php-snippet']);
 
         foreach ($aliases as $alias => $identifier) {

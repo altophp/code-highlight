@@ -1,0 +1,49 @@
+<pre class="alto-highlight language-c"><code class="language-c"><span class="alto-keyword">#ifndef</span> <span class="alto-constant">PROJECT_CONFIG_H</span>
+<span class="alto-keyword">#define</span> <span class="alto-constant">PROJECT_CONFIG_H</span>
+
+<span class="alto-keyword">#   include</span> <span class="alto-string">&lt;stddef.h&gt;</span>
+<span class="alto-keyword">#include_next</span> <span class="alto-string">&lt;limits.h&gt;</span>
+<span class="alto-keyword">#include</span> <span class="alto-constant">CUSTOM_HEADER</span>
+
+<span class="alto-keyword">#if</span> <span class="alto-keyword">defined</span><span class="alto-punctuation">(</span><span class="alto-constant">_WIN32</span><span class="alto-punctuation">)</span> <span class="alto-operator">||</span> <span class="alto-keyword">defined</span><span class="alto-punctuation">(</span><span class="alto-constant">__CYGWIN__</span><span class="alto-punctuation">)</span>
+<span class="alto-keyword">#  define</span> <span class="alto-constant">EXPORT</span> <span class="alto-keyword">__declspec</span><span class="alto-punctuation">(</span><span class="alto-variable">dllexport</span><span class="alto-punctuation">)</span>
+<span class="alto-keyword">#elif</span> <span class="alto-function">__has_include</span><span class="alto-punctuation">(</span><span class="alto-string">&lt;unistd.h&gt;</span><span class="alto-punctuation">)</span> <span class="alto-operator">&amp;&amp;</span> <span class="alto-constant">__STDC_VERSION__</span> <span class="alto-operator">&gt;=</span> <span class="alto-number">201710L</span>
+<span class="alto-keyword">#  define</span> <span class="alto-constant">EXPORT</span> <span class="alto-keyword">__attribute__</span><span class="alto-punctuation">(</span><span class="alto-punctuation">(</span><span class="alto-variable">visibility</span><span class="alto-punctuation">(</span><span class="alto-string">&quot;default&quot;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span>
+<span class="alto-keyword">#else</span>
+<span class="alto-keyword">#  define</span> <span class="alto-constant">EXPORT</span>
+<span class="alto-keyword">#endif</span>
+
+<span class="alto-keyword">#ifdef</span> <span class="alto-constant">DEBUG</span>
+<span class="alto-keyword">#define</span> <span class="alto-function">TRACE</span><span class="alto-punctuation">(</span><span class="alto-variable">fmt</span><span class="alto-punctuation">,</span> <span class="alto-operator">...</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">\</span>
+    <span class="alto-keyword">do</span> <span class="alto-punctuation">{</span> <span class="alto-punctuation">\</span>
+        <span class="alto-function">fprintf</span><span class="alto-punctuation">(</span><span class="alto-constant">stderr</span><span class="alto-punctuation">,</span> <span class="alto-string">&quot;[%s:%d] &quot;</span> <span class="alto-variable">fmt</span> <span class="alto-string">&quot;\n&quot;</span><span class="alto-punctuation">,</span> <span class="alto-constant">__FILE__</span><span class="alto-punctuation">,</span> <span class="alto-constant">__LINE__</span><span class="alto-punctuation">,</span> <span class="alto-operator">##</span><span class="alto-constant">__VA_ARGS__</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">\</span>
+    <span class="alto-punctuation">}</span> <span class="alto-keyword">while</span> <span class="alto-punctuation">(</span><span class="alto-number">0</span><span class="alto-punctuation">)</span>
+<span class="alto-keyword">#else</span>
+<span class="alto-keyword">#define</span> <span class="alto-function">TRACE</span><span class="alto-punctuation">(</span><span class="alto-variable">fmt</span><span class="alto-punctuation">,</span> <span class="alto-operator">...</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">(</span><span class="alto-punctuation">(</span><span class="alto-type">void</span><span class="alto-punctuation">)</span><span class="alto-number">0</span><span class="alto-punctuation">)</span>
+<span class="alto-keyword">#endif</span>
+
+<span class="alto-keyword">#define</span> <span class="alto-function">SWAP</span><span class="alto-punctuation">(</span><span class="alto-variable">type</span><span class="alto-punctuation">,</span> <span class="alto-variable">a</span><span class="alto-punctuation">,</span> <span class="alto-variable">b</span><span class="alto-punctuation">)</span> <span class="alto-keyword">do</span> <span class="alto-punctuation">{</span> <span class="alto-variable">type</span> <span class="alto-variable">tmp</span> <span class="alto-operator">=</span> <span class="alto-punctuation">(</span><span class="alto-variable">a</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">(</span><span class="alto-variable">a</span><span class="alto-punctuation">)</span> <span class="alto-operator">=</span> <span class="alto-punctuation">(</span><span class="alto-variable">b</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">(</span><span class="alto-variable">b</span><span class="alto-punctuation">)</span> <span class="alto-operator">=</span> <span class="alto-variable">tmp</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">}</span> <span class="alto-keyword">while</span> <span class="alto-punctuation">(</span><span class="alto-number">0</span><span class="alto-punctuation">)</span>
+<span class="alto-keyword">#define</span> <span class="alto-constant">OBJECT_LIKE</span> <span class="alto-punctuation">(</span><span class="alto-number">1</span> <span class="alto-operator">+</span> <span class="alto-number">2</span><span class="alto-punctuation">)</span>
+<span class="alto-keyword">#undef</span> <span class="alto-constant">OBJECT_LIKE</span>
+
+<span class="alto-keyword">#pragma</span> <span class="alto-keyword">once</span>
+<span class="alto-keyword">#pragma</span> <span class="alto-keyword">GCC</span> <span class="alto-keyword">diagnostic</span> <span class="alto-keyword">ignored</span> <span class="alto-string">&quot;-Wunused-parameter&quot;</span>
+<span class="alto-keyword">#line</span> <span class="alto-number">100</span> <span class="alto-string">&quot;generated.c&quot;</span>
+<span class="alto-keyword">#warning</span> <span class="alto-string">This header is deprecated</span>
+<span class="alto-keyword">#error</span> <span class="alto-string">&quot;Unsupported platform&quot;</span>
+
+<span class="alto-constant">EXPORT</span> <span class="alto-type">int</span> <span class="alto-function">api_version</span><span class="alto-punctuation">(</span><span class="alto-type">void</span><span class="alto-punctuation">)</span> <span class="alto-keyword">__attribute__</span><span class="alto-punctuation">(</span><span class="alto-punctuation">(</span><span class="alto-keyword">const</span><span class="alto-punctuation">,</span> <span class="alto-variable">cold</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">__attribute__</span><span class="alto-punctuation">(</span><span class="alto-punctuation">(</span><span class="alto-variable">packed</span><span class="alto-punctuation">)</span><span class="alto-punctuation">)</span> <span class="alto-keyword">struct</span> <span class="alto-type">packed_header</span> <span class="alto-punctuation">{</span> <span class="alto-type">char</span> <span class="alto-variable">tag</span><span class="alto-punctuation">;</span> <span class="alto-type">int</span> <span class="alto-variable">length</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">}</span><span class="alto-punctuation">;</span>
+<span class="alto-type">int</span> <span class="alto-function">legacy</span><span class="alto-punctuation">(</span><span class="alto-type">void</span><span class="alto-punctuation">)</span> <span class="alto-keyword">__asm__</span><span class="alto-punctuation">(</span><span class="alto-string">&quot;legacy_impl&quot;</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+
+<span class="alto-type">int</span> <span class="alto-function">main</span><span class="alto-punctuation">(</span><span class="alto-type">void</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+<span class="alto-keyword">#if</span> <span class="alto-constant">TRACE_ENABLED</span>
+    <span class="alto-function">TRACE</span><span class="alto-punctuation">(</span><span class="alto-string">&quot;value=%d&quot;</span><span class="alto-punctuation">,</span> <span class="alto-number">42</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+<span class="alto-keyword">#endif</span>
+    <span class="alto-type">int</span> <span class="alto-constant">SWAP_VALUE</span> <span class="alto-operator">=</span> <span class="alto-number">1</span><span class="alto-punctuation">;</span>
+    <span class="alto-function">SWAP</span><span class="alto-punctuation">(</span><span class="alto-type">int</span><span class="alto-punctuation">,</span> <span class="alto-constant">SWAP_VALUE</span><span class="alto-punctuation">,</span> <span class="alto-constant">SWAP_VALUE</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+    <span class="alto-keyword">return</span> <span class="alto-number">0</span><span class="alto-punctuation">;</span>
+<span class="alto-punctuation">}</span>
+
+<span class="alto-keyword">#endif</span> <span class="alto-comment">/* PROJECT_CONFIG_H */</span>
+</code></pre>

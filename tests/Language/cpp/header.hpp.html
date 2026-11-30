@@ -1,0 +1,45 @@
+<pre class="alto-highlight language-cpp"><code class="language-cpp"><span class="alto-keyword">#pragma</span> <span class="alto-keyword">once</span>
+
+<span class="alto-keyword">#include</span> <span class="alto-string">&lt;cstddef&gt;</span>
+<span class="alto-keyword">#include</span> <span class="alto-string">&lt;string_view&gt;</span>
+
+<span class="alto-keyword">namespace</span> <span class="alto-type">util</span> <span class="alto-punctuation">{</span>
+
+<span class="alto-comment">/// Fixed-size ring buffer.</span>
+<span class="alto-keyword">template</span> <span class="alto-operator">&lt;</span><span class="alto-keyword">typename</span> <span class="alto-type">T</span><span class="alto-punctuation">,</span> <span class="alto-type">std</span><span class="alto-operator">::</span><span class="alto-type">size_t</span> <span class="alto-variable">Capacity</span><span class="alto-operator">&gt;</span>
+<span class="alto-keyword">class</span> <span class="alto-type">RingBuffer</span> <span class="alto-punctuation">{</span>
+<span class="alto-keyword">public</span><span class="alto-operator">:</span>
+    <span class="alto-keyword">using</span> <span class="alto-type">value_type</span> <span class="alto-operator">=</span> <span class="alto-type">T</span><span class="alto-punctuation">;</span>
+    <span class="alto-keyword">using</span> <span class="alto-type">size_type</span> <span class="alto-operator">=</span> <span class="alto-type">std</span><span class="alto-operator">::</span><span class="alto-type">size_t</span><span class="alto-punctuation">;</span>
+
+    <span class="alto-keyword">constexpr</span> <span class="alto-function">RingBuffer</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-keyword">noexcept</span> <span class="alto-operator">=</span> <span class="alto-keyword">default</span><span class="alto-punctuation">;</span>
+
+    <span class="alto-punctuation">[[</span><span class="alto-variable">nodiscard</span><span class="alto-punctuation">]]</span> <span class="alto-keyword">constexpr</span> <span class="alto-type">bool</span> <span class="alto-function">empty</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-keyword">const</span> <span class="alto-keyword">noexcept</span> <span class="alto-punctuation">{</span> <span class="alto-keyword">return</span> <span class="alto-variable">size_</span> <span class="alto-operator">==</span> <span class="alto-number">0</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">}</span>
+    <span class="alto-punctuation">[[</span><span class="alto-variable">nodiscard</span><span class="alto-punctuation">]]</span> <span class="alto-keyword">constexpr</span> <span class="alto-type">size_type</span> <span class="alto-function">size</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-keyword">const</span> <span class="alto-keyword">noexcept</span> <span class="alto-punctuation">{</span> <span class="alto-keyword">return</span> <span class="alto-variable">size_</span><span class="alto-punctuation">;</span> <span class="alto-punctuation">}</span>
+
+    <span class="alto-type">void</span> <span class="alto-function">push</span><span class="alto-punctuation">(</span><span class="alto-keyword">const</span> <span class="alto-type">value_type</span> <span class="alto-operator">&amp;</span><span class="alto-variable">value</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+    <span class="alto-type">value_type</span> <span class="alto-function">pop</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+
+    <span class="alto-keyword">friend</span> <span class="alto-type">bool</span> <span class="alto-keyword">operator</span><span class="alto-operator">==</span><span class="alto-punctuation">(</span><span class="alto-keyword">const</span> <span class="alto-type">RingBuffer</span> <span class="alto-operator">&amp;</span><span class="alto-punctuation">,</span> <span class="alto-keyword">const</span> <span class="alto-type">RingBuffer</span> <span class="alto-operator">&amp;</span><span class="alto-punctuation">)</span> <span class="alto-operator">=</span> <span class="alto-keyword">default</span><span class="alto-punctuation">;</span>
+
+<span class="alto-keyword">private</span><span class="alto-operator">:</span>
+    <span class="alto-type">T</span> <span class="alto-variable">data_</span><span class="alto-punctuation">[</span><span class="alto-variable">Capacity</span><span class="alto-punctuation">]</span><span class="alto-punctuation">{</span><span class="alto-punctuation">}</span><span class="alto-punctuation">;</span>
+    <span class="alto-type">size_type</span> <span class="alto-variable">head_</span> <span class="alto-operator">=</span> <span class="alto-number">0</span><span class="alto-punctuation">;</span>
+    <span class="alto-type">size_type</span> <span class="alto-variable">size_</span> <span class="alto-operator">=</span> <span class="alto-number">0</span><span class="alto-punctuation">;</span>
+<span class="alto-punctuation">}</span><span class="alto-punctuation">;</span>
+
+<span class="alto-keyword">template</span> <span class="alto-operator">&lt;</span><span class="alto-keyword">typename</span> <span class="alto-type">T</span><span class="alto-punctuation">,</span> <span class="alto-type">std</span><span class="alto-operator">::</span><span class="alto-type">size_t</span> <span class="alto-variable">Capacity</span><span class="alto-operator">&gt;</span>
+<span class="alto-type">void</span> <span class="alto-type">RingBuffer</span><span class="alto-operator">&lt;</span><span class="alto-type">T</span><span class="alto-punctuation">,</span> <span class="alto-variable">Capacity</span><span class="alto-operator">&gt;</span><span class="alto-operator">::</span><span class="alto-function">push</span><span class="alto-punctuation">(</span><span class="alto-keyword">const</span> <span class="alto-type">value_type</span> <span class="alto-operator">&amp;</span><span class="alto-variable">value</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+    <span class="alto-variable">data_</span><span class="alto-punctuation">[</span><span class="alto-punctuation">(</span><span class="alto-variable">head_</span> <span class="alto-operator">+</span> <span class="alto-variable">size_</span><span class="alto-punctuation">)</span> <span class="alto-operator">%</span> <span class="alto-variable">Capacity</span><span class="alto-punctuation">]</span> <span class="alto-operator">=</span> <span class="alto-variable">value</span><span class="alto-punctuation">;</span>
+    <span class="alto-variable">size_</span> <span class="alto-operator">=</span> <span class="alto-variable">size_</span> <span class="alto-operator">&lt;</span> <span class="alto-variable">Capacity</span> <span class="alto-operator">?</span> <span class="alto-variable">size_</span> <span class="alto-operator">+</span> <span class="alto-number">1</span> <span class="alto-operator">:</span> <span class="alto-variable">size_</span><span class="alto-punctuation">;</span>
+<span class="alto-punctuation">}</span>
+
+<span class="alto-keyword">inline</span> <span class="alto-type">std</span><span class="alto-operator">::</span><span class="alto-type">string_view</span> <span class="alto-function">trim</span><span class="alto-punctuation">(</span><span class="alto-type">std</span><span class="alto-operator">::</span><span class="alto-type">string_view</span> <span class="alto-variable">text</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+    <span class="alto-keyword">while</span> <span class="alto-punctuation">(</span><span class="alto-operator">!</span><span class="alto-variable">text</span><span class="alto-operator">.</span><span class="alto-function">empty</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">&amp;&amp;</span> <span class="alto-variable">text</span><span class="alto-operator">.</span><span class="alto-function">front</span><span class="alto-punctuation">(</span><span class="alto-punctuation">)</span> <span class="alto-operator">==</span> <span class="alto-string">&#039; &#039;</span><span class="alto-punctuation">)</span> <span class="alto-punctuation">{</span>
+        <span class="alto-variable">text</span><span class="alto-operator">.</span><span class="alto-function">remove_prefix</span><span class="alto-punctuation">(</span><span class="alto-number">1</span><span class="alto-punctuation">)</span><span class="alto-punctuation">;</span>
+    <span class="alto-punctuation">}</span>
+    <span class="alto-keyword">return</span> <span class="alto-variable">text</span><span class="alto-punctuation">;</span>
+<span class="alto-punctuation">}</span>
+
+<span class="alto-punctuation">}</span> <span class="alto-comment">// namespace util</span>
+</code></pre>

@@ -216,6 +216,22 @@ fun main() {
     val ratio = total / 2.5
     println(Greeter("Hello").greet(users.first()))
 }',
+            'c' => '#include <stdio.h>
+static int greet(const char *name) {
+    return printf("Hello, %s", name);
+}
+// comment
+int x = 42;',
+            'cpp' => 'namespace app {
+class Greeter {
+public:
+    std::string greet(const std::string &name) const {
+        return "Hello, " + name;
+    }
+};
+}
+// comment
+int x = 42;',
             'csharp' => 'public class Main {
     public static string Greet(string name) {
         return "Hello, " + name;
