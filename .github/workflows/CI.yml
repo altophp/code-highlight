@@ -25,10 +25,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ["8.4", "8.5"]
+        php: ["8.4", "8.5", "8.6"]
     uses: altophp/.github/.github/workflows/tests.yml@main
     with:
       php-version: ${{ matrix.php }}
+      # PHP 8.6 deprecates the enum case Scope::Namespace; renaming it is a 2.0 change.
+      phpunit-args: ${{ matrix.php == '8.6' && '--colors=never --do-not-fail-on-deprecation' || '--colors=never' }}
 
   pygments:
     name: "Pygments comparison"

@@ -25,7 +25,7 @@ namespace Alto\Code\Highlight\Language\C;
  */
 enum CBlockKind
 {
-    case Namespace;
+    case NamespaceBlock;
     case Record;
     case Block;
 

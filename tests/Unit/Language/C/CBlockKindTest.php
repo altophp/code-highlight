@@ -22,7 +22,7 @@ final class CBlockKindTest extends TestCase
 {
     public function testOnlyNamespaceAndRecordBodiesContainDeclarations(): void
     {
-        self::assertTrue(CBlockKind::Namespace->containsDeclarations());
+        self::assertTrue(CBlockKind::NamespaceBlock->containsDeclarations());
         self::assertTrue(CBlockKind::Record->containsDeclarations());
         self::assertFalse(CBlockKind::Block->containsDeclarations());
     }
