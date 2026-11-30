@@ -30,7 +30,7 @@ Filter a generation or capture:
 
 ```bash
 npm run generate -- --language=php
-npm run generate -- --theme=dracula
+npm run generate -- --theme=cardula-dark
 npm run generate -- --language=twig --theme=github-light
 npm run capture -- --language=twig --theme=github-light
 ```

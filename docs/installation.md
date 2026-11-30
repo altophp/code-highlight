@@ -1,12 +1,13 @@
 # Installation
 
-Install Alto Code Highlight in a PHP 8.4 or later application and verify the runtime before adding it to a page.
+Install Alto Code Highlight in a PHP 8.4 or later application and verify the
+runtime before adding it to a page.
 
 ## Requirements
 
 Alto Code Highlight requires:
 
-- PHP 8.4 or later;
+- PHP 8.4 or later (tested on PHP 8.4, 8.5 and 8.6);
 - the `mbstring` extension;
 - the `tokenizer` extension;
 - Composer.
@@ -92,8 +93,9 @@ the script that executes it. A framework bootstrap usually already includes
 ### A language is reported as unsupported
 
 Use an exact identifier from the [language reference](languages.md). The
-highlighter normalizes case and surrounding whitespace, but does not provide
-aliases such as `js`, `ts`, `sh`, `yml`, or `cs`.
+highlighter normalizes case and surrounding whitespace and resolves the
+documented [aliases](languages.md#aliases), but does not provide aliases such
+as `js`, `ts`, `yml`, or `cs`.
 
 ## Next step
 

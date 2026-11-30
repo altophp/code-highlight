@@ -1,6 +1,6 @@
 # Examples
 
-The repository contains one curated, compact source example for each of the 27
+The repository contains one curated, compact source example for each of the 32
 default languages. The same stable inputs drive documentation previews and
 parser checks.
 

@@ -77,6 +77,24 @@ foreach ($stream as $token) {
 configured embedded languages without requiring a theme or choosing an output
 format.
 
+Each token also carries its position in the code passed to `parse()`:
+
+- `offset`: zero-based byte offset where the token starts;
+- `line`: one-based line number, where `\n` ends a line;
+- `column`: zero-based byte offset from the start of that line.
+
+Positions apply to every language, including tokens of an embedded language,
+such as CSS inside HTML or a Markdown fence. They are always relative to the
+complete input, never to the embedded fragment:
+
+```php
+$code = "<style>\nb { color: red; }\n</style>";
+$stream = (new CodeParser())->parse($code, 'html');
+$red = $stream->find(static fn ($token): bool => 'red' === $token->text);
+
+echo $red->offset.' '.$red->line.' '.$red->column; // 19 2 11
+```
+
 `CodeParser` accepts an optional embedding registry and language list. It also
 exposes `registerLanguage()`, `getEmbeddedRegistry()`, and
 `setEmbeddingEnabled()` for the same parser configuration used by
@@ -94,7 +112,7 @@ $highlighter = new Highlighter(
 );
 ```
 
-Passing `null` uses the built-in embedding plans and all 27 default languages.
+Passing `null` uses the built-in embedding plans and all 32 default languages.
 The `languages` argument accepts a list of `LanguageInterface`
 implementations. It replaces the default list rather than extending it; call
 `registerLanguage()` after construction when you only need to add or replace
@@ -188,7 +206,8 @@ try {
 ```
 
 The highlighter lowercases and trims the identifier. It does not infer a
-language from a filename and does not expand aliases.
+language from a filename and expands only the documented
+[aliases](languages.md#aliases).
 
 ## Emit theme CSS once
 
@@ -209,6 +228,8 @@ before rendering the page. See the [built-in theme variants](themes.md).
 
 `Highlighter` also exposes:
 
+- `highlightAnsi()` to render [terminal output](terminal.md) with ANSI escape
+  sequences;
 - `registerLanguage()` to add or replace a parser by its identifier;
 - `getEmbeddedRegistry()` to inspect the active embedding plans;
 - `setEmbeddingEnabled()` to toggle a configured host/target pair.

@@ -17,7 +17,7 @@ embedded languages, and no third-party PHP package dependencies at runtime.
 
 ![PHP highlighted with the Alto Dark theme](docs/assets/examples/alto-dark/php.png)
 
-Core highlighting runs entirely in PHP. It needs no browser runtime, Node.js
+Highlighting runs entirely in PHP. It needs no browser runtime, Node.js
 process, or external service. Its parsers assign semantic scopes, so themes can
 distinguish a function definition from a call or a type definition from a
 reference.
@@ -50,7 +50,8 @@ Install ALTO Code Highlight with Composer:
 composer require alto/code-highlight
 ```
 
-ALTO Code Highlight requires PHP 8.4 or later, Mbstring, and Tokenizer.
+ALTO Code Highlight requires PHP 8.4 or later (tested up to PHP 8.6),
+Mbstring, and Tokenizer.
 Tokenizer is included with PHP; Mbstring is available in most PHP distributions
 but must be enabled.
 
@@ -80,15 +81,18 @@ embedded languages, without requiring a theme or choosing an output format.
 
 ## What it covers
 
-- **27 languages:** the PHP web stack plus common programming, markup, data,
+- **32 languages:** the PHP web stack plus common programming, markup, data,
   configuration, and query languages.
 - **Semantic highlighting:** context-aware scopes for definitions, calls,
   types, variables, constants, and other language concepts.
-- **Embedded languages:** CSS and JavaScript in HTML/SVG, fenced code in
-  Markdown, and language blocks in Twig.
+- **Embedded languages:** CSS and JavaScript in HTML/SVG, TypeScript and JSON
+  scripts in HTML, fenced code in Markdown, code blocks in reStructuredText,
+  and language blocks in Twig.
 - **Line controls:** optional line numbers and selected-line emphasis.
-- **12 built-in variants:** seven theme families, including Alto, GitHub,
-  Dracula, Polar, Cupertino, Noctis, and Solar.
+- **Terminal output:** ANSI escape sequences in theme colors for console
+  applications.
+- **26 built-in variants:** 13 theme families: Alto, Cafein, Cardula,
+  Cupertino, Dusk, Eboo, Edo, GitHub, Midnight, Neo, Polar, Solar, and Versus.
 - **Theme compatibility:** adapters for Highlight.js CSS, Prism CSS, and
   TextMate `.tmTheme` files.
 
@@ -101,6 +105,7 @@ embedded languages, without requiring a theme or choosing an output format.
 | [Examples](docs/examples.md) | Rendered language and theme previews |
 | [Languages](docs/languages.md) | Exact identifiers and language capabilities |
 | [Themes](docs/themes.md) | Built-in variants and visual examples |
+| [Terminal output](docs/terminal.md) | ANSI rendering, color modes, and source safety |
 | [Compatibility](docs/compatibility.md) | Exceptions and supported public boundaries |
 
 The [documentation index](docs/index.md) lists these pages in site navigation
@@ -113,13 +118,17 @@ The complete source examples are available in [`examples/languages/`](examples/l
 Use the lowercase identifier in the second argument to `highlight()`:
 
 ```text
-bash        csharp       css          diff         dockerfile
-dotenv      go           html         http         ini
-java        javascript   json         makefile     markdown
-php         python       ruby         rust         scss
-sql         svg          swift        twig         typescript
+bash        c            cpp          csharp       css
+diff        dockerfile   dotenv       go           html
+http        ini          java         javascript   json
+kotlin      makefile     markdown     php          python
+rst         ruby         rust         scss         sql
+svg         swift        toml         twig         typescript
 xml         yaml
 ```
+
+C and C++ also accept file-extension aliases: `h` for C, and `c++`, `cc`,
+`cxx`, `hpp` or `hxx` for C++.
 
 Choosing `php` parses the source as PHP from its first byte. An opening tag is
 optional:
@@ -132,7 +141,9 @@ $html = $highlighter->highlight(
 ```
 
 The returned text and token positions are relative to the caller's source. The
-legacy `php-snippet` identifier remains an alias for `php`.
+legacy `php-snippet` identifier remains an alias for `php`; `sh` and `zsh` are
+aliases for `bash`, `kt` and `kts` are aliases for `kotlin`, and `rest` is an
+alias for `rst`.
 
 ## Line numbers and highlighted lines
 
@@ -158,10 +169,23 @@ Browse the [built-in theme matrix](docs/themes.md), learn how to
 [create a theme](docs/themes/creating.md), or reuse an existing stylesheet
 through a [theme adapter](docs/themes/adapters.md).
 
+## Terminal output
+
+`highlightAnsi()` renders the same code with ANSI escape sequences, in the
+theme colors, for console commands and CLI scripts:
+
+```php
+echo $highlighter->highlightAnsi($code, 'php', lineNumbers: true).PHP_EOL;
+```
+
+Control characters in the source are removed, so highlighted input cannot
+emit its own escape sequences. See [Terminal output](docs/terminal.md) for
+color modes, Symfony Console usage, and custom styles.
+
 ## Integrations
 
 [alto/twig-code-highlight](https://github.com/altophp/twig-code-highlight)
-adds blocks and filters for Twig applications. The core package remains
+adds blocks and filters for Twig applications. The package remains
 framework-independent and can be used in Symfony controllers, Laravel views,
 static generators, or any PHP rendering pipeline.
 
@@ -181,6 +205,16 @@ composer qa
 ```
 
 Changes to public behavior should include tests and documentation.
+
+`tests/Unit/PygmentsComparisonTest.php` compares token categories with
+[Pygments](https://pygments.org/) through `bin/pygments-tokenize`. Without
+Python 3 and Pygments the comparison is skipped. Set `ALTO_REQUIRE_PYGMENTS=1`
+to make it fail instead; CI installs Pygments 2.21.0 and sets this variable:
+
+```bash
+pip install "pygments==2.21.0"
+ALTO_REQUIRE_PYGMENTS=1 composer test
+```
 
 Language parser fixtures live under `tests/Language/`. Public showcase
 examples under `examples/languages/` are documentation samples rather than

@@ -15,9 +15,9 @@ declare(strict_types=1);
 require __DIR__.'/vendor/autoload.php';
 
 use Alto\Code\Highlight\Highlighter;
-use Alto\Code\Highlight\Theme\DraculaTheme;
+use Alto\Code\Highlight\Theme\CardulaTheme;
 
-$highlighter = new Highlighter(new DraculaTheme());
+$highlighter = new Highlighter(new CardulaTheme());
 
 $code = <<<'PHP'
 <?php
@@ -32,7 +32,7 @@ echo $highlighter->highlightAnsi($code, 'php').PHP_EOL;
 ```
 
 Run the script in a terminal: keywords, strings, and names appear in the
-Dracula colors. The returned string has no trailing line break.
+Cardula Dark colors. The returned string has no trailing line break.
 
 The method accepts the arguments of `highlight()` plus a color mode. The call
 below names every argument; the optional ones show their default values:
