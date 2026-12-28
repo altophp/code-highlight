@@ -1,20 +1,39 @@
 # Languages
 
-The default registry contains 32 languages. Pass the identifier in the
-**Identifier** column to `Highlighter::highlight()`.
+Each language has its own parser, selected by a lowercase identifier: `php`,
+`html`, `kotlin`. The parser gives each token a scope by its role, so a
+function definition, a call, and a type reference get different classes in
+any language.
 
-Identifiers are case-insensitive after trimming. Bash, Kotlin, C, C++ and
-reStructuredText accept aliases, listed under [Aliases](#aliases). Other
-languages have no short aliases: use `javascript`, not `js`; `typescript`, not
-`ts`; `yaml`, not `yml`; and `csharp`, not `cs`.
+```php
+use Alto\Code\Highlight\Language\Languages;
 
-Read [Embedded languages](languages/embedded.md) for HTML, SVG, Markdown, and
-Twig delegation. Read [C](languages/c.md), [C++](languages/cpp.md) and
-[Kotlin](languages/kotlin.md) for the constructs these parsers recognize, and
-[TOML](languages/toml.md) and [reStructuredText](languages/rst.md) for the
-scopes emitted for those documents.
+$identifiers = array_map(
+    static fn ($language): string => $language->getIdentifier(),
+    Languages::getDefaultLanguages(),
+);
+sort($identifiers);
 
-## Default registry
+echo count($identifiers).PHP_EOL;
+echo wordwrap(implode(' ', $identifiers), 64);
+```
+
+```text
+32
+bash c cpp csharp css diff dockerfile dotenv go html http ini
+java javascript json kotlin makefile markdown php python rst
+ruby rust scss sql svg swift toml twig typescript xml yaml
+```
+
+Pass the identifier to `highlight()`, `highlightAnsi()`, or `parse()`. Each
+language has a sample file in `examples/languages/`, named after its
+identifier.
+
+## Default languages
+
+Each language, with the sample file its examples come from:
+
+<!-- altophp.com builds one page per language from this table: keep its six columns and their order. -->
 
 | Language | Identifier | Category | Typical extension | Parsing focus | Example |
 |---|---|---|---|---|---|
@@ -51,92 +70,111 @@ scopes emitted for those documents.
 | XML | `xml` | Markup | `.xml` | Tags, attributes, processing instructions, and CDATA | [Source](https://github.com/altophp/code-highlight/blob/main/examples/languages/xml.xml) |
 | YAML | `yaml` | Data | `.yaml` | Block and flow mappings, sequences, anchors, aliases, values, and comments | [Source](https://github.com/altophp/code-highlight/blob/main/examples/languages/yaml.yaml) |
 
-The source files above are the canonical compact documentation examples.
-See [Examples](examples.md) for generated previews.
+Each language has a page with its sample highlighted in every theme. The
+pages of [C](languages/c.md), [C++](languages/cpp.md),
+[Kotlin](languages/kotlin.md), [reStructuredText](languages/rst.md), and
+[TOML](languages/toml.md) add notes on the rules their parsers follow.
 
 ## Aliases
 
-| Alias | Identifier |
-|---|---|
+Some languages also answer to the names of their file extensions or
+dialects:
+
+| Alias | Language |
+| --- | --- |
 | `sh`, `zsh` | `bash` |
-| `kt`, `kts` | `kotlin` |
 | `h` | `c` |
 | `c++`, `cc`, `cxx`, `hpp`, `hxx` | `cpp` |
 | `rest` | `http` |
+| `kt`, `kts` | `kotlin` |
+| `php-snippet` | `php` |
 
-The `zsh` alias highlights input with the Bash grammar, so zsh-only syntax,
-such as parameter flags like `${(f)var}` or glob qualifiers like `*(.)`, is not
-specifically recognized. `h` resolves to C rather than C++;
-[C header files](languages/c.md#header-files) explains why. A language
-registered with the same identifier as an alias takes precedence over the
-alias.
+An alias gives the same result as its language, with the language's CSS
+class: `kt` renders `language-kotlin`. `Languages::getDefaultAliases()`
+returns this list.
 
-## PHP snippets without an opening tag
+- `zsh` reads the source with the Bash grammar: zsh-only syntax, such as
+  `${(f)var}` or `*(.)`, highlights as Bash would.
+- `h` resolves to C; pass `cpp` for a C++ header, as
+  [C header files](languages/c.md#header-files) explains.
+- A language registered under an alias's name takes precedence over the
+  alias.
 
-Selecting `php` parses PHP from the first byte, including when the opening tag
-is omitted:
+Other short names stay unknown: write `javascript`, `typescript`, `yaml`, and
+`csharp` in full.
 
-```php
-$html = $highlighter->highlight(
-    '$total = array_sum($prices);',
-    'php',
-);
-```
+## Custom languages
 
-Any synthetic context required by PHP's native tokenizer is absent from the
-returned stream, so text, byte offsets, lines, and columns describe the exact
-source supplied by the caller.
-
-The historical `php-snippet` identifier remains a compatibility alias for
-`php`; it is not a separate registered language. New code should use `php`.
-
-## Register a custom language
-
-Custom parsers implement `LanguageInterface` and return a `ParsedStream`:
+A language is a class that implements `LanguageInterface`: `getIdentifier()`
+returns its identifier, and `parse()` returns a `ParsedStream` of tokens.
+`registerLanguage()` adds it to a highlighter or a parser:
 
 ```php
+use Alto\Code\Highlight\CodeParser;
 use Alto\Code\Highlight\Language\LanguageInterface;
 use Alto\Code\Highlight\Parser\ParsedStream;
 use Alto\Code\Highlight\Parser\ParsedToken;
 use Alto\Code\Highlight\Scope;
 
-final class MyLanguage implements LanguageInterface
+final class LogLanguage implements LanguageInterface
 {
     public function getIdentifier(): string
     {
-        return 'my-language';
+        return 'log';
     }
 
     public function parse(string $code): ParsedStream
     {
-        return new ParsedStream([
-            new ParsedToken($code, Scope::MarkupText),
-        ]);
+        $tokens = [];
+        $parts = preg_split('/(ERROR|INFO)/', $code, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+
+        foreach ($parts as $part) {
+            $tokens[] = new ParsedToken($part, match ($part) {
+                'ERROR' => Scope::DiagnosticError,
+                'INFO' => Scope::DiagnosticInfo,
+                default => Scope::MarkupText,
+            });
+        }
+
+        return new ParsedStream($tokens);
     }
 }
 
-$highlighter->registerLanguage(new MyLanguage());
+$parser = new CodeParser();
+$parser->registerLanguage(new LogLanguage());
+
+foreach ($parser->parse("ERROR disk full\nINFO retrying", 'log') as $token) {
+    printf("%s %s, line %d\n", json_encode($token->text), $token->scope->value, $token->line);
+}
 ```
 
-Registering an existing identifier replaces that parser on the highlighter
-instance. Theme authors style the generic semantic scopes emitted by parsers;
-see [Creating a theme](themes/creating.md).
+```text
+"ERROR" diagnostic.error, line 1
+" disk full\n" markup.text, line 1
+"INFO" diagnostic.info, line 2
+" retrying" markup.text, line 2
+```
 
-## Extension contract
+The parser contract:
 
-Custom parsers implement `LanguageInterface` and return a `ParsedStream` made
-of `ParsedToken` values. `StreamBuilder`, `TokenType`, and `Scope` are
-supported building blocks. `Languages::getDefaultLanguages()` returns the
-built-in registry, and `Languages::getDefaultAliases()` returns the built-in
-aliases.
+- The token texts, joined in order, must give back the source exactly.
+- The parser leaves positions out: `CodeParser` sets `offset`, `line`, and
+  `column` from the token texts. When a text differs from the source at its
+  place, that token and the ones after it keep the positions the parser set.
+- Return a lowercase identifier: the highlighter lowercases the identifier
+  it receives before it looks the language up.
+- Registering an identifier that exists replaces that parser, on this
+  highlighter or parser only.
 
-Token texts must rebuild the parsed code exactly, in source order. Parsers do
-not need to compute token positions: `CodeParser` assigns `offset`, `line`, and
-`column` from the token texts. If a token text differs from the source at its
-expected position, that token and the following ones keep the positions set by
-the parser.
+A theme styles the scopes a parser emits; [Creating a
+theme](themes/creating.md) lists them. A language that hands parts of its
+source to other parsers also implements `EmbeddedLanguageCapable`, as the
+[embedded languages](languages/embedded.md) do.
 
-Embedded parsers use `EmbeddedLanguageCapable`, `EmbeddedLanguageContext`, and
-the public types under `Alto\Code\Highlight\Embedded`. Their documented
-constructors and methods follow the same compatibility promise described in
-[Compatibility](compatibility.md).
+## Limits and failures
+
+- Throws `Alto\Code\Highlight\Exception\LanguageNotFoundException` when the
+  identifier matches no language and no alias.
+- `Highlighter` and `CodeParser` throw `InvalidArgumentException` when the
+  `languages` list holds an object that does not implement
+  `LanguageInterface`.

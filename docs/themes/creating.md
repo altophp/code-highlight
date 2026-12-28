@@ -1,20 +1,27 @@
 # Creating a theme
 
-A theme implements `ThemeInterface`. It maps Alto's semantic scopes to CSS
-class names and returns the stylesheet that defines those classes.
+A theme is a class that implements `ThemeInterface`: it gives each scope a
+CSS class, and returns the stylesheet that colors those classes. Write one to
+match the colors of your site, or to group scopes your own way.
 
-## Complete theme
+## Scopes and classes
 
-The following theme covers every current `Scope`, styles the highlighter
-container, and includes the structural line-number classes:
+A scope names the role a piece of code plays in any language:
+`function.definition` for the name in `function total()`, `def total():`, or
+`fun total()`. The `Scope` enum lists the 49 scopes, and a theme styles roles
+without knowing which parser produced them.
+
+`getCssClasses()` returns an array keyed by scope value, such as
+`'function.definition'`, whose values are class names. Several scopes can
+share a class. Give the classes a prefix of your own, such as `ocean-`: it
+keeps them apart from the classes of your application.
+
+## A complete theme
+
+This theme maps every scope to one of 18 classes, styles the
+`.alto-highlight` container, and styles the line number classes:
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Highlight;
-
 use Alto\Code\Highlight\Scope;
 use Alto\Code\Highlight\ThemeInterface;
 
@@ -151,80 +158,59 @@ final class OceanTheme implements ThemeInterface
 CSS;
     }
 }
+
+echo count((new OceanTheme())->getCssClasses());
 ```
 
-Use it like a built-in theme:
+```text
+49
+```
+
+The `match` lists every case of `Scope`: when a later release adds a scope,
+it throws `UnhandledMatchError`, and you know which scope to place.
+
+Use it as a built-in theme:
 
 ```php
+// Continued from the previous snippet.
+
 use Alto\Code\Highlight\Highlighter;
-use App\Highlight\OceanTheme;
 
-$theme = new OceanTheme();
-$highlighter = new Highlighter($theme);
+$highlighter = new Highlighter(new OceanTheme());
 
-echo '<style>'.$theme->getStylesheet().'</style>';
-echo $highlighter->highlight($code, 'php', lineNumbers: true);
+echo PHP_EOL.$highlighter->highlight('<?php echo "<script>";', 'php', lineNumbers: true, highlightLines: [1]);
 ```
 
-## Semantic scopes, not lexer tokens
-
-A lexer token records an exact piece of source text. A semantic scope records
-the role that text plays across languages. For example, PHP, Go, and Python
-parsers can all emit `Scope::FunctionDefinition` even though their lexical
-rules differ. Themes style the shared semantic role and do not need to know
-which parser produced it.
-
-Keep token class names theme-specific. A prefix such as `ocean-` avoids
-collisions with application classes and lets two theme stylesheets coexist
-without accidentally restyling generic names such as `.string` or `.keyword`.
-
-## Verify the implementation
-
-At minimum, test these contracts:
-
-```php
-$theme = new OceanTheme();
-$classes = $theme->getCssClasses();
-
-foreach (Scope::cases() as $scope) {
-    assert(isset($classes[$scope->value]));
-}
-
-$highlighter = new Highlighter($theme);
-$html = $highlighter->highlight(
-    '<?php echo "<script>";',
-    'php',
-    lineNumbers: true,
-    highlightLines: [1],
-);
-
-assert(str_contains($html, '&lt;?php'));
-assert(str_contains($html, '&lt;script&gt;'));
-assert(str_contains($html, 'alto-line-number'));
-assert(str_contains($html, 'alto-highlighted'));
+```html
+<pre class="alto-highlight language-php"><code class="language-php"><span class="alto-line-number alto-highlighted">   1</span> <span class="ocean-meta">&lt;?php </span><span class="ocean-keyword">echo</span> <span class="ocean-string">&quot;&lt;script&gt;&quot;</span><span class="ocean-punctuation">;</span></code></pre>
 ```
 
-Also review the theme in a browser:
+The source stays escaped, the tokens take the `ocean-` classes, and the
+line number keeps its structural classes.
 
-- confirm readable contrast for every semantic color;
-- test long lines and `.alto-highlight` horizontal overflow;
-- test line numbers and selected-line numbers;
-- test markup, strings, comments, definitions, calls, and diff scopes;
-- confirm that source text reconstructs exactly after stripping generated
-  markup.
+## The contract
 
-The canonical samples in [Examples](../examples.md) provide stable inputs for
-visual review.
+`ThemeInterface` has four methods:
 
-## Extension contract
+- `getName()`: the name shown to people, such as `Ocean Dark`.
+- `isDark()`: `true` for a dark background.
+- `getCssClasses()`: a class for each scope value. A scope missing from the
+  array gets the `alto-default` class. A scope mapped to `''` stays plain
+  text, without a `<span>`; whitespace always does.
+- `getStylesheet()`: the CSS for those classes and for the `.alto-highlight`
+  container.
 
-Custom themes implement `ThemeInterface`. The `Scope` enum and its string
-values form the semantic vocabulary supplied to themes. The built-in theme
-classes and the Highlight.js, Prism, and TextMate adapters are supported
-public implementations.
+The [terminal output](../terminal.md) reads the same stylesheet: keep colors
+in hexadecimal or `rgb()` so they reach the terminal too.
 
-The interface requires `getName()`, `isDark()`, `getCssClasses()`, and
-`getStylesheet()`. Every current `Scope` needs a class mapping; the stylesheet
-then defines those classes for the generated HTML.
+## Review the theme
 
-See [Compatibility](../compatibility.md) for the semantic-versioning boundary.
+Check, in a browser:
+
+- the contrast of every color against the background;
+- a long line, and the horizontal scroll of `.alto-highlight`;
+- line numbers, and highlighted line numbers;
+- markup, strings, comments, definitions, calls, and diff lines.
+
+The sample files of `examples/languages/` give stable inputs for each
+language, and [Examples](../examples.md) shows them in the built-in themes.

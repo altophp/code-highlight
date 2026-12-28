@@ -5,6 +5,10 @@ documents, including the Sphinx roles and directives used by Python, PHP, and
 Symfony documentation.
 
 ```php
+use Alto\Code\Highlight\Highlighter;
+use Alto\Code\Highlight\Theme\AltoTheme;
+
+$highlighter = new Highlighter(new AltoTheme());
 $source = <<<'RST'
 Installation
 ============

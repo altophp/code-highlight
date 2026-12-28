@@ -4,6 +4,10 @@ The `toml` parser highlights [TOML v1.0.0](https://toml.io/en/v1.0.0)
 documents such as `Cargo.toml`, `pyproject.toml`, and application settings.
 
 ```php
+use Alto\Code\Highlight\Highlighter;
+use Alto\Code\Highlight\Theme\AltoTheme;
+
+$highlighter = new Highlighter(new AltoTheme());
 $source = <<<'TOML'
 [package]
 name = "alto"

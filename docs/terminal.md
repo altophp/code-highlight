@@ -1,155 +1,147 @@
 # Terminal output
 
-`Highlighter::highlightAnsi()` renders source code as text with ANSI escape
-sequences. Console commands, terminal user interfaces, and CLI scripts can
-print the result directly. It uses the same parser, languages, and theme as
-`highlight()`.
-
-## Print highlighted code
+`highlightAnsi()` renders source code for a terminal: the same tokens as
+`highlight()`, colored with ANSI escape sequences in the theme's colors.
+Console commands and CLI scripts print the result as it is.
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-require __DIR__.'/vendor/autoload.php';
-
 use Alto\Code\Highlight\Highlighter;
 use Alto\Code\Highlight\Theme\CardulaTheme;
 
 $highlighter = new Highlighter(new CardulaTheme());
 
-$code = <<<'PHP'
-<?php
+$ansi = $highlighter->highlightAnsi('echo "Hi";', 'php');
 
-function greet(string $name): string
-{
-    return "Hello, {$name}";
-}
-PHP;
-
-echo $highlighter->highlightAnsi($code, 'php').PHP_EOL;
+echo str_replace("\e", '\e', $ansi);
 ```
 
-Run the script in a terminal: keywords, strings, and names appear in the
-Cardula Dark colors. The returned string has no trailing line break.
-
-The method accepts the arguments of `highlight()` plus a color mode. The call
-below names every argument; the optional ones show their default values:
-
-```php
-use Alto\Code\Highlight\Ansi\AnsiColorMode;
-
-$output = $highlighter->highlightAnsi(
-    code: $code,
-    language: 'php',
-    lineNumbers: false,
-    highlightLines: [],
-    colorMode: AnsiColorMode::TrueColor,
-);
+```text
+\e[38;2;255;121;198mecho\e[0m \e[38;2;241;250;140m"Hi"\e[0m\e[38;2;248;248;242m;\e[0m
 ```
 
-Language identifiers resolve exactly as in `highlight()`. Unknown identifiers
-throw `LanguageNotFoundException`.
+The examples on this page replace the escape character with `\e` to show the
+sequences; in your command, print `$ansi` itself. The string has no trailing
+line break.
+
+`highlightAnsi()` takes the arguments of `highlight()` and a color mode:
+
+- `code` (string): the source.
+- `language` (string): a language identifier, resolved as for `highlight()`.
+- `lineNumbers` (bool, `false`): starts each line with its number.
+- `highlightLines` (`list<int>`, `[]`): line numbers, from 1, shown bold.
+- `colorMode` (`AnsiColorMode`, `AnsiColorMode::TrueColor`): 24-bit colors,
+  or the nearest of 256.
 
 ## Theme colors
 
-The terminal styles come from the theme stylesheet. For each scope, the
-highlighter reads the rules that target the scope's CSS classes and keeps four
+The terminal colors come from the theme stylesheet. For each scope, the
+highlighter reads the rules that target the scope's class and keeps four
 declarations:
 
 | CSS declaration | Terminal attribute |
-|---|---|
+| --- | --- |
 | `color` | Foreground color |
 | `font-weight` of `bold`, `bolder`, or 600 and above | Bold |
 | `font-style` of `italic` or `oblique` | Italic |
-| `text-decoration` containing `underline` | Underline |
+| `text-decoration` with `underline` | Underline |
 
-Colors written as hexadecimal values or `rgb()` are supported. Named colors
-such as `slategray` are ignored, and the token keeps the terminal default
-color. Built-in themes and stylesheets loaded through
-[theme adapters](themes/adapters.md) work the same way.
+Colors written in hexadecimal or `rgb()` become terminal colors. A named
+color such as `slategray` leaves the token in the terminal's default color.
+The built-in themes and the [theme adapters](themes/adapters.md) work the
+same way.
 
-The output never sets a background color. Whitespace and text without a style
-keep the terminal's own colors. Choose a dark theme for a dark terminal and a
-light theme for a light one.
+The output sets no background: whitespace and unstyled text keep the
+terminal's own colors. Choose a dark theme for a dark terminal and a light
+theme for a light one.
 
 ## Color modes
 
-`AnsiColorMode::TrueColor` emits the exact theme colors as 24-bit sequences.
-Most current terminals support them.
-
-`AnsiColorMode::Xterm256` maps each color to the closest entry of the xterm
-256-color palette, for terminals without 24-bit support:
+`AnsiColorMode::TrueColor` writes the exact theme colors as 24-bit
+sequences. For a terminal limited to 256 colors, `AnsiColorMode::Xterm256`
+picks the nearest entry of the xterm palette:
 
 ```php
 use Alto\Code\Highlight\Ansi\AnsiColorMode;
+use Alto\Code\Highlight\Highlighter;
+use Alto\Code\Highlight\Theme\CardulaTheme;
 
-$colorMode = 'truecolor' === getenv('COLORTERM') || '24bit' === getenv('COLORTERM')
-    ? AnsiColorMode::TrueColor
-    : AnsiColorMode::Xterm256;
+$highlighter = new Highlighter(new CardulaTheme());
 
-echo $highlighter->highlightAnsi($code, 'php', colorMode: $colorMode).PHP_EOL;
+$ansi = $highlighter->highlightAnsi('echo "Hi";', 'php', colorMode: AnsiColorMode::Xterm256);
+
+echo str_replace("\e", '\e', $ansi);
 ```
 
-The highlighter does not inspect the environment itself. The calling
-application decides whether its output supports colors.
+```text
+\e[38;5;212mecho\e[0m \e[38;5;228m"Hi"\e[0m\e[38;5;255m;\e[0m
+```
+
+The highlighter reads no environment variable: your application chooses the
+mode, for example from `COLORTERM`, which terminals with 24-bit colors set to
+`truecolor` or `24bit`.
 
 ## Line numbers
 
-`lineNumbers: true` prefixes every line with its number, right-aligned on four
-columns and dimmed. Numbers listed in `highlightLines` are bold instead:
+`lineNumbers: true` starts each line with its number, right-aligned on four
+characters and dimmed. The numbers listed in `highlightLines` are bold
+instead:
 
 ```php
-echo $highlighter->highlightAnsi(
-    $code,
-    'php',
-    lineNumbers: true,
-    highlightLines: [5],
-).PHP_EOL;
+use Alto\Code\Highlight\Highlighter;
+use Alto\Code\Highlight\Theme\CardulaTheme;
+
+$highlighter = new Highlighter(new CardulaTheme());
+
+$ansi = $highlighter->highlightAnsi("\$a = 1;\n\$b = 2;", 'php', lineNumbers: true, highlightLines: [2]);
+
+echo str_replace("\e", '\e', $ansi);
 ```
+
+```text
+\e[2m   1\e[0m \e[38;2;139;233;253m$a\e[0m \e[38;2;255;121;198m=\e[0m \e[38;2;189;147;249m1\e[0m\e[38;2;248;248;242m;\e[0m
+\e[1m   2\e[0m \e[38;2;139;233;253m$b\e[0m \e[38;2;255;121;198m=\e[0m \e[38;2;189;147;249m2\e[0m\e[38;2;248;248;242m;\e[0m
+```
+
+Each styled segment ends with a reset, also before every line break, so no
+style runs into the next line or into later output.
 
 ## Source safety
 
-Source text may come from users, files, or logs. Before rendering, the
-highlighter removes the control characters a terminal could interpret: ESC,
-BEL, backspace, carriage return, the C1 controls, and the rest of the C0 range.
-Tabs and line feeds are kept. Invalid UTF-8 bytes are replaced with `?`.
+Source text can come from users, files, or logs. Before rendering, the
+highlighter removes the control characters a terminal would act on: ESC, BEL,
+backspace, carriage return, and the rest of the C0 and C1 ranges. Tabs and
+line feeds stay, and invalid UTF-8 bytes become `?`. An escape sequence in
+the source prints as visible text:
 
-A source line such as `"\e[2J"` is therefore printed as the visible text
-`[2J` and cannot clear the screen, change the window title, or rewrite
-previous lines.
+```php
+use Alto\Code\Highlight\Highlighter;
+use Alto\Code\Highlight\Theme\CardulaTheme;
 
-Every styled segment ends with a reset sequence, including before each line
-break. Styles do not leak into the following line or into later output.
+$highlighter = new Highlighter(new CardulaTheme());
+
+$ansi = $highlighter->highlightAnsi("echo \"\e[2J\";", 'php');
+
+echo str_replace("\e", '\e', $ansi);
+```
+
+```text
+\e[38;2;255;121;198mecho\e[0m \e[38;2;241;250;140m"[2J"\e[0m\e[38;2;248;248;242m;\e[0m
+```
+
+The `\e[2J` of the source, which clears the screen, prints as `[2J`.
 
 ## Symfony Console
 
-Symfony Console parses `<tag>` markup in output text. Write the highlighted
-code with `OUTPUT_RAW` so markup-like source such as `<div>` stays intact, and
-fall back to plain text when the output is not decorated:
-
-```php
-use Symfony\Component\Console\Output\OutputInterface;
-
-if ($output->isDecorated()) {
-    $output->writeln(
-        $highlighter->highlightAnsi($code, 'php'),
-        OutputInterface::OUTPUT_RAW,
-    );
-} else {
-    $output->writeln($code, OutputInterface::OUTPUT_RAW);
-}
-```
+Symfony Console reads `<tag>` markup in the text it writes, and would turn a
+`<div>` of the source into a style. Write the highlighted code with
+`$output->writeln($ansi, OutputInterface::OUTPUT_RAW)` to keep it as it is.
+When `$output->isDecorated()` returns `false`, as with output piped to a
+file, write the source without colors instead, also with `OUTPUT_RAW`.
 
 ## Custom terminal styles
 
-`AnsiTheme` holds the style of each scope. `AnsiTheme::fromTheme()` builds it
-from a theme; the constructor accepts explicit styles keyed by scope value.
-`fromTheme($theme, 'json')` also applies the stylesheet rules scoped to that
-language, such as `.language-json .github-dark-attribute`; `highlightAnsi()`
-passes its language.
-Render a parsed stream with `AnsiRenderer`:
+To style the terminal without a CSS theme, give each scope an `AnsiStyle`
+in an `AnsiTheme`, then render a parsed stream with `AnsiRenderer`:
 
 ```php
 use Alto\Code\Highlight\Ansi\AnsiRenderer;
@@ -158,22 +150,35 @@ use Alto\Code\Highlight\Ansi\AnsiTheme;
 use Alto\Code\Highlight\CodeParser;
 use Alto\Code\Highlight\Scope;
 
-$keyword = new AnsiStyle('#d73a49', bold: true);
-
 $theme = new AnsiTheme([
     Scope::Comment->value => new AnsiStyle('#6a737d', italic: true),
-    Scope::Keyword->value => $keyword,
-    Scope::KeywordControl->value => $keyword,
-    Scope::KeywordDeclaration->value => $keyword,
+    Scope::KeywordControl->value => new AnsiStyle('#d73a49', bold: true),
     Scope::String->value => new AnsiStyle('#032f62'),
 ]);
 
-$stream = (new CodeParser())->parse($code, 'php');
+$stream = (new CodeParser())->parse('echo "Hi"; // greet', 'php');
 
-echo (new AnsiRenderer($theme))->render($stream, lineNumbers: true).PHP_EOL;
+echo str_replace("\e", '\e', (new AnsiRenderer($theme))->render($stream));
 ```
 
-Each `Scope` case is looked up on its own: `Scope::KeywordControl` does not
-fall back to the `Scope::Keyword` style. Scopes without a style keep the
-terminal default. `AnsiStyle` accepts `#rgb` or `#rrggbb` colors and throws
-`InvalidArgumentException` for any other value.
+```text
+\e[38;2;215;58;73;1mecho\e[0m \e[38;2;3;47;98m"Hi"\e[0m; \e[38;2;106;115;125;3m// greet\e[0m
+```
+
+- `AnsiStyle` takes a `#rgb` or `#rrggbb` color, or `null`, and the `bold`,
+  `italic`, and `underline` flags, all `false` by default.
+- `AnsiTheme` looks each scope up on its own: a style for `Scope::Keyword`
+  leaves `Scope::KeywordControl` unstyled. A scope without a style keeps the
+  terminal's default color, as the `;` above.
+- `AnsiTheme::fromTheme($theme, 'json')` builds the styles from a CSS theme,
+  with the rules the stylesheet scopes to that language, such as
+  `.language-json`. `highlightAnsi()` calls it for you.
+- `AnsiRenderer` takes the color mode as its second argument, and `render()`
+  takes `lineNumbers` and `highlightLines` as `highlightAnsi()` does.
+
+## Limits and failures
+
+- Throws `Alto\Code\Highlight\Exception\LanguageNotFoundException` when the
+  identifier matches no language and no alias.
+- `AnsiStyle` throws `InvalidArgumentException` for a color other than
+  `#rgb` or `#rrggbb`, such as `slategray`.

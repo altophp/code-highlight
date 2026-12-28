@@ -1,18 +1,32 @@
 # Themes
 
-Alto Code Highlight includes 13 theme families and 26 selectable variants. A
-theme maps semantic scopes to CSS classes and provides the stylesheet for those
-classes.
+A theme gives each scope a CSS class, and the stylesheet that colors those
+classes. The highlighter writes the classes into the HTML; the page loads the
+stylesheet once.
 
-Continue with:
+```php
+use Alto\Code\Highlight\Theme\GitHubTheme;
 
-- [Adapters](themes/adapters.md) for local Highlight.js, Prism, or TextMate themes.
-- [Creating](themes/creating.md) to implement a theme from semantic scopes.
+$theme = new GitHubTheme(dark: false);
 
-## Built-in variants
+printf("%s, %s\n", $theme->getName(), $theme->isDark() ? 'dark' : 'light');
+echo $theme->getCssClasses()['keyword'];
+```
+
+```text
+GitHub Light, light
+github-light-keyword
+```
+
+ALTO Code Highlight ships 13 theme families, most with a dark and a light
+variant. You can also reuse a Highlight.js, Prism, or TextMate theme through
+the [theme adapters](themes/adapters.md), or write your own, as in
+[Creating a theme](themes/creating.md).
+
+## Built-in themes
 
 | Family | Variant | Mode | Constructor |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Alto | Alto Dark | Dark | `new AltoTheme()` |
 | Alto | Alto Light | Light | `new AltoTheme(dark: false)` |
 | Cafein | Cafein Dark | Dark | `new CafeinTheme()` |
@@ -40,21 +54,20 @@ Continue with:
 | Versus | Versus Dark | Dark | `new VersusTheme()` |
 | Versus | Versus Light | Light | `new VersusTheme(dark: false)` |
 
-All classes live in the `Alto\Code\Highlight\Theme` namespace. Solar is the
-only dual-mode family whose constructor defaults to its light variant. Dusk
-Mirage is a softer dark variant; combining `mirage: true` with `dark: false`
-throws an `InvalidArgumentException`. `ThemeInterface::isDark()` reports the
-selected mode.
+The classes live in the `Alto\Code\Highlight\Theme` namespace. Without
+arguments, a constructor gives the dark variant, except `SolarTheme`, which
+gives Solar Light. `PolarTheme` has a single, dark variant, and Dusk Mirage
+is a softer dark variant of Dusk.
 
-## Credits
+### Credits
 
 | Family | Inspired by |
-|---|---|
+| --- | --- |
 | Alto | Original palette on the ALTO brand surfaces |
 | Cafein | Catppuccin Mocha and Latte |
 | Cardula | Dracula Theme, and Alucard for the light variant |
 | Cupertino | Original palette in the style of macOS code editors |
-| Dusk | Ayu dark, mirage and light |
+| Dusk | Ayu dark, mirage, and light |
 | Eboo | Night Owl and Light Owl |
 | Edo | Tokyo Night and Tokyo Night Light |
 | GitHub | GitHub Primer color system |
@@ -64,76 +77,73 @@ selected mode.
 | Solar | Solarized |
 | Versus | Visual Studio Code Dark Modern and Light Modern |
 
-[NOTICE](../NOTICE) lists the authors, sources and licenses of the original
-color schemes.
+The [NOTICE](../NOTICE) file lists the authors, sources, and licenses of the
+original color schemes.
 
-## Deprecated classes
+## Use a theme
 
-`DraculaTheme` and `NoctisTheme` are deprecated since 1.2 and are not counted
-above. `DraculaTheme` renders Cardula Dark under its former name and
-`dracula-` CSS classes. `NoctisTheme` keeps its former palettes, names, and
-`noctis-dark-` and `noctis-light-` classes; `MidnightTheme` uses updated
-palettes. Existing stylesheets keep working.
-Switch to `CardulaTheme` and `MidnightTheme` before 2.0, and regenerate the
-stylesheet: the new classes use the `cardula-dark-`, `cardula-light-`,
-`midnight-dark-` and `midnight-light-` prefixes.
+Give the theme to the highlighter, and put its stylesheet once in the page:
+in the `<head>`, or in a CSS file your page links, as in
+[Getting started](getting-started.md). The stylesheet styles the
+`.alto-highlight` container and every token class, so one stylesheet serves
+all the code blocks of the page.
 
-## Select and render a theme
+Keep the HTML and the stylesheet of the same theme together: each variant
+has its own class names.
 
 ```php
-use Alto\Code\Highlight\Highlighter;
 use Alto\Code\Highlight\Theme\GitHubTheme;
 
-$theme = new GitHubTheme(dark: false);
-$highlighter = new Highlighter($theme);
-
-$stylesheet = $theme->getStylesheet();
-$codeBlock = $highlighter->highlight($code, 'php');
+foreach ([new GitHubTheme(), new GitHubTheme(dark: false)] as $theme) {
+    printf("%-12s %s\n", $theme->getName(), $theme->getCssClasses()['keyword']);
+}
 ```
 
-Place `$stylesheet` once in the document `<head>` or in an application CSS
-asset. Then render any number of blocks with `$codeBlock`. The stylesheet
-styles the shared `.alto-highlight` container and the theme's token classes.
-
-To switch themes, select a theme before rendering:
-
-```php
-use Alto\Code\Highlight\Theme\AltoTheme;
-
-$dark = 'dark' === $requestedMode;
-$theme = new AltoTheme(dark: $dark);
-$highlighter = new Highlighter($theme);
+```text
+GitHub Dark  github-dark-keyword
+GitHub Light github-light-keyword
 ```
 
-Use a corresponding stylesheet and highlighter together. HTML generated with
-one theme can contain different token class names from HTML generated with
-another.
+To follow the reader's dark or light preference, render the page with the
+variant you choose on the server, and its stylesheet: a highlighter holds
+one theme.
 
-## Featured comparison
+## Previews
 
-The same PHP example rendered with the four primary documentation variants:
+The same PHP example in the two Alto and the two GitHub variants:
 
 | Alto Dark | Alto Light |
-|---|---|
+| --- | --- |
 | ![PHP highlighted with Alto Dark](assets/examples/alto-dark/php.png) | ![PHP highlighted with Alto Light](assets/examples/alto-light/php.png) |
 
 | GitHub Dark | GitHub Light |
-|---|---|
+| --- | --- |
 | ![PHP highlighted with GitHub Dark](assets/examples/github-dark/php.png) | ![PHP highlighted with GitHub Light](assets/examples/github-light/php.png) |
 
-The full PHP, Twig, HTML, JavaScript, and CSS matrix is available in
-[Examples](examples.md).
+[Examples](examples.md) shows Twig, HTML, JavaScript, and CSS in the same
+four variants.
 
-## Line numbers and selected lines
+## Line numbers
 
-The highlighter emits structural `alto-line-number` and `alto-highlighted`
-classes when those options are enabled. Built-in theme stylesheets do not
-define their layout. Add application CSS for those classes as shown in
-[Getting started](getting-started.md#highlighterhighlight).
+The built-in stylesheets color the tokens and leave the line number classes,
+`alto-line-number` and `alto-highlighted`, to your own CSS: see
+[Style the numbers](highlight-code.md#style-the-numbers).
 
-## Other theme sources
+## Limits and failures
 
-- Use [theme adapters](themes/adapters.md) for local Highlight.js, Prism, or
-  TextMate theme files.
-- Follow [Creating a theme](themes/creating.md) to implement
-  `ThemeInterface` directly.
+`DuskTheme` throws `InvalidArgumentException` when `mirage: true` comes with
+`dark: false`, because Dusk Mirage is a dark variant:
+
+```php
+use Alto\Code\Highlight\Theme\DuskTheme;
+
+try {
+    new DuskTheme(dark: false, mirage: true);
+} catch (InvalidArgumentException $exception) {
+    echo $exception->getMessage();
+}
+```
+
+```text
+Dusk Mirage is a dark variant: "mirage: true" cannot be combined with "dark: false".
+```

@@ -1,18 +1,27 @@
 # Compatibility
 
-Alto Code Highlight follows semantic versioning for its documented entry
+ALTO Code Highlight follows semantic versioning for its documented entry
 points and extension contracts. Patch and minor releases preserve their
 signatures and behavior throughout the 1.x series.
+
+## Upgrading from 1.1
+
+Built-in language classes are now final. To customize a language, implement
+`LanguageInterface` and register it as a [custom language](languages.md#custom-languages).
+
+Replace `Scope::Namespace` with `Scope::NamespaceName` in PHP code. The
+backing value is still `namespace`, so stored scope strings stay valid.
 
 ## Exceptions
 
 `LanguageNotFoundException` reports an unknown language identifier.
-`ParseException` reports source that a semantic parser cannot process. Both are
-part of the supported exception contract.
+`ParseException` reports a failure of the PHP or JavaScript parser. Both
+live in `Alto\Code\Highlight\Exception`, extend `Exception`, and are part of
+the supported exception contract.
 
-Applications may catch those exceptions individually, or catch the package
-exception interface when the same recovery applies to every highlighting
-failure. Keep the original source visible when highlighting is optional.
+The package has no common exception interface: catch the two classes, or
+`Exception`, when the same recovery applies to both. Keep the original
+source visible when highlighting is optional.
 
 ## Supported boundary
 

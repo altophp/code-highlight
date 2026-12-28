@@ -22,26 +22,6 @@ process, or external service. Its parsers assign semantic scopes, so themes can
 distinguish a function definition from a call or a type definition from a
 reference.
 
-## Quick Start
-
-```php
-<?php
-
-use Alto\Code\Highlight\Highlighter;
-use Alto\Code\Highlight\Theme\AltoTheme;
-
-$theme = new AltoTheme();
-$highlighter = new Highlighter($theme);
-$code = '<?php echo "Hello, Alto!";';
-
-echo '<style>'.$theme->getStylesheet().'</style>';
-echo $highlighter->highlight($code, 'php');
-```
-
-`highlight()` returns escaped HTML inside
-`<pre class="alto-highlight"><code>…</code></pre>`. Emit a theme stylesheet
-once per page, then reuse the highlighter for every code block.
-
 ## Installation
 
 Install ALTO Code Highlight with Composer:
@@ -50,13 +30,34 @@ Install ALTO Code Highlight with Composer:
 composer require alto/code-highlight
 ```
 
-ALTO Code Highlight requires PHP 8.4 or later (tested up to PHP 8.6),
-Mbstring, and Tokenizer.
-Tokenizer is included with PHP; Mbstring is available in most PHP distributions
-but must be enabled.
+ALTO Code Highlight requires PHP 8.4 or later (tested up to PHP 8.6), with
+the `mbstring` and `tokenizer` extensions.
 
 See the [installation guide](docs/installation.md) for verification and
 troubleshooting.
+
+## Quick Start
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Alto\Code\Highlight\Highlighter;
+use Alto\Code\Highlight\Theme\AltoTheme;
+
+$highlighter = new Highlighter(new AltoTheme());
+
+echo $highlighter->highlight('<?php echo "Hello";', 'php');
+```
+
+```html
+<pre class="alto-highlight language-php"><code class="language-php"><span class="alto-constant">&lt;?php </span><span class="alto-keyword">echo</span> <span class="alto-string">&quot;Hello&quot;</span><span class="alto-punctuation">;</span></code></pre>
+```
+
+`highlight()` returns the code block as escaped HTML. Put the theme
+stylesheet, `$highlighter->getTheme()->getStylesheet()`, once in the page,
+then reuse the highlighter for every code block.
 
 ## Parse without rendering
 
@@ -65,19 +66,25 @@ Use `CodeParser` when another component needs semantic tokens instead of HTML:
 ```php
 use Alto\Code\Highlight\CodeParser;
 
-$stream = (new CodeParser())->parse(
-    '$total = array_sum($prices);',
-    'php',
-);
+$stream = (new CodeParser())->parse('$total = array_sum($prices);', 'php');
 
-foreach ($stream as $token) {
-    echo $token->text.' '.$token->scope->value.PHP_EOL;
+foreach ($stream->withoutWhitespace() as $token) {
+    printf("%-10s %s\n", $token->text, $token->scope->value);
 }
 ```
 
-`parse()` returns a `ParsedStream` and preserves the caller's source exactly:
-`$stream->toString()` is the original code. It also resolves configured
-embedded languages, without requiring a theme or choosing an output format.
+```text
+$total     variable
+=          operator
+array_sum  function.call
+(          punctuation
+$prices    variable
+)          punctuation
+;          punctuation
+```
+
+Each token also carries its line, column, and byte offset; joined, the
+tokens give back the source exactly. See [Parse code](docs/parse-code.md).
 
 ## What it covers
 
@@ -100,22 +107,21 @@ embedded languages, without requiring a theme or choosing an output format.
 
 | Guide | Contents |
 |---|---|
-| [Installation](docs/installation.md) | Requirements, Composer, and verification |
-| [Getting started](docs/getting-started.md) | Complete rendering, line numbers, and errors |
-| [Examples](docs/examples.md) | Rendered language and theme previews |
-| [Languages](docs/languages.md) | Exact identifiers and language capabilities |
-| [Themes](docs/themes.md) | Built-in variants and visual examples |
-| [Terminal output](docs/terminal.md) | ANSI rendering, color modes, and source safety |
-| [Compatibility](docs/compatibility.md) | Exceptions and supported public boundaries |
+| [Installation](docs/installation.md) | Requirements, install, verify |
+| [Getting started](docs/getting-started.md) | A highlighted page in three steps |
+| [Highlight code](docs/highlight-code.md) | HTML output, line numbers, errors |
+| [Parse code](docs/parse-code.md) | Tokens, scopes, and positions |
+| [Terminal output](docs/terminal.md) | ANSI colors and source safety |
+| [Languages](docs/languages.md) | Identifiers, aliases, custom languages |
+| [Embedded languages](docs/languages/embedded.md) | HTML, SVG, Markdown, Twig |
+| [Themes](docs/themes.md) | Built-in themes, adapters, custom themes |
 
-The [documentation index](docs/index.md) lists these pages in site navigation
-order and links their focused guides.
-
-The complete source examples are available in [`examples/languages/`](examples/languages/).
+The [documentation index](docs/index.md) lists every page in site
+navigation order.
 
 ## Languages
 
-Use the lowercase identifier in the second argument to `highlight()`:
+Pass the lowercase identifier as the second argument of `highlight()`:
 
 ```text
 bash        c            cpp          csharp       css
@@ -127,60 +133,23 @@ svg         swift        toml         twig         typescript
 xml         yaml
 ```
 
-C and C++ also accept file-extension aliases: `h` for C, and `c++`, `cc`,
-`cxx`, `hpp` or `hxx` for C++.
+Aliases cover file extensions and dialects: `sh` and `zsh` for `bash`, `h`
+for `c`, `c++`, `cc`, `cxx`, `hpp`, and `hxx` for `cpp`, `kt` and `kts` for
+`kotlin`, and `rest` for `http`. The `php` identifier reads PHP with or
+without an opening tag. Each language has a sample file in
+[`examples/languages/`](examples/languages/).
 
-Choosing `php` parses the source as PHP from its first byte. An opening tag is
-optional:
+## Themes and terminal output
 
-```php
-$html = $highlighter->highlight(
-    '$total = array_sum($prices);',
-    'php',
-);
-```
-
-The returned text and token positions are relative to the caller's source. The
-legacy `php-snippet` identifier remains an alias for `php`; `sh` and `zsh` are
-aliases for `bash`, `kt` and `kts` are aliases for `kotlin`, and `rest` is an
-alias for `http`.
-
-## Line numbers and highlighted lines
-
-```php
-$html = $highlighter->highlight(
-    code: $code,
-    language: 'php',
-    lineNumbers: true,
-    highlightLines: [2, 3],
-);
-```
-
-## Choose a theme
-
-```php
-use Alto\Code\Highlight\Theme\GitHubTheme;
-
-$light = new GitHubTheme(dark: false);
-$dark = new GitHubTheme();
-```
-
-Browse the [built-in theme matrix](docs/themes.md), learn how to
-[create a theme](docs/themes/creating.md), or reuse an existing stylesheet
-through a [theme adapter](docs/themes/adapters.md).
-
-## Terminal output
+Pass `lineNumbers: true` to number the lines. Use `highlightLines` to mark
+selected line numbers in the gutter. Choose one of the [built-in themes](docs/themes.md),
+[create a theme](docs/themes/creating.md), or reuse a Highlight.js, Prism,
+or TextMate stylesheet through a [theme adapter](docs/themes/adapters.md).
 
 `highlightAnsi()` renders the same code with ANSI escape sequences, in the
-theme colors, for console commands and CLI scripts:
-
-```php
-echo $highlighter->highlightAnsi($code, 'php', lineNumbers: true).PHP_EOL;
-```
-
-Control characters in the source are removed, so highlighted input cannot
-emit its own escape sequences. See [Terminal output](docs/terminal.md) for
-color modes, Symfony Console usage, and custom styles.
+theme colors, for console commands. It removes the control characters of
+the source, so highlighted input cannot emit its own escape sequences. See
+[Terminal output](docs/terminal.md).
 
 ## Integrations
 
