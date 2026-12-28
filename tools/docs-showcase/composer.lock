@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1951e82257ebed075fd049805ff7c640",
+    "content-hash": "9d119e5f76168b73edd626b9119facd0",
     "packages": [
         {
             "name": "alto/code-highlight",
@@ -119,7 +119,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.4"
+        "php": ">=8.4"
     },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"
