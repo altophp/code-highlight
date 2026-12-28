@@ -250,21 +250,14 @@ abstract class AbstractHtmlLanguage implements EmbeddedLanguageCapable
                 continue;
             }
 
-            // Text content
-            $text = '';
+            // Consume at least one byte, even for a trailing "<" or an unknown declaration.
+            $text = $code[$position++];
             while ($position < $length && '<' !== $code[$position]) {
                 $text .= $code[$position];
                 ++$position;
             }
 
-            if ('' !== $text) {
-                // Split into whitespace and text
-                if (preg_match('/^\s+$/', $text)) {
-                    $stream->add($text, Scope::Whitespace);
-                } else {
-                    $stream->add($text, Scope::MarkupText);
-                }
-            }
+            $stream->add($text, preg_match('/^\s+$/', $text) ? Scope::Whitespace : Scope::MarkupText);
         }
 
         return $stream->build();
