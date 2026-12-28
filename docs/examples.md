@@ -5,8 +5,8 @@ default languages. The same stable inputs drive documentation previews and
 parser checks.
 
 Browse the complete source catalog on
-[GitHub](https://github.com/altophp/code-highlight/tree/main/examples/languages),
-or use the individual links in the [language reference](languages.md).
+[GitHub](https://github.com/altophp/code-highlight/tree/main/examples/languages):
+each file is named after its [language identifier](languages.md).
 
 ## Featured preview matrix
 

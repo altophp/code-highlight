@@ -16,6 +16,12 @@ templates, concepts, modules, raw strings and user-defined literals.
 | `hxx` | C++ (alias) |
 
 ```php
+use Alto\Code\Highlight\Highlighter;
+use Alto\Code\Highlight\Theme\AltoTheme;
+
+$highlighter = new Highlighter(new AltoTheme());
+$source = 'template<class T> T square(T x) { return x * x; }';
+
 $html = $highlighter->highlight($source, 'cpp');
 $sameHtml = $highlighter->highlight($source, 'c++');
 ```

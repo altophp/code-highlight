@@ -13,6 +13,13 @@ standard headers: `bool`, `true`, `false`, `alignas`, `alignof`,
 | `h` | C (alias) |
 
 ```php
+use Alto\Code\Highlight\Highlighter;
+use Alto\Code\Highlight\Theme\AltoTheme;
+
+$highlighter = new Highlighter(new AltoTheme());
+$source = 'int square(int x) { return x * x; }';
+$declarations = 'int square(int x);';
+
 $html = $highlighter->highlight($source, 'c');
 $header = $highlighter->highlight($declarations, 'h');
 ```

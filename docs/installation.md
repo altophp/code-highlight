@@ -1,103 +1,70 @@
 # Installation
 
-Install Alto Code Highlight in a PHP 8.4 or later application and verify the
-runtime before adding it to a page.
+ALTO Code Highlight needs PHP 8.4 or later with the `mbstring` and
+`tokenizer` extensions.
 
 ## Requirements
 
-Alto Code Highlight requires:
+- PHP 8.4 or later, tested on 8.4, 8.5, and 8.6.
+- `ext-mbstring`: handles UTF-8 text in terminal output and in the
+  JavaScript parser.
+- `ext-tokenizer`: drives the PHP parser.
+- `ext-simplexml`, optional: reads TextMate `.tmTheme` files in the
+  [theme adapters](themes/adapters.md); every other feature works without it.
 
-- PHP 8.4 or later (tested on PHP 8.4, 8.5 and 8.6);
-- the `mbstring` extension;
-- the `tokenizer` extension;
-- Composer.
+The package has no runtime dependency on other Composer packages.
 
-The package has no PHP package dependencies at runtime. It also needs no
-Node.js process or client-side syntax highlighter.
-
-## Install with Composer
-
-Run this command in your project:
+## Install the package
 
 ```bash
 composer require alto/code-highlight
 ```
 
-Framework applications normally load Composer's autoloader for you. In a
-standalone PHP script, load it explicitly:
+## Verify
 
-```php
-require __DIR__.'/vendor/autoload.php';
+```bash
+composer show alto/code-highlight
 ```
 
-## Smoke test
-
-Save this as `highlight.php` in the project root:
+Then highlight one line of PHP:
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-require __DIR__.'/vendor/autoload.php';
-
 use Alto\Code\Highlight\Highlighter;
 use Alto\Code\Highlight\Theme\AltoTheme;
 
 $highlighter = new Highlighter(new AltoTheme());
-$code = '<?php echo "Alto is ready";';
 
-echo "<style>\n".$highlighter->getTheme()->getStylesheet()."\n</style>\n";
-echo $highlighter->highlight($code, 'php');
+echo $highlighter->highlight('echo "Ready";', 'php');
 ```
 
-Run it and write the resulting HTML to a file:
-
-```bash
-php highlight.php > highlight.html
+```html
+<pre class="alto-highlight language-php"><code class="language-php"><span class="alto-keyword">echo</span> <span class="alto-string">&quot;Ready&quot;</span><span class="alto-punctuation">;</span></code></pre>
 ```
 
-Open `highlight.html` in a browser. It should contain a dark Alto code block
-with highlighted PHP.
+When this works, continue with [Getting started](getting-started.md).
 
-## Common installation failures
+## Troubleshooting
 
 ### Composer rejects the PHP version
 
-Check the CLI version used by Composer:
+Composer checks the PHP version of the command line, which can differ from
+the one your web server runs. Compare the two, then check the platform:
 
 ```bash
 php --version
 composer check-platform-reqs
 ```
 
-The package requires PHP 8.4 or later.
+Run Composer with a PHP 8.4 or later binary.
 
-### A required extension is missing
+### An extension is missing
 
-Check both extensions in the same PHP runtime used by Composer:
+Composer reports `ext-mbstring` or `ext-tokenizer` as missing when the PHP
+binary lacks it. Check both in the same binary:
 
 ```bash
 php --ri mbstring
 php --ri tokenizer
 ```
 
-Install or enable the missing extension, then rerun Composer.
-
-### The autoloader cannot be found
-
-Run `composer install` in the project and make the `require` path relative to
-the script that executes it. A framework bootstrap usually already includes
-`vendor/autoload.php`.
-
-### A language is reported as unsupported
-
-Use an exact identifier from the [language reference](languages.md). The
-highlighter normalizes case and surrounding whitespace and resolves the
-documented [aliases](languages.md#aliases), but does not provide aliases such
-as `js`, `ts`, `yml`, or `cs`.
-
-## Next step
-
-Continue with [Getting started](getting-started.md) for a complete page,
-line-number options, and error handling.
+Install or enable the missing extension, then run `composer require` again.
