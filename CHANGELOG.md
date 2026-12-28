@@ -31,6 +31,7 @@
 ### Fixed
 
 - Hangs on valid CSS, Dockerfile, dotenv and HTML input.
+- Hangs on a trailing `<` or an unrecognised declaration such as `<!foo>` in HTML, XML and SVG.
 - Lost or duplicated characters in C#, Dockerfile, HTTP, JavaScript, JSON, Markdown, Ruby, Rust,
   Swift and TypeScript.
 - `<script>` and `<style>` end at their closing tag.

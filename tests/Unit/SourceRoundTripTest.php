@@ -18,8 +18,10 @@ use Alto\Code\Highlight\Language\LanguageInterface;
 use Alto\Code\Highlight\Language\Languages;
 use Alto\Code\Highlight\Parser\ParsedStream;
 use Alto\Code\Highlight\Parser\TokenPositions;
+use Alto\Code\Highlight\Scope;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -66,6 +68,24 @@ final class SourceRoundTripTest extends TestCase
         }
 
         self::assertPositionsPointIntoSource($stream, $source, $path);
+    }
+
+    #[TestWith(['html'])]
+    #[TestWith(['xml'])]
+    #[TestWith(['svg'])]
+    public function testUnknownDeclarationAndTrailingLessThanAreKeptAsText(string $language): void
+    {
+        $source = '<!foo><br/><';
+        $stream = self::parseWithinTimeLimit(new CodeParser(), $source, $language, self::TIME_LIMIT, $language);
+
+        self::assertSame($source, $stream->toString());
+        self::assertSame('<!foo>', $stream->tokens[0]->text);
+        self::assertSame(Scope::MarkupText, $stream->tokens[0]->scope);
+        self::assertSame(Scope::TagName, $stream->tokens[1]->scope);
+
+        $last = $stream->tokens[array_key_last($stream->tokens)];
+        self::assertSame('<', $last->text);
+        self::assertSame(Scope::MarkupText, $last->scope);
     }
 
     public function testAParserThatLoopsFailsInsteadOfFreezingTheSuite(): void
