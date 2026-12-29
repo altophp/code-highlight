@@ -1,43 +1,42 @@
 # CHANGELOG
 
-## [1.2.0] - YYYY-MM-DD
+## [1.2.0] - 2026-12-29
 
 ### Added
 
-- Kotlin, C, C++, TOML and reStructuredText languages.
-- Versus, Neo, Edo, Cafein, Dusk and Eboo themes; a light variant for Cardula.
-- ANSI terminal output: `Highlighter::highlightAnsi()`.
-- Language aliases: `sh` and `zsh` for Bash, `kt` and `kts` for Kotlin, `h` for C, `c++`, `cc`,
-  `cxx`, `hpp` and `hxx` for C++, `rest` for HTTP.
-- JSON and TypeScript `<script>` blocks are highlighted as such.
-- PHP attributes and named arguments are highlighted.
+- Highlight Kotlin, C, C++, TOML and reStructuredText.
+- Render ANSI terminal output with `Highlighter::highlightAnsi()`.
+- Add Versus, Neo, Edo, Cafein, Dusk and Eboo themes and a light Cardula variant.
+- Recognize `sh` and `zsh` for Bash, `kt` and `kts` for Kotlin, `h` for C,
+  `c++`, `cc`, `cxx`, `hpp` and `hxx` for C++, and `rest` for HTTP.
+- Highlight JSON and TypeScript inside HTML script elements, and PHP attributes
+  and named arguments.
 
 ### Changed
 
-- Built-in language classes are `final`.
-- Theme colours reach WCAG AA contrast; no token is bold.
-- The GitHub theme matches the colours of github.com.
-- The Alto theme has a new palette on the ALTO brand surfaces.
-- Plain text uses the base text colour.
-- PHP open and close tags are `meta`.
-- PHP 8.6 is tested.
-- `Scope::Namespace` is renamed `Scope::NamespaceName`: PHP 8.6 deprecates enum cases named
-  `Namespace`. The scope value stays `namespace`.
+- Rename `Scope::Namespace` to `Scope::NamespaceName`. Its string value remains
+  `namespace`.
+- Make the built-in language classes final.
+- Improve theme contrast and remove bold token styling. Update the GitHub
+  and Alto palettes and use the base text colour for plain text.
+- Classify PHP opening and closing tags as `meta`.
+- Remove the PHP upper bound in Composer. The minimum remains PHP 8.4.
 
 ### Deprecated
 
-- `DraculaTheme` and `NoctisTheme`: use `CardulaTheme` and `MidnightTheme`.
+- Replace `DraculaTheme` with `CardulaTheme` and `NoctisTheme` with `MidnightTheme`.
 
 ### Fixed
 
-- Hangs on valid CSS, Dockerfile, dotenv and HTML input.
-- Hangs on a trailing `<` or an unrecognised declaration such as `<!foo>` in HTML, XML and SVG.
-- Lost or duplicated characters in C#, Dockerfile, HTTP, JavaScript, JSON, Markdown, Ruby, Rust,
-  Swift and TypeScript.
-- `<script>` and `<style>` end at their closing tag.
-- Modern CSS: nesting, at-rules, selectors, custom properties. SCSS uses the CSS rules.
-- Scopes in Bash, Java, JavaScript, JSON, Makefile, Markdown, PHP, SQL, Twig, TypeScript and YAML.
-- Token positions for every language.
+- Prevent infinite loops on a trailing `<` or an unrecognised declaration
+  such as `<!foo>` in HTML, XML and SVG.
+- Prevent hangs on valid CSS, Dockerfile, dotenv and HTML input.
+- Preserve all source characters in C#, Dockerfile, HTTP, JavaScript, JSON,
+  Markdown, Ruby, Rust, Swift and TypeScript token streams.
+- End embedded scripts and styles at their closing tags.
+- Handle nested CSS, at-rules, selectors and custom properties in CSS and SCSS.
+- Correct token scopes in Bash, Java, JavaScript, JSON, Makefile, Markdown,
+  PHP, SQL, Twig, TypeScript and YAML, and report positions for every language.
 
 ## [1.1.0] - 2026-09-14
 
@@ -49,6 +48,6 @@
 
 - Initial release.
 
-[1.2.0]: https://github.com/altophp/code-highlight/releases/tag/v1.2.0
+[1.2.0]: https://github.com/altophp/code-highlight/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/altophp/code-highlight/releases/tag/v1.1.0
 [1.0.0]: https://github.com/altophp/code-highlight/releases/tag/v1.0.0
