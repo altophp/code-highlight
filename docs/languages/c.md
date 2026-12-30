@@ -13,31 +13,32 @@ standard headers: `bool`, `true`, `false`, `alignas`, `alignof`,
 | `h` | C (alias) |
 
 ```php
-use Alto\Code\Highlight\Highlighter;
-use Alto\Code\Highlight\Theme\AltoTheme;
+use Alto\Code\Highlight\CodeParser;
 
-$highlighter = new Highlighter(new AltoTheme());
-$source = 'int square(int x) { return x * x; }';
-$declarations = 'int square(int x);';
+$source = 'int square(int x);';
+$tokens = new CodeParser()->parse($source, 'h');
 
-$html = $highlighter->highlight($source, 'c');
-$header = $highlighter->highlight($declarations, 'h');
+foreach ($tokens->withoutWhitespace() as $token) {
+    echo $token->text, ' ', $token->scope->value, "\n";
+}
+```
+
+The `h` alias selects the C parser for a header declaration.
+
+```text
+int type.builtin
+square function.definition
+( punctuation
+int type.builtin
+x variable.parameter
+) punctuation
+; punctuation
 ```
 
 ## Header files
 
-The `h` alias resolves to C, not C++:
-
-- C has only one header extension, while C++ code bases can also use `.hpp`
-  and `.hxx`, both mapped to C++.
-- C code may use C++ keywords such as `new`, `class`, `this` or `template` as
-  ordinary names. Parsing it as C++ would highlight those names as keywords.
-  Parsing a C++ header as C keeps its structure and only loses the C++ keyword
-  scopes.
-- Highlight.js lists `h` as an alias of its C language, and Pygments maps
-  `*.h` files to its C lexer.
-
-Pass `cpp` explicitly for a C++ header that uses the `.h` extension.
+Use `c` or `h` for C headers. The C parser treats `new` and `class` as
+ordinary names. For a C++ header, pass `cpp` even if the file ends in `.h`.
 
 ## Recognized constructs
 
@@ -67,7 +68,7 @@ Macro parameters keep the `variable.parameter` scope inside the macro body.
 An identifier written only in capitals, such as `MAX_SIZE`, is a `constant`
 unless it is called like a function.
 
-## Limitations
+## How the parser reads declarations
 
 - Macros are not expanded. A macro used where a type or a declaration
   specifier is expected relies on the same heuristics as an unknown name.

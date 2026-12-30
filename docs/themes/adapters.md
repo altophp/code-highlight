@@ -123,12 +123,9 @@ They then download the theme from a CDN, and fall back to a CSS `@import` of
 its URL when the download fails. The stylesheet then depends on the network
 at render time: prefer `fromFile()` for production and static builds.
 
-## Limits and failures
+## Load a theme file
 
-- `fromFile()` throws `InvalidArgumentException` when the path is empty,
-  missing, not a file, or not readable: `Theme file does not exist:
-  "missing.css".`
-- `TextMateThemeAdapter` throws `InvalidArgumentException` when the file is
-  not valid XML.
-- An adapter changes the classes and the stylesheet only: the languages,
-  the escaping, and the line number classes stay those of the highlighter.
+Pass a readable file to `fromFile()`. TextMate themes also need valid XML.
+The adapters raise `InvalidArgumentException` when they cannot load a theme.
+The adapter supplies the stylesheet and class names. ALTO handles language
+selection, escaping and line numbers.

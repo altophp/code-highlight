@@ -188,7 +188,7 @@ echo PHP_EOL.$highlighter->highlight('<?php echo "<script>";', 'php', lineNumber
 The source stays escaped, the tokens take the `ocean-` classes, and the
 line number keeps its structural classes.
 
-## The contract
+## Theme methods
 
 `ThemeInterface` has four methods:
 
@@ -205,12 +205,9 @@ in hexadecimal or `rgb()` so they reach the terminal too.
 
 ## Review the theme
 
-Check, in a browser:
-
-- the contrast of every color against the background;
-- a long line, and the horizontal scroll of `.alto-highlight`;
-- line numbers, and highlighted line numbers;
-- markup, strings, comments, definitions, calls, and diff lines.
+Open the example in a browser. Check contrast against the background,
+then try a long line and scroll horizontally. Compare highlighted line
+numbers with ordinary ones and check that calls stand out from definitions.
 
 The sample files of `examples/languages/` give stable inputs for each
 language, and [Examples](../examples.md) shows them in the built-in themes.

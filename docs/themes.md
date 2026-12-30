@@ -57,7 +57,7 @@ the [theme adapters](themes/adapters.md), or write your own, as in
 The classes live in the `Alto\Code\Highlight\Theme` namespace. Without
 arguments, a constructor gives the dark variant, except `SolarTheme`, which
 gives Solar Light. `PolarTheme` has a single, dark variant, and Dusk Mirage
-is a softer dark variant of Dusk.
+is a softer dark variant of Dusk. Use `new DuskTheme(mirage: true)` for Mirage.
 
 ### Credits
 
@@ -82,14 +82,12 @@ original color schemes.
 
 ## Use a theme
 
-Give the theme to the highlighter, and put its stylesheet once in the page:
-in the `<head>`, or in a CSS file your page links, as in
-[Getting started](getting-started.md). The stylesheet styles the
-`.alto-highlight` container and every token class, so one stylesheet serves
-all the code blocks of the page.
+Save `$theme->getStylesheet()` once and link the CSS file in the page
+head. Reuse it for every block rendered with that theme.
 
-Keep the HTML and the stylesheet of the same theme together: each variant
-has its own class names.
+When you change themes, regenerate the stylesheet **and** the highlighted
+HTML. Even the light and dark variants of one theme can use different
+class names. For example, GitHub uses these classes for keywords.
 
 ```php
 use Alto\Code\Highlight\Theme\GitHubTheme;
@@ -104,9 +102,7 @@ GitHub Dark  github-dark-keyword
 GitHub Light github-light-keyword
 ```
 
-To follow the reader's dark or light preference, render the page with the
-variant you choose on the server, and its stylesheet: a highlighter holds
-one theme.
+Choose the variant before rendering so each page loads its matching CSS.
 
 ## Previews
 
@@ -128,22 +124,3 @@ four variants.
 The built-in stylesheets color the tokens and leave the line number classes,
 `alto-line-number` and `alto-highlighted`, to your own CSS: see
 [Style the numbers](highlight-code.md#style-the-numbers).
-
-## Limits and failures
-
-`DuskTheme` throws `InvalidArgumentException` when `mirage: true` comes with
-`dark: false`, because Dusk Mirage is a dark variant:
-
-```php
-use Alto\Code\Highlight\Theme\DuskTheme;
-
-try {
-    new DuskTheme(dark: false, mirage: true);
-} catch (InvalidArgumentException $exception) {
-    echo $exception->getMessage();
-}
-```
-
-```text
-Dusk Mirage is a dark variant: "mirage: true" cannot be combined with "dark: false".
-```

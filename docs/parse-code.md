@@ -31,6 +31,9 @@ to build its HTML.
 
 ## Tokens
 
+Use `scope` to identify a token. Built-in parsers leave the separate
+`type` field at `TokenType::Unknown`.
+
 `parse()` returns a `ParsedStream` of `ParsedToken`, in source order. A
 token has these public read-only properties:
 
@@ -118,10 +121,3 @@ the theme:
 `registerLanguage()` adds or replaces one parser, and `setEmbeddingEnabled()`
 turns one host and target pair off or on, as described in
 [Embedded languages](languages/embedded.md#turn-a-pair-off).
-
-## Limits and failures
-
-- Throws `Alto\Code\Highlight\Exception\LanguageNotFoundException` when the
-  identifier matches no language and no alias.
-- Built-in parsers set the scope of each token and leave its `type` as
-  `TokenType::Unknown`: select tokens by scope.

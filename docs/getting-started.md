@@ -1,13 +1,8 @@
 # Getting started
 
-This tour builds a web page that shows one highlighted PHP class, in three
-steps: highlight the code, save the theme stylesheet, and write the page.
-
-## Highlight the code
-
-A highlighter holds a theme. `highlight()` takes the source and a language
-identifier, and returns the code block as escaped HTML, described in
-[Highlight code](highlight-code.md):
+Create a web page that displays a PHP class in the Alto Dark theme.
+After [installation](installation.md), save this script as `highlight.php`
+next to `vendor/`.
 
 ```php
 <?php
@@ -34,46 +29,6 @@ PHP;
 
 $codeBlock = $highlighter->highlight($code, 'php');
 
-echo $codeBlock.PHP_EOL;
-```
-
-```html
-<pre class="alto-highlight language-php"><code class="language-php"><span class="alto-keyword">final</span> <span class="alto-keyword">class</span> <span class="alto-type">Greeting</span>
-<span class="alto-punctuation">{</span>
-    <span class="alto-keyword">public</span> <span class="alto-keyword">function</span> <span class="alto-function">to</span><span class="alto-punctuation">(</span><span class="alto-type">string</span> <span class="alto-variable">$name</span><span class="alto-punctuation">)</span><span class="alto-punctuation">:</span> <span class="alto-type">string</span>
-    <span class="alto-punctuation">{</span>
-        <span class="alto-keyword">return</span> <span class="alto-punctuation">&quot;</span><span class="alto-string">Hello, </span><span class="alto-punctuation">{</span><span class="alto-variable">$name</span><span class="alto-punctuation">}</span><span class="alto-punctuation">&quot;</span><span class="alto-punctuation">;</span>
-    <span class="alto-punctuation">}</span>
-<span class="alto-punctuation">}</span></code></pre>
-```
-
-## Save the stylesheet
-
-The theme's stylesheet colors those classes. One stylesheet serves every code
-block of the page, so save it once as a CSS file. [Themes](themes.md) lists
-the other built-in themes:
-
-```php
-// Continued from the previous snippet.
-
-file_put_contents('highlight.css', $theme->getStylesheet());
-
-echo strtok($theme->getStylesheet(), "\n").PHP_EOL;
-```
-
-```text
-/* Alto Theme (Alto Dark) */
-```
-
-## Write the page
-
-The page links the stylesheet and inserts the code block as it is: the
-highlighter has already escaped the source. The example prints the page up to
-the code block:
-
-```php
-// Continued from the previous snippet.
-
 $page = <<<HTML
 <!doctype html>
 <html lang="en">
@@ -88,21 +43,27 @@ $page = <<<HTML
 </html>
 HTML;
 
-file_put_contents('greeting.html', $page);
+file_put_contents(__DIR__.'/highlight.css', $theme->getStylesheet());
+file_put_contents(__DIR__.'/greeting.html', $page);
 
-echo strstr($page, '<pre', true);
+echo "Created greeting.html and highlight.css\n";
 ```
 
-```html
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>Greeting</title>
-    <link rel="stylesheet" href="highlight.css">
-</head>
-<body>
+Run `php highlight.php` in the project directory. The script prints this line.
+
+```text
+Created greeting.html and highlight.css
 ```
 
-Open `greeting.html` in a browser: the class shows on a dark background, with
-keywords, types, and strings in their own colors.
+Open `greeting.html` in a browser. The theme gives `class`, `Greeting` and
+the greeting string distinct colors.
+
+## Highlight more code
+
+`highlight()` escapes the source and wraps it in a `<pre>` block. Insert
+the returned HTML directly into the page. Reuse the same highlighter and
+stylesheet for every block, passing the [language identifier](languages.md)
+for each one.
+
+See [Highlight code](highlight-code.md#line-numbers) to add line numbers
+or [Themes](themes.md) to change the colors.
