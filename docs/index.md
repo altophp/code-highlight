@@ -26,21 +26,20 @@ from 26 built-in variants or reuse a Highlight.js, Prism, or TextMate theme.
 - [Getting started](getting-started.md): highlight a block, save its
   stylesheet, and render a page.
 
-## Highlighting
+### Highlighting
 
-- [Highlight code](highlight-code.md): the HTML output, line numbers, and
-  unknown languages.
-- [Parse code](parse-code.md): tokens, scopes, and positions without HTML.
+- [Highlight code](highlight-code.md): style HTML output and add line numbers.
+- [Parse code](parse-code.md): find tokens, scopes, and source positions.
 - [Terminal output](terminal.md): ANSI colors for console commands.
 - [Compatibility](compatibility.md): what the 1.x releases keep stable.
 
-## Languages
+### Languages
 
 - [Languages](languages.md): the 32 languages, their identifiers and aliases.
 - [Embedded languages](languages/embedded.md): CSS and JavaScript in HTML,
   code in Markdown fences, blocks in Twig.
 
-## Themes
+### Themes
 
 - [Themes](themes.md): the built-in themes and their stylesheets.
 - [Examples](examples.md): previews of five languages in four themes.

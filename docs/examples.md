@@ -1,19 +1,10 @@
 # Examples
 
-The repository contains one curated, compact source example for each of the 32
-default languages. The same stable inputs drive documentation previews and
-parser checks.
+Compare the same code in Alto Dark, Alto Light, GitHub Dark and GitHub Light.
+The [source catalog](https://github.com/altophp/code-highlight/tree/main/examples/languages)
+has a sample for each of the 32 [languages](languages.md).
 
-Browse the complete source catalog on
-[GitHub](https://github.com/altophp/code-highlight/tree/main/examples/languages):
-each file is named after its [language identifier](languages.md).
-
-## Featured preview matrix
-
-Each image is generated at 800 × 400 pixels from the real public highlighter
-API.
-
-### PHP
+## PHP
 
 | Alto Dark | Alto Light |
 |---|---|
@@ -23,7 +14,7 @@ API.
 |---|---|
 | ![PHP highlighted with GitHub Dark](assets/examples/github-dark/php.png) | ![PHP highlighted with GitHub Light](assets/examples/github-light/php.png) |
 
-### Twig
+## Twig
 
 | Alto Dark | Alto Light |
 |---|---|
@@ -33,7 +24,7 @@ API.
 |---|---|
 | ![Twig highlighted with GitHub Dark](assets/examples/github-dark/twig.png) | ![Twig highlighted with GitHub Light](assets/examples/github-light/twig.png) |
 
-### HTML
+## HTML
 
 | Alto Dark | Alto Light |
 |---|---|
@@ -43,7 +34,7 @@ API.
 |---|---|
 | ![HTML highlighted with GitHub Dark](assets/examples/github-dark/html.png) | ![HTML highlighted with GitHub Light](assets/examples/github-light/html.png) |
 
-### JavaScript
+## JavaScript
 
 | Alto Dark | Alto Light |
 |---|---|
@@ -53,7 +44,7 @@ API.
 |---|---|
 | ![JavaScript highlighted with GitHub Dark](assets/examples/github-dark/javascript.png) | ![JavaScript highlighted with GitHub Light](assets/examples/github-light/javascript.png) |
 
-### CSS
+## CSS
 
 | Alto Dark | Alto Light |
 |---|---|

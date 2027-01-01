@@ -176,9 +176,5 @@ echo str_replace("\e", '\e', (new AnsiRenderer($theme))->render($stream));
 - `AnsiRenderer` takes the color mode as its second argument, and `render()`
   takes `lineNumbers` and `highlightLines` as `highlightAnsi()` does.
 
-## Limits and failures
-
-- Throws `Alto\Code\Highlight\Exception\LanguageNotFoundException` when the
-  identifier matches no language and no alias.
-- `AnsiStyle` throws `InvalidArgumentException` for a color other than
-  `#rgb` or `#rrggbb`, such as `slategray`.
+Use hexadecimal colors when constructing `AnsiStyle`. Other formats raise
+`InvalidArgumentException`.

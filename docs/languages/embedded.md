@@ -1,8 +1,8 @@
 # Embedded languages
 
-Some languages hold code of another: CSS in an HTML `<style>` element, PHP in
-a Markdown fence, HTML in a Twig template. The host parser hands that code to
-the target parser, and the result stays one code block, with one theme.
+An HTML page can contain CSS inside `<style>`. The HTML parser passes the
+contents to the CSS parser. Both sets of tokens share the same source
+positions and theme.
 
 ```php
 use Alto\Code\Highlight\CodeParser;

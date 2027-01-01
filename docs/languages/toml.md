@@ -4,18 +4,22 @@ The `toml` parser highlights [TOML v1.0.0](https://toml.io/en/v1.0.0)
 documents such as `Cargo.toml`, `pyproject.toml`, and application settings.
 
 ```php
-use Alto\Code\Highlight\Highlighter;
-use Alto\Code\Highlight\Theme\AltoTheme;
+use Alto\Code\Highlight\CodeParser;
 
-$highlighter = new Highlighter(new AltoTheme());
-$source = <<<'TOML'
-[package]
-name = "alto"
-released = 2026-09-14
-features = ["cli", { name = "themes", default = true }]
-TOML;
+$source = 'released = 2026-09-14';
+$tokens = new CodeParser()->parse($source, 'toml');
 
-$html = $highlighter->highlight($source, 'toml');
+foreach ($tokens->withoutWhitespace() as $token) {
+    echo $token->text, ' ', $token->scope->value, "\n";
+}
+```
+
+The date is a single token.
+
+```text
+released attribute.name
+= operator
+2026-09-14 number
 ```
 
 The parser reads the whole document in one pass, so multi-line strings and
@@ -49,10 +53,9 @@ as the specification allows. Literal strings ignore backslashes.
 Escape sequences are part of the string token. They do not receive a separate
 scope.
 
-## Invalid input
+## Highlighting as you type
 
-The parser does not validate documents. Invalid input never throws, and the
-returned stream always reproduces the source exactly:
+Each token retains its source text while you edit the document.
 
 - An unterminated basic or literal string ends at the line break.
 - An unterminated multi-line string runs to the end of the input.

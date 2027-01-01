@@ -123,9 +123,9 @@ them as keywords. In `val data = 1` or `fun get(index: Int)`, `data` and
   whole.
 - Block comments nest, as in Kotlin. A script may start with a shebang line.
 
-## Limits
+## How the parser reads calls
 
-The parser reads local context and resolves no symbol:
+The parser uses nearby tokens to classify a name.
 
 - A capitalized call such as `User("Ada")` is a `function.call`: constructors
   and functions share the same syntax.

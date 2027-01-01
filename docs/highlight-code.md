@@ -141,18 +141,14 @@ others, call `registerLanguage()` instead, as in
 `getTheme()` returns the theme passed to the constructor. To render with
 another theme, create another highlighter.
 
-## Limits and failures
+## User-supplied languages
 
-- Throws `Alto\Code\Highlight\Exception\LanguageNotFoundException` when the
-  identifier matches no language and no alias. The message names the
-  identifier as the highlighter resolved it.
-- Incomplete code still highlights: an unclosed string or bracket keeps its
-  text, with the scopes the parser could give.
-- The PHP and JavaScript parsers wrap an internal failure in
-  `Alto\Code\Highlight\Exception\ParseException`.
+The highlighter keeps the source and colors the tokens it recognizes, even
+while a reader is still typing a string or closing a bracket.
 
-When the language comes from user input, catch the exception and show the
-code escaped, without colors:
+For a language selector, use the [registered identifiers](languages.md).
+For a free-form label, you can show escaped code when the label is unfamiliar.
+Here `js` takes that path. Use `javascript` for colors.
 
 ```php
 use Alto\Code\Highlight\Exception\LanguageNotFoundException;
@@ -164,15 +160,17 @@ $code = 'console.log("<ready>");';
 
 try {
     $html = $highlighter->highlight($code, 'js');
-} catch (LanguageNotFoundException $exception) {
-    echo $exception->getMessage().PHP_EOL;
+} catch (LanguageNotFoundException) {
     $html = '<pre><code>'.htmlspecialchars($code).'</code></pre>';
 }
 
 echo $html;
 ```
 
-```text
-Language "js" is not supported or could not be found.
+```html
 <pre><code>console.log(&quot;&lt;ready&gt;&quot;);</code></pre>
 ```
+
+The PHP and JavaScript parsers use `Alto\Code\Highlight\Exception\ParseException`
+for internal parser errors. Catch it alongside `LanguageNotFoundException`
+if the same fallback suits both.

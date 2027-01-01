@@ -16,14 +16,27 @@ templates, concepts, modules, raw strings and user-defined literals.
 | `hxx` | C++ (alias) |
 
 ```php
-use Alto\Code\Highlight\Highlighter;
-use Alto\Code\Highlight\Theme\AltoTheme;
+use Alto\Code\Highlight\CodeParser;
 
-$highlighter = new Highlighter(new AltoTheme());
-$source = 'template<class T> T square(T x) { return x * x; }';
+$source = 'std::vector<int> scores;';
+$tokens = new CodeParser()->parse($source, 'cpp');
 
-$html = $highlighter->highlight($source, 'cpp');
-$sameHtml = $highlighter->highlight($source, 'c++');
+foreach ($tokens->withoutWhitespace() as $token) {
+    echo $token->text, ' ', $token->scope->value, "\n";
+}
+```
+
+The `cpp` parser separates the namespace, container type and element type.
+
+```text
+std namespace
+:: operator
+vector support.type
+< operator
+int type.builtin
+> operator
+scores variable
+; punctuation
 ```
 
 The `h` alias resolves to C. Pass `cpp` for a C++ header that uses the `.h`
@@ -55,13 +68,13 @@ additions:
 | Digit separators | `1'000'000`, `0xFFFF'FFFF` | `number` |
 | Modules | `export module app.shapes;`, `import <vector>;` | `keyword.declaration`, `namespace`, `string` |
 
-## Limitations
+## How the parser reads declarations
 
 - `<` and `>` count as template brackets when the argument list is balanced
   and followed by a call, a qualifier, a declarator or a closing token.
   Comparisons that match this shape are highlighted as template arguments.
-- `Widget item(1, 2);` at namespace scope is a function declaration, which is
-  also how a compiler parses it.
+- The highlighter can color `Widget item(1, 2);` as a function declaration.
+  In C++ this statement initializes an object.
 - Class names are types throughout the source, whatever namespace declares
   them.
 - Standard library names are recognized after `std::` only.

@@ -100,8 +100,10 @@ returns this list.
 - A language registered under an alias's name takes precedence over the
   alias.
 
-Other short names stay unknown: write `javascript`, `typescript`, `yaml`, and
-`csharp` in full.
+Use `javascript`, `typescript`, `yaml` and `csharp` in full. An unregistered
+name raises `Alto\Code\Highlight\Exception\LanguageNotFoundException`.
+See [User-supplied languages](highlight-code.md#user-supplied-languages)
+for a plain-text fallback.
 
 ## Custom languages
 
@@ -171,10 +173,6 @@ theme](themes/creating.md) lists them. A language that hands parts of its
 source to other parsers also implements `EmbeddedLanguageCapable`, as the
 [embedded languages](languages/embedded.md) do.
 
-## Limits and failures
-
-- Throws `Alto\Code\Highlight\Exception\LanguageNotFoundException` when the
-  identifier matches no language and no alias.
-- `Highlighter` and `CodeParser` throw `InvalidArgumentException` when the
-  `languages` list holds an object that does not implement
-  `LanguageInterface`.
+When passing a `languages` list to `Highlighter` or `CodeParser`, use one
+`LanguageInterface` implementation per entry. Any other type raises
+`InvalidArgumentException`.

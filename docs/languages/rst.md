@@ -5,22 +5,23 @@ documents, including the Sphinx roles and directives used by Python, PHP, and
 Symfony documentation.
 
 ```php
-use Alto\Code\Highlight\Highlighter;
-use Alto\Code\Highlight\Theme\AltoTheme;
+use Alto\Code\Highlight\CodeParser;
 
-$highlighter = new Highlighter(new AltoTheme());
-$source = <<<'RST'
-Installation
-============
+$source = ".. note::\n\n   Read the guide.\n";
+$tokens = new CodeParser()->parse($source, 'rst');
 
-Run ``composer require alto/code-highlight``, then read :ref:`usage`.
+foreach ($tokens->withoutWhitespace() as $token) {
+    echo $token->text, ' ', $token->scope->value, "\n";
+}
+```
 
-.. code-block:: php
+The parser identifies the directive and its body.
 
-   echo $highlighter->highlight($source, 'php');
-RST;
-
-$html = $highlighter->highlight($source, 'rst');
+```text
+.. punctuation
+note keyword
+:: punctuation
+Read the guide. markup.text
 ```
 
 The parser reads the document line by line and groups the lines of a
@@ -62,10 +63,9 @@ non-whitespace character, and an end-string must do the reverse. `2 * 3 * 4`,
 `snake_case`, and `\*escaped\*` stay plain text. Standalone URIs are plain text
 too, and markup characters inside them are not inline markup.
 
-## Invalid input
+## Highlighting as you type
 
-The parser does not validate documents. Invalid input never throws, and the
-returned stream always reproduces the source exactly:
+Each token retains its source text while you edit the document.
 
 - Unclosed inline markup is plain text.
 - An underline shorter than four characters and shorter than its title is

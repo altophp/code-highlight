@@ -1,70 +1,34 @@
 # Installation
 
-ALTO Code Highlight needs PHP 8.4 or later with the `mbstring` and
-`tokenizer` extensions.
-
-## Requirements
-
-- PHP 8.4 or later, tested on 8.4, 8.5, and 8.6.
-- `ext-mbstring`: handles UTF-8 text in terminal output and in the
-  JavaScript parser.
-- `ext-tokenizer`: drives the PHP parser.
-- `ext-simplexml`, optional: reads TextMate `.tmTheme` files in the
-  [theme adapters](themes/adapters.md); every other feature works without it.
-
-The package has no runtime dependency on other Composer packages.
-
-## Install the package
+Use PHP 8.4 or later with `mbstring` and `tokenizer`. To import TextMate
+themes, enable `SimpleXML` as well.
 
 ```bash
 composer require alto/code-highlight
 ```
 
-## Verify
+## Verify the installation
 
-```bash
-composer show alto/code-highlight
-```
-
-Then highlight one line of PHP:
+Run `composer check-platform-reqs` to check the PHP version and extensions
+available on the command line. Then save this as `verify.php` next to `vendor/`.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Alto\Code\Highlight\Highlighter;
 use Alto\Code\Highlight\Theme\AltoTheme;
 
 $highlighter = new Highlighter(new AltoTheme());
 
-echo $highlighter->highlight('echo "Ready";', 'php');
+echo $highlighter->getTheme()->getName();
 ```
 
-```html
-<pre class="alto-highlight language-php"><code class="language-php"><span class="alto-keyword">echo</span> <span class="alto-string">&quot;Ready&quot;</span><span class="alto-punctuation">;</span></code></pre>
+Run `php verify.php`. The script prints the name of the selected theme.
+
+```text
+Alto Dark
 ```
 
-When this works, continue with [Getting started](getting-started.md).
-
-## Troubleshooting
-
-### Composer rejects the PHP version
-
-Composer checks the PHP version of the command line, which can differ from
-the one your web server runs. Compare the two, then check the platform:
-
-```bash
-php --version
-composer check-platform-reqs
-```
-
-Run Composer with a PHP 8.4 or later binary.
-
-### An extension is missing
-
-Composer reports `ext-mbstring` or `ext-tokenizer` as missing when the PHP
-binary lacks it. Check both in the same binary:
-
-```bash
-php --ri mbstring
-php --ri tokenizer
-```
-
-Install or enable the missing extension, then run `composer require` again.
+[Getting started](getting-started.md) uses this theme to render a PHP class.
